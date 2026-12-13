@@ -1034,8 +1034,15 @@ main {
 }
 
 .import-summary span {
+  display: inline-block;
+  margin-left: 8px;
   font-weight: 500;
   color: var(--muted);
+}
+
+.doctor-list-grid + .import-skip,
+.doctor-list-grid + details {
+  margin-top: 10px;
 }
 
 .import-day {
@@ -2351,6 +2358,52 @@ main {
 [data-theme="dark"] .shift {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 24px -18px rgba(0, 0, 0, 0.8);
 }
+
+/* Nöbetçi radyolog: ekip ekranında teknikerlerin üstünde tek kart */
+.doctor-panel { padding: 6px 0 0; }
+.doctor-card { padding: 0; }
+.doctor-card .empty { border: 0; background: transparent; }
+.doctor-person { padding: 12px 14px; border-top: 0; }
+.doctor-person .person-name { font-weight: 650; font-size: 1.02rem; }
+.doctor-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-weak);
+  color: var(--accent);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+.doctor-panel .panel-actions { padding: 4px 14px 12px; }
+
+/* Aylık liste düzenleyicisi: gün / isim ızgarası */
+.doctor-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+}
+.doctor-list-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 0.88rem;
+}
+.doctor-list-row.is-replace { border-style: solid; }
+.doctor-list-day {
+  min-width: 1.6em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-weight: 600;
+}
+.doctor-list-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Modalite özeti: kişi başına cihaz ve vardiya sayıları */
 .modality-summary { overflow-x: auto; padding: 4px 8px; }

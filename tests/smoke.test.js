@@ -796,6 +796,112 @@ async function main() {
   );
   ocrInst.dom.window.close();
 
+  /* ---------- 19. Nöbetçi radyolog ---------- */
+  console.log("\n19) Nöbetçi radyolog (görüntüleme)");
+  const doctorContent = baseContent();
+  doctorContent.days[TODAY].doctor = { name: "Cahit", note: "16:00 sonrası konsültasyon" };
+  ({ dom } = await boot({ content: doctorContent, hour: 12 }));
+  doc = dom.window.document;
+  check("nöbetçi doktor kartı dolu", doc.getElementById("doctor-card").textContent.includes("Cahit"));
+  check("nöbetçi doktor rozeti", Boolean(q(doc, "#doctor-card .doctor-badge")));
+  check("nöbetçi doktor notu", doc.getElementById("doctor-card").textContent.includes("16:00 sonrası"));
+  check("nöbetçi doktor rozeti başlıkta", !doc.getElementById("doctor-pill").hidden);
+  check("teknikerler hâlâ listede", doc.getElementById("team-list").textContent.includes("Murat Demir"));
+  check("doktor düzenleme düğmesi yok", doc.querySelectorAll("#doctor-card [data-edit-doctor]").length === 0);
+  check("doktor ekle düğmesi gizli", doc.getElementById("add-doctor").hidden);
+  doc.getElementById("next-day").click();
+  await wait(20);
+  check("doktorsuz gün bilgi verir", doc.getElementById("doctor-card").textContent.includes("yayınladığında"));
+  check("doktor rozeti gizli", doc.getElementById("doctor-pill").hidden);
+  doc.getElementById("prev-day").click();
+  await wait(20);
+  doc.getElementById("share-btn").click();
+  await wait(60);
+  check("paylaşımda nöbetçi radyolog", doc.getElementById("share-text").value.includes("NÖBETÇİ RADYOLOG") && doc.getElementById("share-text").value.includes("Cahit"));
+  dom.window.close();
+
+  console.log("\n20) Nöbetçi radyolog listesi (yönetici)");
+  ({ dom } = await boot({ mode: "admin", hour: 12 }));
+  doc = dom.window.document;
+  check("aylık liste paneli görünür", !doc.getElementById("doctor-list-panel").hidden);
+  doc.querySelector('.tab[data-view="ayarlar"]').click();
+  const doctorText = doc.getElementById("doctor-list-text");
+  doctorText.value = [
+    "ARALIK 2026",
+    "1. Cahit",
+    "2. Mehmethan",
+    "3.Ayça",
+    "4 Burhan",
+    "5: Ömer Faruk",
+    "6.  Mehmet",
+    "31. Burhan",
+  ].join("\n");
+  doctorText.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+  await wait(350);
+  check("aylık önizleme ay adı", doc.getElementById("doctor-list-month").textContent === "Aralık 2026");
+  check("aylık önizleme gün sayısı", doc.getElementById("doctor-list-apply").textContent.includes("7 gün"));
+  doc.getElementById("doctor-list-apply").click();
+  await wait(80);
+  const doctorDraft = JSON.parse(dom.window.localStorage.getItem("pano-draft"));
+  check("doktor listesi 1 Aralık", doctorDraft.days["2026-12-01"] && doctorDraft.days["2026-12-01"].doctor.name === "Cahit");
+  check("doktor listesi nokta/boşluk/tire biçimleri", ["Ayça", "Burhan", "Ömer Faruk", "Mehmet"].every((name) => ["2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06"].some((key) => doctorDraft.days[key].doctor.name === name)));
+  check("doktor listesi teknikerleri silmedi", (doctorDraft.days[TODAY].team || []).length === 2);
+  check("doktor listesi yeni gün oluşturdu", doctorDraft.days["2026-12-31"] && doctorDraft.days["2026-12-31"].doctor.name === "Burhan");
+  check("doktor listesi ilk güne gitti", doc.getElementById("date-input").value === "2026-12-01");
+  check("ekip ekranında doktor kartı", doc.getElementById("doctor-card").textContent.includes("Cahit"));
+
+  // Tek satırlık liste ("1: Cahit, 2: Mehmethan") ve ay yoksa seçili günün ayı
+  doc.querySelector('.tab[data-view="ayarlar"]').click();
+  doc.getElementById("doctor-list-text").value = "1: Cahit, 2: Mehmethan";
+  doc.getElementById("doctor-list-text").dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+  await wait(350);
+  check("tek satır liste ayrıştırıldı", doc.getElementById("doctor-list-apply").textContent.includes("2 gün"));
+  check("tek satır liste isimleri", doc.getElementById("doctor-list-preview").textContent.includes("Cahit") && doc.getElementById("doctor-list-preview").textContent.includes("Mehmethan"));
+  doc.getElementById("doctor-list-text").value = "10.Burhan";
+  doc.getElementById("doctor-list-text").dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+  await wait(350);
+  check("nokta sonrası boşluksuz liste", doc.getElementById("doctor-list-preview").textContent.includes("Burhan"));
+  doc.getElementById("doctor-list-text").value = "1. Cahit\n2. Mehmethan";
+  doc.getElementById("doctor-list-text").dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+  await wait(350);
+  doc.getElementById("doctor-list-replace").checked = false;
+  doc.getElementById("doctor-list-replace").dispatchEvent(new dom.window.Event("change", { bubbles: true }));
+  doc.getElementById("doctor-list-apply").click();
+  await wait(80);
+  const keepDraft = JSON.parse(dom.window.localStorage.getItem("pano-draft"));
+  check("kutu boşken diğer günler korunur", keepDraft.days["2026-12-31"] && keepDraft.days["2026-12-31"].doctor.name === "Burhan");
+  dom.window.close();
+
+  console.log("\n21) Nöbetçi radyolog tek gün düzenleme");
+  ({ dom } = await boot({ mode: "admin", hour: 12 }));
+  doc = dom.window.document;
+  check("doktor ekle görünür", !doc.getElementById("add-doctor").hidden);
+  doc.getElementById("add-doctor").click();
+  check("doktor diyaloğu açıldı", doc.getElementById("doctor-dialog").hasAttribute("open"));
+  doc.getElementById("doctor-name").value = "Burcu";
+  doc.getElementById("doctor-note").value = "MR konsültasyon";
+  doc.getElementById("doctor-form").dispatchEvent(new dom.window.Event("submit", { bubbles: true, cancelable: true }));
+  await wait(40);
+  check("doktor kaydedildi", doc.getElementById("doctor-card").textContent.includes("Burcu"));
+  const singleDraft = JSON.parse(dom.window.localStorage.getItem("pano-draft"));
+  check("doktor taslağa yazıldı", singleDraft.days[TODAY].doctor.name === "Burcu" && singleDraft.days[TODAY].doctor.note === "MR konsültasyon");
+  check("doktor düzenle düğmesi", Boolean(doc.getElementById("edit-doctor")));
+  doc.getElementById("edit-doctor").click();
+  check("düzenlemede isim dolu", doc.getElementById("doctor-name").value === "Burcu");
+  doc.getElementById("doctor-name").value = "Halit";
+  doc.getElementById("doctor-form").dispatchEvent(new dom.window.Event("submit", { bubbles: true, cancelable: true }));
+  await wait(40);
+  check("doktor güncellendi", doc.getElementById("doctor-card").textContent.includes("Halit"));
+  doc.getElementById("delete-doctor").click();
+  await wait(40);
+  check("silme onayı", doc.getElementById("confirm-dialog").hasAttribute("open"));
+  doc.getElementById("confirm-ok").dispatchEvent(new dom.window.Event("click", { bubbles: true }));
+  await wait(60);
+  check("doktor silindi", doc.getElementById("doctor-card").textContent.includes("girilmemiş"));
+  const afterDelete = JSON.parse(dom.window.localStorage.getItem("pano-draft"));
+  check("teknikerler silinmedi", (afterDelete.days[TODAY].team || []).length === 2);
+  dom.window.close();
+
   const exitCode = failures.length ? 1 : 0;
   console.log("\n" + (failures.length ? `BAŞARISIZ: ${failures.length} kontrol` : "TÜM KONTROLLER GEÇTİ"));
   process.exitCode = exitCode;

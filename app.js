@@ -327,6 +327,11 @@ function normalizeDay(raw) {
     const updated = Number(raw.meal.updatedAt);
     day.meal.updatedAt = Number.isFinite(updated) && updated > 0 ? updated : 0;
   }
+  // Nöbetçi radyolog: her gün tek isim; aylık liste Ayarlar'dan topluca yazılır.
+  if (raw.doctor && typeof raw.doctor === "object") {
+    const name = str(raw.doctor.name, "", 60).trim();
+    if (name) day.doctor = { name, note: str(raw.doctor.note, "", 80).trim() };
+  }
   return day;
 }
 
@@ -541,7 +546,7 @@ function prune() {
   // İzleyici en fazla haftayı görüyor; 90 günden eski günler yayın dosyasını şişirmesin.
   const cutoff = addDays(todayKey(), -90);
   for (const [date, day] of Object.entries(state.days)) {
-    const empty = !day.team.length && !day.meal.text.trim();
+    const empty = !day.team.length && !day.meal.text.trim() && !day.doctor;
     if (empty || date < cutoff) delete state.days[date];
   }
 }
@@ -572,6 +577,10 @@ function getDay(key) {
 function ensureDay(key) {
   if (!state.days[key]) state.days[key] = { team: [], meal: { text: "", updatedAt: 0 } };
   return state.days[key];
+}
+
+function dayHasContent(day) {
+  return Boolean(day && (day.team.length || day.meal.text.trim() || day.meal.img || day.doctor));
 }
 
 /* ---------- Küçük arayüz yardımcıları ---------- */
@@ -741,11 +750,50 @@ function sortTeam(team) {
 
 let openShifts = null;
 
+// Nöbetçi radyolog satırı: günün tek doktoru, teknikerlerin üstünde ayrı kart.
+function renderDoctor() {
+  const box = el("doctor-card");
+  if (!box) return;
+  const doctor = getDay(selected).doctor || null;
+  el("doctor-pill").hidden = !doctor;
+  if (!doctor) {
+    box.innerHTML = `<div class="empty"><strong>Nöbetçi radyolog girilmemiş</strong>${
+      ADMIN_MODE
+        ? "Ayarlar → Nöbetçi radyolog listesinden ayın listesini yazın ya da bu güne tek isim ekleyin."
+        : "Yönetici doktor listesini yayınladığında burada görünür."
+    }</div>`;
+  } else {
+    const meta = doctor.note ? `<span>${esc(doctor.note)}</span>` : "";
+    box.innerHTML = `<article class="person doctor-person">
+      <span class="avatar" style="--h:${hueOf(doctor.name)}" aria-hidden="true">${esc(initialsOf(doctor.name))}</span>
+      <div class="person-body">
+        <div class="person-name">${esc(doctor.name)}</div>
+        <div class="person-meta"><span class="doctor-badge">Nöbetçi radyolog</span>${meta}</div>
+      </div>
+      ${
+        ADMIN_MODE
+          ? `<div class="person-actions">
+        <button class="mini-btn" type="button" id="edit-doctor" aria-label="Nöbetçi radyoloğu düzenle" title="Düzenle">${ICON_EDIT}</button>
+        <button class="mini-btn" type="button" id="delete-doctor" aria-label="Nöbetçi radyoloğu sil" title="Sil">${ICON_TRASH}</button>
+      </div>`
+          : ""
+      }
+    </article>`;
+    if (ADMIN_MODE) {
+      el("edit-doctor").addEventListener("click", () => openDoctorDialog());
+      el("delete-doctor").addEventListener("click", deleteDoctor);
+    }
+  }
+  el("add-doctor").hidden = !ADMIN_MODE || Boolean(doctor);
+  el("doctor-actions").hidden = !ADMIN_MODE;
+}
+
 function renderTeam() {
   const day = getDay(selected);
   const team = sortTeam(day.team);
   const now = currentShift();
   const box = el("team-list");
+  renderDoctor();
 
   if (!team.length) {
     box.innerHTML = `<div class="empty"><strong>Bu gün için ekip girilmemiş</strong>${
@@ -1436,12 +1484,264 @@ async function importShiftTeam() {
   toast(`${longDate(selected)} nöbet listesi alındı · ${list.length} kişi.`);
 }
 
+/* ---------- Nöbetçi radyolog listesi ---------- */
+// Aylık liste elle yazılıyor: "1. Cahit" satırları, "1 2 3" başlıklı tablo ya da
+// "1: Cahit, 2: Mehmethan" tek satırı. Başka aya geçen numaralar yeni aya yazılır.
+function doctorListMonth(text) {
+  const lower = lowerTr(text);
+  const match = lower.match(new RegExp(`(^|[^a-zçğıöşü])${MONTH_SOURCE}(?![a-zçğıöşü])(?:\\s+(\\d{4}))?`));
+  if (match && IMPORT_MONTHS[match[2]]) {
+    return { year: match[3] ? Number(match[3]) : null, month: IMPORT_MONTHS[match[2]] };
+  }
+  const numeric = lower.match(/(?:^|[^\d])(\d{1,2})[./](\d{4})(?![\d])/);
+  if (numeric && Number(numeric[1]) >= 1 && Number(numeric[1]) <= 12) {
+    return { year: Number(numeric[2]), month: Number(numeric[1]) };
+  }
+  return null;
+}
+
+function doctorName(value) {
+  const clean = String(value || "")
+    .replace(/^[\s\-–—•*·→>):;,]+/, "")
+    .replace(/\s*(?:[-–—:|]+\s*)?\([^)]*\)\s*$/, "")
+    .replace(/[\s:;,.\-–—]+$/, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  if (!clean || clean.length > 40) return "";
+  if (!/[a-zçğıöşü]/i.test(clean)) return "";
+  if (/^(doktor|radyolog|nöbetçi|nobetci|isim|ad soyad|tarih|gün|gun|toplam|not|ay|liste)$/i.test(clean)) return "";
+  if (HEADER_RE.test(lowerTr(clean)) || STOP_RE.test(lowerTr(clean))) return "";
+  return titleTr(clean);
+}
+
+function doctorTable(text) {
+  const lines = String(text).replace(/\r\n?/g, "\n").split("\n");
+  const separator = tableSeparator(lines);
+  if (!separator) return null;
+  const rows = lines.map((line) => line.split(separator).map((cell) => cell.trim())).filter((row) => row.some(Boolean));
+  const headerIndex = rows.findIndex((row) => {
+    const numbers = row.filter((cell) => /^\d{1,2}$/.test(cell) && Number(cell) >= 1 && Number(cell) <= 31).length;
+    return numbers >= 3;
+  });
+  if (headerIndex < 0) return null;
+  const header = rows[headerIndex];
+  const days = header.map((cell, index) => ({ index, day: Number(cell) })).filter((entry) => /^\d{1,2}$/.test(header[entry.index]) && entry.day >= 1 && entry.day <= 31);
+  const entries = [];
+  for (const row of rows.slice(headerIndex + 1)) {
+    for (const column of days) {
+      const name = doctorName(row[column.index] || "");
+      if (name) entries.push({ day: column.day, name });
+    }
+  }
+  return entries.length ? entries : null;
+}
+
+function parseDoctorList(text) {
+  const trimmed = String(text || "").replace(/\u00a0/g, " ").trim();
+  if (!trimmed) return { entries: [], skipped: [] };
+  const table = doctorTable(trimmed);
+  if (table) return { entries: table, skipped: [] };
+
+  const entries = [];
+  const skipped = [];
+  let current = 0;
+  const push = (day, name) => {
+    if (day < 1 || day > 31 || !name) return;
+    const exists = entries.find((entry) => entry.day === day);
+    if (exists) exists.name = name;
+    else entries.push({ day, name });
+  };
+  const pairRegex = new RegExp("(^|[^\\d])(\\d{1,2})\\s*[.)\\-–—:]?\\s*([^0-9][^,;|/\\d]{1,40})", "g");
+  // "1. Cahit", "10.Burhan", "3 Ayça", "5: Ömer Faruk": gün numarası + isim.
+  const dayCellRegex = /^[\s\-–—•*·→>):;]*(\d{1,2})\s*[.)\-–—:]?\s*(.*)$/;
+
+  for (const raw of trimmed.replace(/\r\n?/g, "\n").split("\n")) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (/^[-=_*•·\s]+$/.test(line)) continue;
+    const lower = lowerTr(line);
+    if (doctorListMonth(line) && !/\d{1,2}\s*[.)\-–—:]\s*[a-zçğıöşü]/.test(lower)) continue;
+
+    const match = line.match(dayCellRegex);
+    if (match && Number(match[1]) >= 1 && Number(match[1]) <= 31) {
+      const day = Number(match[1]);
+      const rest = match[2].trim();
+      const name = doctorName(rest);
+      // "1: Cahit, 2: Mehmethan": tek satırda birden çok gün. Önce "1:" sonrası kesilir,
+      // böylece "1: Cahit, 2: Mehmethan" ilk isme iki isim yazmaz.
+      const embedded = new RegExp(pairRegex.source, "g").exec(rest);
+      if (embedded) {
+        const first = doctorName(rest.slice(0, embedded.index));
+        if (first) push(day, first);
+        for (const pair of [...rest.matchAll(pairRegex)]) {
+          const pairDay = Number(pair[2]);
+          const pairName = doctorName(pair[3]);
+          if (pairDay >= 1 && pairDay <= 31 && pairName) {
+            push(pairDay, pairName);
+            current = pairDay;
+          }
+        }
+        continue;
+      }
+      current = day;
+      if (name) push(day, name);
+      continue;
+    }
+
+    // "Cahit" gibi günsüz satırlar: bir önceki numaranın devamı.
+    if (current && !/\d/.test(line)) {
+      const name = doctorName(line);
+      if (name && !entries.some((entry) => entry.day === current)) {
+        push(current, name);
+        continue;
+      }
+    }
+
+    skipped.push(line);
+  }
+
+  entries.sort((a, b) => a.day - b.day);
+  return { entries, skipped };
+}
+
+/** Liste hangi aya yazılacak? Metinde ay yoksa seçili günün ayı; ay geride kalmışsa sonraki yıl. */
+function doctorListTarget(text, refKey) {
+  const ref = parseKey(refKey);
+  const found = doctorListMonth(text);
+  if (found) {
+    const year = found.year || ref.getFullYear();
+    return { year, month: found.month };
+  }
+  const numbers = [...String(text).matchAll(/(?:^|[^\d])(\d{1,2})(?![\d])/g)].map((match) => Number(match[1]));
+  const wraps = numbers.some((value) => value >= 28) && numbers.some((value) => value <= 3);
+  if (wraps && ref.getMonth() === 11) return { year: ref.getFullYear() + 1, month: 1 };
+  return { year: ref.getFullYear(), month: ref.getMonth() + 1 };
+}
+
+function doctorListPreviewHtml(entries, target, replace) {
+  const monthLabel = `${MONTHS[target.month - 1]} ${target.year}`;
+  const chips = entries
+    .map((entry) => `<div class="doctor-list-row${replace ? " is-replace" : ""}"><span class="doctor-list-day">${entry.day}</span><span class="doctor-list-name">${esc(entry.name)}</span></div>`)
+    .join("");
+  return `<p class="import-summary">${esc(`${monthLabel} · ${entries.length} gün`)}<span>${replace ? "Boş günler temizlenir" : "Boş günlere yazılır"}</span></p><div class="doctor-list-grid">${chips}</div>`;
+}
+
+function doctorImportRefs() {
+  const text = el("doctor-list-text").value;
+  const target = doctorListTarget(text, selected);
+  const parsed = parseDoctorList(text);
+  const valid = parsed.entries.filter((entry) => dateKeyFrom(target.year, target.month, entry.day));
+  return { text, target, entries: valid, skipped: parsed.skipped };
+}
+
+function renderDoctorImportPreview() {
+  const box = el("doctor-list-preview");
+  const button = el("doctor-list-apply");
+  if (!box) return;
+  const { text, target, entries, skipped } = doctorImportRefs();
+  el("doctor-list-month").textContent = text.trim() ? `${MONTHS[target.month - 1]} ${target.year}` : "Ay seçilmedi";
+  if (!entries.length) {
+    box.innerHTML = `<p class="import-empty">Listeden gün ve isim çıkarılamadı. Her satır "1. Cahit" gibi olsun; gün numarası 1-31 arası olmalı.</p>${
+      skipped.length ? `<p class="import-skip">Atlanan: ${esc(skipped.slice(0, 2).join(" · "))}</p>` : ""
+    }`;
+    button.disabled = true;
+    button.textContent = "Listeyi uygula";
+    return;
+  }
+  box.innerHTML = doctorListPreviewHtml(entries, target, el("doctor-list-replace").checked) +
+    (skipped.length ? `<details><summary class="import-skip">Atlanan satırlar</summary><p class="import-skip">${esc(skipped.slice(0, 6).join("\n"))}</p></details>` : "");
+  button.disabled = false;
+  button.textContent = `Listeyi uygula (${entries.length} gün)`;
+}
+
+async function applyDoctorList() {
+  if (!ADMIN_MODE) return;
+  const { target, entries } = doctorImportRefs();
+  if (!entries.length) return;
+  const replace = el("doctor-list-replace").checked;
+  const monthKey = `${target.year}-${pad(target.month)}-`;
+  const monthName = `${MONTHS[target.month - 1]} ${target.year}`;
+  const written = new Set(entries.map((entry) => entry.day));
+  const filled = Object.keys(state.days).filter((key) => key.startsWith(monthKey) && state.days[key].doctor);
+  let cleared = 0;
+  if (replace) {
+    for (const key of filled) {
+      const day = Number(key.slice(8, 10));
+      if (written.has(day)) continue;
+      const entry = state.days[key];
+      delete entry.doctor;
+      cleared += 1;
+      if (!dayHasContent(entry)) delete state.days[key];
+    }
+  }
+  let changed = 0;
+  for (const entry of entries) {
+    const key = dateKeyFrom(target.year, target.month, entry.day);
+    if (!key) continue;
+    const day = ensureDay(key);
+    if (!day.doctor || day.doctor.name !== entry.name) changed += 1;
+    day.doctor = { name: entry.name, note: (day.doctor && day.doctor.note) || "" };
+  }
+  if (!changed && !cleared) {
+    toast(`${monthName} doktor listesi zaten bu şekilde.`);
+    return;
+  }
+  save();
+  render();
+  const first = dateKeyFrom(target.year, target.month, entries[0].day);
+  if (first) setDate(first);
+  toast(
+    `${monthName}: ${entries.length} gün yazıldı${changed !== entries.length ? ` (${changed} değişti)` : ""}${
+      cleared ? ` · ${cleared} boş gün temizlendi` : ""
+    }.`,
+  );
+}
+
+function fillDoctorListExample() {
+  const target = doctorListTarget("", selected);
+  const names = ["Cahit", "Mehmethan", "Ayça", "Burhan", "Ömer Faruk"];
+  const lines = [`${MONTHS[target.month - 1].toLocaleUpperCase("tr-TR")} ${target.year}`];
+  for (let day = 1; day <= 31; day += 1) lines.push(`${day}. ${names[(day - 1) % names.length]}`);
+  el("doctor-list-text").value = lines.join("\n");
+  renderDoctorImportPreview();
+}
+
+/* ---------- Nöbetçi radyolog diyaloğu ---------- */
+function openDoctorDialog() {
+  if (!ADMIN_MODE) return;
+  const doctor = getDay(selected).doctor;
+  el("doctor-title").textContent = doctor ? "Nöbetçi radyoloğu düzenle" : "Nöbetçi radyolog ekle";
+  el("doctor-date").textContent = `${longDate(selected)} · ${weekdayOf(selected)}`;
+  el("doctor-name").value = doctor ? doctor.name : "";
+  el("doctor-note").value = doctor ? doctor.note : "";
+  el("doctor-error").hidden = true;
+  el("doctor-delete").hidden = !doctor;
+  openDialog(el("doctor-dialog"));
+  setTimeout(() => el("doctor-name").focus(), 60);
+}
+
+async function deleteDoctor() {
+  const doctor = getDay(selected).doctor;
+  if (!doctor) return;
+  const ok = await askConfirm({ text: `${longDate(selected)} için nöbetçi radyolog (${doctor.name}) kaldırılsın mı?`, ok: "Kaldır" });
+  if (!ok) return;
+  const entry = state.days[selected];
+  if (entry) {
+    delete entry.doctor;
+    if (!dayHasContent(entry)) delete state.days[selected];
+  }
+  save();
+  render();
+  toast("Nöbetçi radyolog kaldırıldı.");
+}
+
 /* ---------- Paylaşım ---------- */
 function buildShareText() {
   const day = getDay(selected);
   const lines = [`${state.settings.dept || "Radyoloji"} · ${longDate(selected)} ${weekdayOf(selected)}`];
   const notice = String((state.notice && state.notice.text) || "").trim();
   if (notice) lines.push("", `DUYURU: ${notice}`);
+  if (day.doctor) lines.push("", "NÖBETÇİ RADYOLOG", `• ${day.doctor.name}${day.doctor.note ? ` (${day.doctor.note})` : ""}`);
   lines.push("", "GÜNÜN EKİBİ");
   const team = sortTeam(day.team);
   if (team.length) {
@@ -3206,6 +3506,46 @@ function bindEvents() {
 
   el("add-member").addEventListener("click", () => openMemberDialog(null));
   el("sync-shift").addEventListener("click", importShiftTeam);
+
+  el("add-doctor").addEventListener("click", () => openDoctorDialog());
+  el("doctor-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = el("doctor-name").value.trim();
+    if (!name) {
+      el("doctor-error").hidden = false;
+      el("doctor-error").textContent = "Ad soyad gerekli.";
+      el("doctor-name").focus();
+      return;
+    }
+    const day = ensureDay(selected);
+    day.doctor = { name: name.slice(0, 60), note: el("doctor-note").value.trim().slice(0, 80) };
+    save();
+    render();
+    closeDialog(el("doctor-dialog"));
+    toast("Nöbetçi radyolog kaydedildi.");
+  });
+  el("doctor-delete").addEventListener("click", async () => {
+    const doctor = getDay(selected).doctor;
+    if (!doctor) return;
+    const ok = await askConfirm({ text: `${longDate(selected)} için nöbetçi radyolog (${doctor.name}) kaldırılsın mı?`, ok: "Kaldır" });
+    if (!ok) return;
+    const entry = state.days[selected];
+    if (entry) {
+      delete entry.doctor;
+      if (!dayHasContent(entry)) delete state.days[selected];
+    }
+    save();
+    render();
+    closeDialog(el("doctor-dialog"));
+    toast("Nöbetçi radyolog kaldırıldı.");
+  });
+  el("doctor-list-text").addEventListener("input", () => {
+    clearTimeout(importTimer);
+    importTimer = setTimeout(renderDoctorImportPreview, 250);
+  });
+  el("doctor-list-replace").addEventListener("change", renderDoctorImportPreview);
+  el("doctor-list-example").addEventListener("click", fillDoctorListExample);
+  el("doctor-list-apply").addEventListener("click", applyDoctorList);
 
   el("notice-input").addEventListener("input", () => {
     if (!ADMIN_MODE) return;

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T11:57:22.127Z",
+  "updatedAt": "2026-12-13T20:08:09.610Z",
   "settings": {
     "title": "Günün Panosu",
     "dept": "Radyoloji"
@@ -1166,6 +1166,10 @@
         "text": "HAVUÇLU ARPA ŞEHRİYE ÇORBASI\nKIYMALI MANTI\nSEBZE BUKETİ\nSUPANGLE\nGÖBEK + HAVUÇ + KIRMIZI LAHANA + YOĞURT",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Mehmet",
+        "note": ""
       }
     },
     "2026-11-05": {
@@ -1790,6 +1794,10 @@
         "text": "SÜTLÜ ISPANAK ÇORBASI\nET ÇÖKERTME\nNOHUTLU PİRİNÇ PİLAVI\nAYRAN\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + ACILI EZME",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Cahit",
+        "note": ""
       }
     },
     "2026-12-02": {
@@ -1848,6 +1856,10 @@
         "text": "EZOGELİN ÇORBASI\nKIYMALI LAZANYA\nSEBZE BUKETİ\nÇİKOLTA SOSLU MOZAİK PASTA\nGÖBEK + ROKA + KIRMIZI LAHANA + HAVUÇ TARATOR",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Mehmethan",
+        "note": ""
       }
     },
     "2026-12-03": {
@@ -1906,6 +1918,10 @@
         "text": "DÜĞÜN ÇORBASI\nTAVUK HAMBURGER / ELMA DİLİM PATATES\nTULUMBA TATLISI\nCOLA / FANTA / AYRAN\nELMALI ROKA SALATA + GÖBEK + HAVUÇ + ZEYTİNYAĞLIZEYTİNYAĞLI FASULYE",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Ayça",
+        "note": ""
       }
     },
     "2026-12-04": {
@@ -1964,6 +1980,10 @@
         "text": "DEREOTLU KABAK ÇORBASI\nETLİ KURU FASÜLYE\nŞEHRİYELİ PİRİNÇ PİLAV\nAYVA TATLISI\nGÖBEK + HAVUÇ + KIRMIZI LAHANA + CACIK",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Burhan",
+        "note": ""
       }
     },
     "2026-12-05": {
@@ -2029,6 +2049,10 @@
         "text": "SÜZME MERCİMEK ÇORBASI\nİSVEÇ KÖFTE\nNAPOLİTEN SOSLU SPAGETTİ\nMANDALİNA\nGÖBEK SALATA + HAVUÇ + DOMATES SALATALIK BİBER SÖĞÜŞ + ZEYTİNYAĞLI KEREVİZ",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Ömer Faruk",
+        "note": ""
       }
     },
     "2026-12-07": {
@@ -2087,6 +2111,10 @@
         "text": "SÜTLÜ HAVUÇ ÇORBA\nET DÖNER İSKENDER\nŞEHRİYELİ BULGUR PİLAVI\nPORTAKAL\nGÖBEK + HAVUÇ + KIRMIZI LAHANA + YOĞURTLU KEREVİZ",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Burhan",
+        "note": ""
       }
     },
     "2026-12-08": {
@@ -2152,6 +2180,10 @@
         "text": "ERİŞTELİ YEŞİL MERCİMEKLİ ÇORBA\nPİLİÇ PİRZOLA AYVA DİLİM PATATAS EŞLİĞİNDE\nPİRİNÇ PİLAVI\nTAHİNLİ KUP\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + YOĞURTLU PATLICAN",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Cahit",
+        "note": ""
       }
     },
     "2026-12-09": {
@@ -2217,6 +2249,10 @@
         "text": "TAVUKSUYU ÇORBASI\nETSİZ MEVSİM TÜRLÜ\nİÇLİ KÖFTE\nELMA\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + YOĞURT",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Burcu",
+        "note": ""
       }
     },
     "2026-12-10": {
@@ -2282,6 +2318,10 @@
         "text": "SEBZE ÇORBASI\nŞİŞ KÖFTE YANINA KÖZ DOMATES VE BİBER\nNAPOLİTEN SOSLU MAKARNA\nAYRAN\nMEVSİM SALATA + KIRMIZI LAHANA + DOMATES SALATALIK BİBER SÖĞÜŞ + ACILI EZME",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Burhan",
+        "note": ""
       }
     },
     "2026-12-11": {
@@ -2347,6 +2387,10 @@
         "text": "DÜĞÜN ÇORBASI (KIRMIZI)\nETLİ BEZELYE YEMEĞİ\nPİRİNÇ PİLAVI\nTULUMBA TATLISI\nMEVSİM SALATA + KIRMIZI LAHANA + DOMATES SALATALIK BİBER SÖĞÜŞ + CACIK",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Mehmethan",
+        "note": ""
       }
     },
     "2026-12-12": {
@@ -2412,6 +2456,10 @@
         "text": "SÜTLÜ KABAK ÇORBASI\nKARIŞIK PİZZA / PATATES\nCOLA / FANTA / AYRAN\nKEŞKÜL\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + SEBZE BUKETİ",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Ömer Faruk",
+        "note": ""
       }
     },
     "2026-12-13": {
@@ -2442,6 +2490,10 @@
         "text": "SÜZME MERCİMEK\nGÜVEÇTE KIYMALI ISPANAK KAŞARLI\nPATATESLİ TEPSİ BÖREĞİ\nMANDALİNA\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + HAYDARİ",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Mehmet",
+        "note": ""
       }
     },
     "2026-12-14": {
@@ -2507,6 +2559,10 @@
         "text": "DEREOTLU KABAK ÇORBASI\nETLİ ALİ NAZİK\nZERDAÇALLI PİLAV\nSICAK İRMİK HELVASI\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + KÖZ PATLICAN SALATASI",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Burcu",
+        "note": ""
       }
     },
     "2026-12-15": {
@@ -2572,6 +2628,10 @@
         "text": "SEBZE ÇORBA\nİNEGÖL KÖFTE\nBULGUR PİLAVI\nPORTAKAL\nHAVUÇ - GÖBEK - KIRMIZI LAHANA + ACILI EZME",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Cahit",
+        "note": ""
       }
     },
     "2026-12-16": {
@@ -2637,6 +2697,10 @@
         "text": "MERCİMEK ÇORBASI\nÇITIR TAVUK / ELMA DİLİM PATATES İLE\nPENNE MAKARNA\nAYRAN\nGÖBEK + HAVUÇ + KIRMIZI LAHANA + ZEYTİNYAĞLI PIRASA",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Ayça",
+        "note": ""
       }
     },
     "2026-12-17": {
@@ -2695,6 +2759,10 @@
         "text": "MAHLUTA ÇORBA\nBEYAZ LAHANA SARMASI\nPATATESLİ BÖREK\nAYVA TATLISI\nHAVUÇ + KIRMIZI LAHANA + DOMATES SALATALIK BİBER SÖĞÜŞ + YOĞURT",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Hüseyin",
+        "note": ""
       }
     },
     "2026-12-18": {
@@ -2760,6 +2828,10 @@
         "text": "NANELİ YOĞURT ÇORBASI\nETLİ KURU FASÜLYE\nŞEHRİYELİ PİRİNÇ PİLAV\nMANDALİNA\nHAVUÇ + KIRMIZI LAHANA + DOMATES SALATALIK BİBER SÖĞÜŞ + TURŞU",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Burcu",
+        "note": ""
       }
     },
     "2026-12-19": {
@@ -2825,6 +2897,10 @@
         "text": "DOMATES ÇORBASI\nTAVUK TANTUNİ\nKEŞKEK\nOSMANLI TULUMBA\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + YOĞURTLU SEMİZOTU",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Ömer Faruk",
+        "note": ""
       }
     },
     "2026-12-20": {
@@ -2855,6 +2931,10 @@
         "text": "EZOGELİN ÇORBA\nKIYMALI PATLICAN OTURTMA\nGARNİTÜR PİRİNÇ PİLAVI\nYOĞURT\nGÖBEK + HAVUÇ + KIRMIZI LAHANA + ZEYTİNYAĞLI PORTAKALLI KEREVİZ",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Burcu",
+        "note": ""
       }
     },
     "2026-12-21": {
@@ -2863,6 +2943,10 @@
         "text": "EZOGELİN ÇORBA\nET İSKENDER\nMELEK PİLAVI\nMANDALİNA\nHAVUÇ + KIRMIZI LAHANA + DOMATES SALATALIK BİBER SÖĞÜŞ + YOĞURT",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Ayça",
+        "note": ""
       }
     },
     "2026-12-22": {
@@ -2871,6 +2955,10 @@
         "text": "TAVUKSUYU ÇORBA (KIRMIZI)\nEKŞİLİ ETLİ NOHUTLU PATLICAN YEMEĞİ\nBULGUR PİLAVI\nTRİLİÇE\nGÖBEK + KIRMIZI LAHANA + DOMATES SALATALIK BİBER SÖĞÜŞ + HAVUÇ TARATOR",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Cahit",
+        "note": ""
       }
     },
     "2026-12-23": {
@@ -2879,6 +2967,10 @@
         "text": "DOMATES ÇORBASI\nÇİN USULÜ ACILI-TATLI TAVUK SOTE\nPENNE MAKARNA\nKARIŞIK MEYVE\nSALAT BAR + AYVALI KEREVİZ",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Burhan",
+        "note": ""
       }
     },
     "2026-12-24": {
@@ -2887,6 +2979,10 @@
         "text": "MERCİMEK ÇORBA\nADANA KEBAP (ACISIZ) / LAVAŞ KÖZ DOMATES VE BİBER İLE\nMEYHANE BURGUR PİLAVI\nAYRAN\nELMALI ROKA SALATA + HAVUÇ + DOMATES SALATALIK BİBER SÖĞÜŞ + ACILI EZME",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Halit",
+        "note": ""
       }
     },
     "2026-12-25": {
@@ -2895,6 +2991,10 @@
         "text": "DÜĞÜN ÇORBASI\nISPANAK KUBBE\nLİMON SOSLU MAKARNA\nTAHİNLİ SÜT HELVASI\nHAVUÇ + KIRMIZI LAHANA + PEMBE SULTAN",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Mehmethan",
+        "note": ""
       }
     },
     "2026-12-26": {
@@ -2903,6 +3003,10 @@
         "text": "EZOGELİN ÇORBA\nPİLİÇ FLORENTİN\nZERDEÇALLI PİRİNÇ PİLAVI\nFIRIN SÜTLAÇ\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + ZEYTİNYAĞLI PIRASA",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Burcu",
+        "note": ""
       }
     },
     "2026-12-27": {
@@ -2911,6 +3015,10 @@
         "text": "SÜTLÜ ISPANAK ÇORBASI\nKIYMALI YUFKADA PAŞA KEBABI\nARPA ŞEHRİYE PİLAVI\nMEYVE\nMEVSİM SALATA + HAYDARİ",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Mehmet",
+        "note": ""
       }
     },
     "2026-12-28": {
@@ -2919,6 +3027,10 @@
         "text": "KAZDAĞI ÇORBA\nPÜRELİ ROSTO KÖFTE\nSEBZELİ BULGUR PİLAVI\nLİMONLU REVANİ\nGÖBEK + HAVUÇ + K.LAHANA + HAYDARİ",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Burcu",
+        "note": ""
       }
     },
     "2026-12-29": {
@@ -2927,6 +3039,10 @@
         "text": "SEBZE ÇORBA (KIRMIZI)\nETLİ BARBUNYA\nŞEHRİYELİ PİLAV\nOSMANLI TULUMBA\nGÖBEK + ROKA + K.LAHANA + CACIK",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Cahit",
+        "note": ""
       }
     },
     "2026-12-30": {
@@ -2935,6 +3051,10 @@
         "text": "EZOGELİN ÇORBASI\nET DÖNER PARMAK PATATES EŞLİĞİNDE\nSADE PİRİNÇ PİLAVI\nKALBURABASTI TATLISI\nGÖBEK + HAVUÇ + K.LAHANA + ACILI EZME",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Burhan",
+        "note": ""
       }
     },
     "2026-12-31": {
@@ -2943,6 +3063,10 @@
         "text": "BALKABAĞI ÇORBA\nHİNDİ TANDIR HAVUÇ, KAPYA BİBER, BEZELYE GARNİTÜR İLE\nİÇ PİLAV\nYILBAŞI PASTASI\nGÖBEK + DOMATES + SALATALIK + ÇİĞ KÖFTE",
         "updatedAt": 1796160368859,
         "img": ""
+      },
+      "doctor": {
+        "name": "Mehmet",
+        "note": ""
       }
     }
   },

@@ -41,6 +41,7 @@ Sonra `phones.enc` commit'lenip push edilir; `sw.js` önbellek adı commit ile d
 ## Özellikler
 
 
+- **Nöbetçi radyolog:** ekip ekranının en üstünde günün nöbetçi doktoru tek kart olarak görünür (teknikerler gibi günlük). Aylık liste **Ayarlar → Nöbetçi radyolog listesi**'nden topluca yapıştırılır (`1. Cahit` satırları, `1 2 3` başlıklı tablo ya da `1: Cahit, 2: Mehmethan` tek satırı); ay adı yazılmazsa seçili günün ayı kullanılır. Herhangi bir gün için **Doktor ekle** ile tek isim de girilebilir; liste güncellendikçe web sitesinden değiştirilebilir.
 - **Günün ekibi:** vardiyaya göre gruplu liste (08–16, 16–24, 24–08, idari, izinli); geçerli vardiya açık, diğerleri tek satıra katlanmış. Telefon/dahili için `tel:` bağlantısı, kişi notu.
 - **Günün yemeği:** ekip ekranının altında kart; çok satırlı menü, dünkü menüyü kopyalama.
 - **Notlar:** etiketli (Sabit / Arıza / Duyuru / Hatırlatma), durum noktalı (Açık / Tamamlandı), yazar, saat, sabitleme; Tümü / Bugün / Sabit / Açık filtreleri.
@@ -107,7 +108,7 @@ E-Tablo'ya giremeden, çizelgenin fotoğrafından da liste çıkarılabilir:
 
 1. `?admin=1` adresini açın (yer imine ekleyin). Duyuruları **Ayarlar → Duyuru şeridi**'nden yazın; üstteki düzenle düğmesi de oraya götürür.
 2. Üstteki turuncu/kırmızı yazı **"Yayınlanmamış değişiklikler var"** olduğunda değişiklikler yalnızca sizde demektir.
-3. Ekip / Rehber / Notlar sekmelerinde düzenleyin. **Listeden içe aktar** ile Excel, Word veya WhatsApp metnini kullanın.
+3. Ekip / Rehber / Notlar sekmelerinde düzenleyin. **Listeden içe aktar** ile Excel, Word veya WhatsApp metnini kullanın. Nöbetçi radyolog listesini **Ayarlar → Nöbetçi radyolog listesi**'ne aylık olarak topluca yapıştırın.
 4. **Yayınla** → "Yayınlandı" yazısı çıkar. GitHub Pages 1-2 dakika içinde güncellenir.
 5. Ekip sayfayı yenilediğinde (ya da birkaç dakika sonra kendiliğinden) yeni içeriği görür.
 6. Yayından sonra düzenlemeye devam edecekseniz sayfayı yenileyin. Açık kalan eski sekme eski listeyi taşır; sonraki **Yayınla** başka yerden yapılan değişiklikleri geri alabilir.
@@ -148,7 +149,7 @@ Yayın ayarları olmadan da düzenleyip `content.json` indirebilirsiniz.
 index.html            arayüz (görüntüleme + yönetici modu)
 styles.css            mobil + masaüstü stilleri
 app.js                tüm işlevler (bağımlılık yok)
-content.json          YAYINLANAN İÇERİK — tek veri kaynağı
+content.json          YAYINLANAN İÇERİK — tek veri kaynağı (gün kaydında team, doctor, meal)
 phones.enc            şifreli cep numaraları (AES-GCM)
 manifest.webmanifest  uygulama bilgileri
 sw.js                 çevrimdışı kabuk; content.json her zaman ağdan

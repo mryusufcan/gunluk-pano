@@ -139,6 +139,21 @@
         <section class="view is-active" data-view="ekip" aria-label="Günün ekibi">
           <div class="view-col">
             <div class="section-head">
+              <h2>Nöbetçi radyolog</h2>
+              <span class="pill soft" id="doctor-pill" hidden>Girildi</span>
+              <span class="section-note">Aylık liste</span>
+            </div>
+            <div class="panel doctor-panel">
+              <div id="doctor-card" class="doctor-card"></div>
+              <div class="panel-actions" id="doctor-actions">
+                <button id="add-doctor" class="btn secondary" type="button">Doktor ekle</button>
+                <button class="btn secondary" type="button" data-goto="ayarlar">Aylık liste</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="view-col">
+            <div class="section-head">
               <h2>Günün ekibi</h2>
               <span class="section-note" id="team-hint">Vardiyaya göre kimler var?</span>
             </div>
@@ -255,6 +270,33 @@
                 <option value="dark">Gece</option>
               </select>
             </label>
+          </div>
+
+          <div class="panel admin-only" id="doctor-list-panel">
+            <div class="panel-head">
+              <div>
+                <h2>Nöbetçi radyolog listesi</h2>
+                <p class="panel-hint">
+                  Aylık liste topluca buraya yapıştırılır: her satır <strong>1. Cahit</strong> gibi (ya da <strong>1 Cahit</strong>,
+                  <strong>1: Cahit</strong>). İlk satıra ay adını yazabilirsiniz (<em>ARALIK 2026</em>); yazmazsanız seçili günün ayı kullanılır.
+                  Uygula dediğinizde doktorlar her günün ekip ekranında nöbetçi radyolog olarak görünür.
+                </p>
+              </div>
+              <span class="pill soft" id="doctor-list-month">Ay seçilmedi</span>
+            </div>
+            <label class="field">
+              <span>Aylık liste</span>
+              <textarea id="doctor-list-text" rows="7" spellcheck="false" placeholder="ARALIK 2026&#10;1. Cahit&#10;2. Mehmethan&#10;3. Ayça&#10;…"></textarea>
+            </label>
+            <label class="check">
+              <input id="doctor-list-replace" type="checkbox" checked />
+              <span>Listede olmayan günlerin doktorunu sil</span>
+            </label>
+            <div id="doctor-list-preview" class="import-preview"></div>
+            <div class="panel-actions">
+              <button id="doctor-list-apply" class="btn" type="button" disabled>Listeyi uygula</button>
+              <button id="doctor-list-example" class="btn secondary" type="button">Örnek doldur</button>
+            </div>
           </div>
 
           <div class="panel admin-only">
@@ -416,6 +458,28 @@
       </nav>
     </div>
     </div>
+
+    <dialog id="doctor-dialog" class="dialog" aria-labelledby="doctor-title">
+      <form id="doctor-form" method="dialog" novalidate>
+        <h2 id="doctor-title">Nöbetçi radyolog</h2>
+        <p class="panel-hint" id="doctor-date"></p>
+        <label class="field">
+          <span>Ad soyad</span>
+          <input id="doctor-name" type="text" maxlength="60" required placeholder="Dr. Cahit Yılmaz" />
+        </label>
+        <label class="field">
+          <span>Not (isteğe bağlı)</span>
+          <input id="doctor-note" type="text" maxlength="80" placeholder="Örn. 16:00 sonrası konsültasyon" />
+        </label>
+        <p class="form-error" id="doctor-error" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" id="doctor-delete" class="btn ghost" hidden>Sil</button>
+          <span class="spacer"></span>
+          <button type="button" class="btn secondary" data-close>Vazgeç</button>
+          <button type="submit" class="btn">Kaydet</button>
+        </div>
+      </form>
+    </dialog>
 
     <dialog id="member-dialog" class="dialog" aria-labelledby="member-title">
       <form id="member-form" method="dialog" novalidate>
