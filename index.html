@@ -139,21 +139,6 @@
         <section class="view is-active" data-view="ekip" aria-label="Günün ekibi">
           <div class="view-col">
             <div class="section-head">
-              <h2>Nöbetçi radyolog</h2>
-              <span class="pill soft" id="doctor-pill" hidden>Girildi</span>
-              <span class="section-note">Aylık liste</span>
-            </div>
-            <div class="panel doctor-panel">
-              <div id="doctor-card" class="doctor-card"></div>
-              <div class="panel-actions" id="doctor-actions">
-                <button id="add-doctor" class="btn secondary" type="button">Doktor ekle</button>
-                <button class="btn secondary" type="button" data-goto="ayarlar">Aylık liste</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="view-col">
-            <div class="section-head">
               <h2>Günün ekibi</h2>
               <span class="section-note" id="team-hint">Vardiyaya göre kimler var?</span>
             </div>
@@ -179,6 +164,19 @@
                 <button id="edit-meal" class="btn secondary admin-only" type="button">Menüyü düzenle</button>
                 <button id="import-meal" class="btn secondary admin-only" type="button">Listeden içe aktar</button>
                 <button id="copy-meal" class="btn secondary admin-only" type="button">Dünkü menüyü kopyala</button>
+              </div>
+            </div>
+
+            <div class="section-head doctor-head">
+              <h2>Nöbetçi radyolog</h2>
+              <span class="pill soft" id="doctor-pill" hidden>Girildi</span>
+              <span class="section-note">Aylık liste</span>
+            </div>
+            <div class="panel doctor-panel">
+              <div id="doctor-card" class="doctor-card"></div>
+              <div class="panel-actions" id="doctor-actions">
+                <button id="add-doctor" class="btn secondary" type="button">Doktor ekle</button>
+                <button class="btn secondary" type="button" data-goto="ayarlar">Aylık liste</button>
               </div>
             </div>
           </div>

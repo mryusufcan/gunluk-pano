@@ -803,6 +803,14 @@ async function main() {
   ({ dom } = await boot({ content: doctorContent, hour: 12 }));
   doc = dom.window.document;
   check("nöbetçi doktor kartı dolu", doc.getElementById("doctor-card").textContent.includes("Cahit"));
+  {
+    // Yerleşim: teknikerler solda, sağ kolonda yemek + nöbetçi radyolog.
+    const cols = [...doc.querySelectorAll('.view[data-view="ekip"] .view-col')];
+    const heads = cols.map((col) => [...col.querySelectorAll(":scope > .section-head h2")].map((h) => h.textContent.trim()));
+    check("ekip ekranı iki kolon", cols.length === 2);
+    check("teknikerler solda", heads[0].length === 1 && heads[0][0] === "Günün ekibi");
+    check("sağ kolonda yemek ve doktor", heads[1].join("|") === "Günün yemeği|Nöbetçi radyolog");
+  }
   check("nöbetçi doktor rozeti", Boolean(q(doc, "#doctor-card .doctor-badge")));
   check("nöbetçi doktor notu", doc.getElementById("doctor-card").textContent.includes("16:00 sonrası"));
   check("nöbetçi doktor rozeti başlıkta", !doc.getElementById("doctor-pill").hidden);
