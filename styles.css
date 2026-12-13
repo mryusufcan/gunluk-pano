@@ -1437,7 +1437,8 @@ main {
   font-size: 0.74rem;
 }
 
-.person-meta a {
+/* \.call-btn kendi rengini (beyaz) korur; yoksa accent metin accent zeminde kaybolur */
+.person-meta a:not(.call-btn) {
   color: var(--accent);
 }
 
