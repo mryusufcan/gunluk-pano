@@ -41,7 +41,10 @@ Sonra `phones.enc` commit'lenip push edilir; `sw.js` önbellek adı commit ile d
 ## Özellikler
 
 
-- **Nöbetçi radyolog:** ekip ekranının en üstünde günün nöbetçi doktoru tek kart olarak görünür (teknikerler gibi günlük). Aylık liste **Ayarlar → Nöbetçi radyolog listesi**'nden topluca yapıştırılır (`1. Cahit` satırları, `1 2 3` başlıklı tablo ya da `1: Cahit, 2: Mehmethan` tek satırı); ay adı yazılmazsa seçili günün ayı kullanılır. Herhangi bir gün için **Doktor ekle** ile tek isim de girilebilir; liste güncellendikçe web sitesinden değiştirilebilir.
+- **Nöbetçi radyolog:** ekip ekranında, günün yemeğinin altında tek kart olarak görünür (teknikerler gibi günlük).
+  Aylık liste **Ayarlar → Nöbetçi radyolog listesi**'nden topluca yapıştırılır (`1. Cahit` satırları, `1 2 3` başlıklı tablo ya da `1: Cahit, 2: Mehmethan` tek satırı);
+  ay adı yazılmazsa seçili günün ayı kullanılır. Herhangi bir gün için **Doktor ekle** ile tek isim de girilebilir.
+  Doktorun cep numarası rehberden bulunur ve **telefon kilidi şifresi** girilince arama düğmesi açılır; kilitliyken maskeli görünür.
 - **Günün ekibi:** vardiyaya göre gruplu liste (08–16, 16–24, 24–08, idari, izinli); geçerli vardiya açık, diğerleri tek satıra katlanmış. Telefon/dahili için `tel:` bağlantısı, kişi notu.
 - **Günün yemeği:** ekip ekranının altında kart; çok satırlı menü, dünkü menüyü kopyalama.
 - **Notlar:** etiketli (Sabit / Arıza / Duyuru / Hatırlatma), durum noktalı (Açık / Tamamlandı), yazar, saat, sabitleme; Tümü / Bugün / Sabit / Açık filtreleri.

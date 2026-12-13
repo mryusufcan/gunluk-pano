@@ -750,6 +750,45 @@ function sortTeam(team) {
 
 let openShifts = null;
 
+// Nöbetçi adını rehberdeki radyolog kaydıyla eşler: ilk ad aynı olmalı; soyad baş
+// harfi verilmişse onu tutan kayıt tercih edilir (ör. "Mehmet Ü." kaydı "MEHMET HOCA").
+function doctorDirectoryKey(value) {
+  return String(value || "")
+    .toLocaleUpperCase("tr-TR")
+    .replace(/[^A-ZÇĞİÖŞÜ0-9 ]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function findRadiologistDoctor(name) {
+  const tokens = doctorDirectoryKey(name).split(" ").filter(Boolean);
+  if (!tokens.length) return null;
+  const pool = state.directory.filter(
+    (item) => /RADYOL/.test(doctorDirectoryKey(item.unit)) && (item.hasMobile || item.phone),
+  );
+  const matches = pool.filter((item) => doctorDirectoryKey(item.name).split(" ").includes(tokens[0]));
+  if (!matches.length) return null;
+  if (tokens[1]) {
+    const wanted = tokens[1][0];
+    const exact = matches.find((item) =>
+      doctorDirectoryKey(item.name)
+        .split(" ")
+        .some((token) => token[0] === wanted),
+    );
+    if (exact) return exact;
+  }
+  return matches.length === 1 ? matches[0] : null;
+}
+
+// Nöbetçi radyologun cep numarası: şifre girilmeden maskeli, girilince aranabilir.
+function doctorPhoneHtml(name) {
+  const item = findRadiologistDoctor(name);
+  if (!item) return "";
+  const mobiles = mobilesOf(item);
+  if (mobiles.length) return callBtn(mobiles[0], item.name);
+  return item.hasMobile ? lockedBtn(item.name) : "";
+}
+
 // Nöbetçi radyolog satırı: günün tek doktoru, teknikerlerin üstünde ayrı kart.
 function renderDoctor() {
   const box = el("doctor-card");
@@ -768,7 +807,7 @@ function renderDoctor() {
       <span class="avatar" style="--h:${hueOf(doctor.name)}" aria-hidden="true">${esc(initialsOf(doctor.name))}</span>
       <div class="person-body">
         <div class="person-name">${esc(doctor.name)}</div>
-        <div class="person-meta"><span class="doctor-badge">Nöbetçi radyolog</span>${meta}</div>
+        <div class="person-meta"><span class="doctor-badge">Nöbetçi radyolog</span>${meta}${doctorPhoneHtml(doctor.name)}</div>
       </div>
       ${
         ADMIN_MODE
@@ -3781,6 +3820,7 @@ function bindEvents() {
       }
       el("phone-pass").value = "";
       renderDirectory();
+      renderDoctor();
     });
   }
 

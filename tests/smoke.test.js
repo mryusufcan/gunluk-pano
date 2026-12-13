@@ -181,7 +181,7 @@ function q(doc, selector) {
 async function main() {
   /* ---------- 1. Görüntüleme modu ---------- */
   console.log("\n1) Görüntüleme modu (ekip)");
-  let { dom, errors } = await boot();
+  let { dom, errors } = await boot({ hour: 12 });
   let doc = dom.window.document;
   check("sayfa hatasız yüklendi", errors.length === 0, errors.join(" | "));
   check("görüntüleme modu", doc.documentElement.dataset.admin === "0");
@@ -271,7 +271,7 @@ async function main() {
 
   /* ---------- 3. Tarih gezinme ---------- */
   console.log("\n3) Tarih gezinme");
-  ({ dom } = await boot());
+  ({ dom } = await boot({ hour: 12 }));
   doc = dom.window.document;
   const firstDate = doc.getElementById("date-title").textContent;
   doc.getElementById("next-day").click();
@@ -285,7 +285,7 @@ async function main() {
 
   /* ---------- 4. Yönetici modu: ekip düzenleme ---------- */
   console.log("\n4) Yönetici modu: düzenleme");
-  ({ dom } = await boot({ mode: "admin" }));
+  ({ dom } = await boot({ mode: "admin", hour: 12 }));
   doc = dom.window.document;
   check("yönetici modu", doc.documentElement.dataset.admin === "1");
   check("yönetici çubuğu görünür", !doc.getElementById("admin-bar").hidden);
@@ -365,7 +365,7 @@ async function main() {
 
   /* ---------- 5. Yönetici modu: içe aktarma ---------- */
   console.log("\n5) Yönetici modu: liste içe aktarma");
-  ({ dom } = await boot({ mode: "admin" }));
+  ({ dom } = await boot({ mode: "admin", hour: 12 }));
   doc = dom.window.document;
   doc.getElementById("import-team").click();
   check("içe aktarma diyaloğu", doc.getElementById("import-dialog").hasAttribute("open"));
@@ -415,7 +415,7 @@ async function main() {
       days: [{ date: TODAY, weekday: 6, morning: ["s1", "s2"], evening: ["s1"], night: ["s2"] }],
     },
   };
-  ({ dom } = await boot({ mode: "admin", shiftPlan }));
+  ({ dom } = await boot({ mode: "admin", shiftPlan, hour: 12 }));
   doc = dom.window.document;
   check("nöbet düğmesi görünür", doc.getElementById("sync-shift").hidden === false);
   doc.getElementById("sync-shift").click();
@@ -454,7 +454,7 @@ async function main() {
     { id: "x2", name: "Mert Aslan", shift: "08–16", phone: "", note: "BT" },
     { id: "x3", name: "Bahar Yarenoğlu", shift: "16-24", phone: "", note: "" },
   ];
-  ({ dom } = await boot({ mode: "admin", content: sheetContent }));
+  ({ dom } = await boot({ mode: "admin", content: sheetContent, hour: 12 }));
   doc = dom.window.document;
   dom.window.fetch = async (input) => {
     const url = String(input);
@@ -479,7 +479,7 @@ async function main() {
 
   /* ---------- 6. Excel ve Word dosyası ---------- */
   console.log("\n6) Excel ve Word dosyası");
-  ({ dom } = await boot({ mode: "admin" }));
+  ({ dom } = await boot({ mode: "admin", hour: 12 }));
   doc = dom.window.document;
   doc.getElementById("import-team").click();
   const xlsx = fs.readFileSync(path.join(root, "tests/fixtures/ekip-listesi.xlsx"));
@@ -508,7 +508,7 @@ async function main() {
   );
   dom.window.close();
 
-  ({ dom } = await boot({ mode: "admin" }));
+  ({ dom } = await boot({ mode: "admin", hour: 12 }));
   doc = dom.window.document;
   doc.getElementById("import-meal").click();
   const docx = fs.readFileSync(path.join(root, "tests/fixtures/yemek-listesi.docx"));
@@ -532,6 +532,7 @@ async function main() {
   console.log("\n7) GitHub yayını");
   ({ dom } = await boot({
     mode: "admin",
+    hour: 12,
     publish: { repo: "mryusufcan/gunluk-pano", branch: "main", path: "content.json", token: "test-token" },
   }));
   doc = dom.window.document;
@@ -550,6 +551,7 @@ async function main() {
   console.log("\n8) Yayın isteği içeriği");
   const pubInstance = await boot({
     mode: "admin",
+    hour: 12,
     publish: { repo: "mryusufcan/gunluk-pano", branch: "main", path: "content.json", token: "test-token" },
   });
   const pdoc = pubInstance.dom.window.document;
@@ -573,6 +575,7 @@ async function main() {
   console.log("\n9) Yayın hatası");
   const failInstance = await boot({
     mode: "admin",
+    hour: 12,
     github: { repo: true, sha: "sha-123", putOk: false, putStatus: 500 },
     publish: { repo: "mryusufcan/gunluk-pano", branch: "main", path: "content.json", token: "test-token" },
   });
@@ -589,7 +592,7 @@ async function main() {
 
   /* ---------- 10. Görüntüleyici yenileme ve önbellek ---------- */
   console.log("\n10) Görüntüleyici yenileme ve önbellek");
-  const liveInstance = await boot();
+  const liveInstance = await boot({ hour: 12 });
   const ldoc = liveInstance.dom.window.document;
   liveInstance.store.content.days[TODAY].team.push({
     id: "a9",
@@ -613,7 +616,7 @@ async function main() {
   const draftBase = baseContent();
   draftBase.days[TODAY].team.push({ id: "a7", name: "Taslaktan Gelen", shift: "08–16", phone: "", note: "" });
   draftBase.updatedAt = Date.now() + 5000;
-  const offlineAdmin = makeDom({ mode: "admin", failContent: true, draft: draftBase });
+  const offlineAdmin = makeDom({ mode: "admin", failContent: true, draft: draftBase, hour: 12 });
   await wait(1100);
   const odoc = offlineAdmin.dom.window.document;
   check("taslak yüklendi", odoc.getElementById("team-list").textContent.includes("Taslaktan Gelen"));
@@ -626,7 +629,7 @@ async function main() {
 
   /* ---------- 11. Bozuk içerik ---------- */
   console.log("\n11) Bozuk içerik");
-  const brokenInstance = await boot({ content: { days: { "bozuk": { team: [{ name: 5 }] } }, notes: "yok" } });
+  const brokenInstance = await boot({ content: { days: { "bozuk": { team: [{ name: 5 }] } }, notes: "yok" }, hour: 12 });
   check("bozuk içerik çökertmiyor", brokenInstance.errors.length === 0, brokenInstance.errors.join(" | "));
   check("sayfa yine açıldı", brokenInstance.dom.window.document.getElementById("date-title").textContent.trim().length > 5);
   brokenInstance.dom.window.close();
@@ -646,7 +649,7 @@ async function main() {
   dom.window.close();
 
   console.log("\n13) Aylık ızgara (yönetici)");
-  ({ dom } = await boot({ mode: "admin" }));
+  ({ dom } = await boot({ mode: "admin", hour: 12 }));
   doc = dom.window.document;
   doc.getElementById("import-team").click();
   doc.getElementById("import-text").value = [
@@ -672,7 +675,7 @@ async function main() {
     team: [{ id: "a9", name: "Eski Kişi", shift: "08–16", phone: "", note: "" }],
     meal: { text: "Eski menü", updatedAt: 0 },
   };
-  ({ dom } = await boot({ mode: "admin", content: oldContent }));
+  ({ dom } = await boot({ mode: "admin", content: oldContent, hour: 12 }));
   doc = dom.window.document;
   const directoryName = doc.querySelector('#directory-editor input[data-directory="name"]');
   directoryName.value = "Sekreterya";
@@ -690,6 +693,7 @@ async function main() {
   newer.updatedAt = new Date(Date.now() + 60 * 60 * 1000).toISOString();
   const conflict = await boot({
     mode: "admin",
+    hour: 12,
     github: { repo: true, sha: "sha-999", content: Buffer.from(JSON.stringify(newer)).toString("base64") },
     publish: { repo: "mryusufcan/gunluk-pano", branch: "main", path: "content.json", token: "test-token" },
   });
@@ -908,6 +912,30 @@ async function main() {
   check("doktor silindi", doc.getElementById("doctor-card").textContent.includes("girilmemiş"));
   const afterDelete = JSON.parse(dom.window.localStorage.getItem("pano-draft"));
   check("teknikerler silinmedi", (afterDelete.days[TODAY].team || []).length === 2);
+  dom.window.close();
+
+  console.log("\n22) Nöbetçi radyolog cep numarası (kilitli/açık)");
+  const doctorPhoneContent = baseContent();
+  doctorPhoneContent.days[TODAY].doctor = { name: "Ece K.", note: "" };
+  ({ dom } = await boot({ content: doctorPhoneContent, hour: 12, phones: false }));
+  doc = dom.window.document;
+  const lockedDoctor = doc.querySelector("#doctor-card .call-btn.is-locked");
+  check("nöbetçi numara kilitli maskeli", Boolean(lockedDoctor) && lockedDoctor.textContent.includes("•••"));
+  check("nöbetçi maskeli düğme isimli", Boolean(lockedDoctor) && lockedDoctor.getAttribute("aria-label").toUpperCase().includes("ECE"));
+  check("kilitliyken tel: bağlantısı yok", doc.querySelectorAll("#doctor-card a[href^='tel:']").length === 0);
+  doc.getElementById("phone-pass").value = PHONE_PASS;
+  doc.getElementById("phone-unlock").dispatchEvent(new dom.window.Event("submit", { bubbles: true, cancelable: true }));
+  await wait(80);
+  const openDoctor = doc.querySelector("#doctor-card a.call-btn[href^='tel:']");
+  check("şifre girilince nöbetçi numara açılır", Boolean(openDoctor) && openDoctor.getAttribute("href").includes("05321112233"));
+  check("şifre girilince maskeli düğme kalkar", !doc.querySelector("#doctor-card .call-btn.is-locked"));
+  dom.window.close();
+
+  const noDoctorMatch = baseContent();
+  noDoctorMatch.days[TODAY].doctor = { name: "Halit", note: "" };
+  ({ dom } = await boot({ content: noDoctorMatch, hour: 12, phones: false }));
+  doc = dom.window.document;
+  check("rehberde olmayan doktorda arama düğmesi yok", !doc.querySelector("#doctor-card .call-btn"));
   dom.window.close();
 
   const exitCode = failures.length ? 1 : 0;
