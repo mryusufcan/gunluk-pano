@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T21:07:36.911Z",
+  "updatedAt": "2026-12-16T20:09:04.179Z",
   "settings": {
     "title": "Günün Panosu",
     "dept": "Radyoloji"
@@ -3070,7 +3070,26 @@
       }
     }
   },
-  "notes": [],
+  "notes": [
+    {
+      "id": "f5b15245-e5b7-465a-b92a-01ba15be738d",
+      "text": "Isı ve nem çizelgelerini doldurmayı unutmayalım.",
+      "author": "",
+      "ts": 1797451656965,
+      "tag": "hatirlatma",
+      "pinned": false,
+      "done": false
+    },
+    {
+      "id": "0035ae15-016e-426a-92f7-6bcf252cf820",
+      "text": "Gece nöbetinde MR ve BT cihazını yeniden başlatmayı unutmayalım.",
+      "author": "",
+      "ts": 1797451701924,
+      "tag": "",
+      "pinned": false,
+      "done": false
+    }
+  ],
   "directory": [
     {
       "id": "d1",
