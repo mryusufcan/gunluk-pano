@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T20:09:04.179Z",
+  "updatedAt": "2026-12-19T15:17:33.904Z",
   "settings": {
     "title": "Günün Panosu",
     "dept": "Radyoloji"
@@ -2938,7 +2938,64 @@
       }
     },
     "2026-12-21": {
-      "team": [],
+      "team": [
+        {
+          "id": "b4cf58bd-f7bf-4434-b3ed-4bfd74deeb1d",
+          "name": "HAZAL KAŞIKCI",
+          "shift": "08–16",
+          "phone": "",
+          "note": "MR"
+        },
+        {
+          "id": "b35c2fa7-66b9-4bec-8fb4-2561c6995c22",
+          "name": "BAHAR YARENOĞLU",
+          "shift": "08–16",
+          "phone": "",
+          "note": "BT"
+        },
+        {
+          "id": "d9290e33-5d11-4b07-ac8f-f565b0b7cc5a",
+          "name": "MERT ASLAN",
+          "shift": "08–16",
+          "phone": "",
+          "note": "RÖNT-PORT"
+        },
+        {
+          "id": "775b50da-cbc8-4989-9094-d916faaff45f",
+          "name": "KUTAY HOŞ",
+          "shift": "08–16",
+          "phone": "",
+          "note": "RÖNTGEN"
+        },
+        {
+          "id": "cff71524-30ec-447e-bc0f-2544519d00c5",
+          "name": "DAMLANUR KÖKSALAN",
+          "shift": "08–16",
+          "phone": "",
+          "note": "RÖNT-MAMO"
+        },
+        {
+          "id": "44c258cc-8067-4734-bd76-97c8c546a7f3",
+          "name": "ERCAN KURT",
+          "shift": "16–24",
+          "phone": "",
+          "note": ""
+        },
+        {
+          "id": "cf83603d-893c-49a5-9ad7-8b5a016e8f77",
+          "name": "YUSUF CAN ÖZDEMİR",
+          "shift": "16–24",
+          "phone": "",
+          "note": ""
+        },
+        {
+          "id": "cceec45d-0a19-43de-ba9d-f48dae15f69f",
+          "name": "ABDULLAH TECEN",
+          "shift": "24–08",
+          "phone": "",
+          "note": ""
+        }
+      ],
       "meal": {
         "text": "EZOGELİN ÇORBA\nET İSKENDER\nMELEK PİLAVI\nMANDALİNA\nHAVUÇ + KIRMIZI LAHANA + DOMATES SALATALIK BİBER SÖĞÜŞ + YOĞURT",
         "updatedAt": 1796160368859,
@@ -2950,7 +3007,64 @@
       }
     },
     "2026-12-22": {
-      "team": [],
+      "team": [
+        {
+          "id": "2acc6d7b-5d2f-43b8-a5dd-f8db74ad0b90",
+          "name": "BAHAR YARENOĞLU",
+          "shift": "08–16",
+          "phone": "",
+          "note": "MR"
+        },
+        {
+          "id": "e147eabb-f45e-42c3-bea3-dd77cfaf4a6a",
+          "name": "DAMLANUR KÖKSALAN",
+          "shift": "08–16",
+          "phone": "",
+          "note": "BT"
+        },
+        {
+          "id": "5d32fd99-af8c-40eb-900a-54471ac43769",
+          "name": "KUTAY HOŞ",
+          "shift": "08–16",
+          "phone": "",
+          "note": "RÖNT-PORT"
+        },
+        {
+          "id": "e39aa73d-32d6-4c78-9e9f-7244db44e3f6",
+          "name": "FATİH KARABULUT",
+          "shift": "08–16",
+          "phone": "",
+          "note": "RÖNTGEN"
+        },
+        {
+          "id": "7fc24dbb-9c7a-45df-bdc9-0a18fa9b14e0",
+          "name": "SEDANUR DEMİR",
+          "shift": "08–16",
+          "phone": "",
+          "note": "RÖNT-MAMO"
+        },
+        {
+          "id": "3565eae2-0698-422a-9068-33988e44e235",
+          "name": "ERCAN KURT",
+          "shift": "16–24",
+          "phone": "",
+          "note": ""
+        },
+        {
+          "id": "86a88ec2-cdbf-4259-a591-03ae55b44486",
+          "name": "HAZAL KAŞIKCI",
+          "shift": "16–24",
+          "phone": "",
+          "note": ""
+        },
+        {
+          "id": "b9ed062a-0ba9-4f9b-9f40-6535137deb9c",
+          "name": "MERT ASLAN",
+          "shift": "24–08",
+          "phone": "",
+          "note": ""
+        }
+      ],
       "meal": {
         "text": "TAVUKSUYU ÇORBA (KIRMIZI)\nEKŞİLİ ETLİ NOHUTLU PATLICAN YEMEĞİ\nBULGUR PİLAVI\nTRİLİÇE\nGÖBEK + KIRMIZI LAHANA + DOMATES SALATALIK BİBER SÖĞÜŞ + HAVUÇ TARATOR",
         "updatedAt": 1796160368859,
@@ -2962,7 +3076,57 @@
       }
     },
     "2026-12-23": {
-      "team": [],
+      "team": [
+        {
+          "id": "bd9b9323-2c82-4aeb-bad9-836fe8a6beaf",
+          "name": "YUSUF CAN ÖZDEMİR",
+          "shift": "08–16",
+          "phone": "",
+          "note": "MR"
+        },
+        {
+          "id": "bdec680a-61b4-4d06-91a1-d23cba465391",
+          "name": "ABDULLAH TECEN",
+          "shift": "08–16",
+          "phone": "",
+          "note": "BT"
+        },
+        {
+          "id": "3b57094f-86fd-424a-854c-8ba8ca5b2596",
+          "name": "FATİH KARABULUT",
+          "shift": "08–16",
+          "phone": "",
+          "note": "RÖNT-PORT"
+        },
+        {
+          "id": "49db3172-b736-42a0-9da3-148ec05e6fa6",
+          "name": "SEDANUR DEMİR",
+          "shift": "08–16",
+          "phone": "",
+          "note": "RÖNT-MAMO"
+        },
+        {
+          "id": "fe10756f-a965-49c0-9c8b-c85e494d772d",
+          "name": "KUTAY HOŞ",
+          "shift": "16–24",
+          "phone": "",
+          "note": ""
+        },
+        {
+          "id": "324ca18a-c07b-4728-a437-10963938f783",
+          "name": "BAHAR YARENOĞLU",
+          "shift": "16–24",
+          "phone": "",
+          "note": ""
+        },
+        {
+          "id": "0598c1ac-6094-4922-995d-dfc93eb6ba12",
+          "name": "ERCAN KURT",
+          "shift": "24–08",
+          "phone": "",
+          "note": ""
+        }
+      ],
       "meal": {
         "text": "DOMATES ÇORBASI\nÇİN USULÜ ACILI-TATLI TAVUK SOTE\nPENNE MAKARNA\nKARIŞIK MEYVE\nSALAT BAR + AYVALI KEREVİZ",
         "updatedAt": 1796160368859,
@@ -2974,7 +3138,64 @@
       }
     },
     "2026-12-24": {
-      "team": [],
+      "team": [
+        {
+          "id": "237fc399-f74a-45d4-a76a-4413433825da",
+          "name": "SEDANUR DEMİR",
+          "shift": "08–16",
+          "phone": "",
+          "note": "MR"
+        },
+        {
+          "id": "b96dd773-aab6-43eb-bc55-519ca9d667c3",
+          "name": "MERT ASLAN",
+          "shift": "08–16",
+          "phone": "",
+          "note": "BT"
+        },
+        {
+          "id": "d7496513-68b2-403c-80e4-be3f6f6d8ebb",
+          "name": "ABDULLAH TECEN",
+          "shift": "08–16",
+          "phone": "",
+          "note": "RÖNT-PORT"
+        },
+        {
+          "id": "fc201cfd-b97d-4b09-8f26-662c3547a3f3",
+          "name": "YUSUF CAN ÖZDEMİR",
+          "shift": "08–16",
+          "phone": "",
+          "note": "RÖNTGEN"
+        },
+        {
+          "id": "8d22e981-4a3a-4b11-a933-39ef4825aeed",
+          "name": "HAZAL KAŞIKCI",
+          "shift": "08–16",
+          "phone": "",
+          "note": "RÖNT-MAMO"
+        },
+        {
+          "id": "e52a3bb3-7068-43ce-af81-dd388d08a93c",
+          "name": "BAHAR YARENOĞLU",
+          "shift": "16–24",
+          "phone": "",
+          "note": ""
+        },
+        {
+          "id": "e1cb4c49-b43c-47b3-a7a5-658014c4eaed",
+          "name": "DAMLANUR KÖKSALAN",
+          "shift": "16–24",
+          "phone": "",
+          "note": ""
+        },
+        {
+          "id": "6d38ef47-0aca-46c0-84c6-c94782395c3a",
+          "name": "KUTAY HOŞ",
+          "shift": "24–08",
+          "phone": "",
+          "note": ""
+        }
+      ],
       "meal": {
         "text": "MERCİMEK ÇORBA\nADANA KEBAP (ACISIZ) / LAVAŞ KÖZ DOMATES VE BİBER İLE\nMEYHANE BURGUR PİLAVI\nAYRAN\nELMALI ROKA SALATA + HAVUÇ + DOMATES SALATALIK BİBER SÖĞÜŞ + ACILI EZME",
         "updatedAt": 1796160368859,
@@ -2986,7 +3207,57 @@
       }
     },
     "2026-12-25": {
-      "team": [],
+      "team": [
+        {
+          "id": "0f397292-0882-438d-986a-dc911fe7687b",
+          "name": "MERT ASLAN",
+          "shift": "08–16",
+          "phone": "",
+          "note": "MR"
+        },
+        {
+          "id": "2a4f2985-73de-4e79-ad65-a03c385ae975",
+          "name": "YUSUF CAN ÖZDEMİR",
+          "shift": "08–16",
+          "phone": "",
+          "note": "BT"
+        },
+        {
+          "id": "cd810af9-c6e7-4ece-abbf-a6612c7f0049",
+          "name": "FATİH KARABULUT",
+          "shift": "08–16",
+          "phone": "",
+          "note": "RÖNT-PORT"
+        },
+        {
+          "id": "eadb0dba-0ad3-4df5-9c43-8cea72d0988b",
+          "name": "HAZAL KAŞIKCI",
+          "shift": "08–16",
+          "phone": "",
+          "note": "RÖNT-MAMO"
+        },
+        {
+          "id": "1e0f0a83-ef4b-47e4-a334-e17c569cd261",
+          "name": "SEDANUR DEMİR",
+          "shift": "16–24",
+          "phone": "",
+          "note": ""
+        },
+        {
+          "id": "98b4bf94-de23-4d68-9ee2-6bd30f3f57a8",
+          "name": "ABDULLAH TECEN",
+          "shift": "16–24",
+          "phone": "",
+          "note": ""
+        },
+        {
+          "id": "c3efa1db-21de-4c3d-a587-b9b277be4633",
+          "name": "DAMLANUR KÖKSALAN",
+          "shift": "24–08",
+          "phone": "",
+          "note": ""
+        }
+      ],
       "meal": {
         "text": "DÜĞÜN ÇORBASI\nISPANAK KUBBE\nLİMON SOSLU MAKARNA\nTAHİNLİ SÜT HELVASI\nHAVUÇ + KIRMIZI LAHANA + PEMBE SULTAN",
         "updatedAt": 1796160368859,
@@ -2998,7 +3269,57 @@
       }
     },
     "2026-12-26": {
-      "team": [],
+      "team": [
+        {
+          "id": "d4451dce-14b2-41e9-89ca-98827c5b6a39",
+          "name": "KUTAY HOŞ",
+          "shift": "08–16",
+          "phone": "",
+          "note": "MR"
+        },
+        {
+          "id": "65cd97ae-388b-4a8b-9414-56300df34d3e",
+          "name": "FATİH KARABULUT",
+          "shift": "08–16",
+          "phone": "",
+          "note": "BT"
+        },
+        {
+          "id": "ce75b623-b791-471f-a27f-50f772a49f2a",
+          "name": "MERT ASLAN",
+          "shift": "08–16",
+          "phone": "",
+          "note": "RÖNT-PORT"
+        },
+        {
+          "id": "69c0a2b7-2a07-46ce-9820-a89a808169d3",
+          "name": "BAHAR YARENOĞLU",
+          "shift": "08–16",
+          "phone": "",
+          "note": "RÖNT-MAMO"
+        },
+        {
+          "id": "d4d09ebf-e2ae-418a-8f7f-5b70b9c74cd5",
+          "name": "ABDULLAH TECEN",
+          "shift": "16–24",
+          "phone": "",
+          "note": ""
+        },
+        {
+          "id": "903ef472-f181-4278-85c8-a29ecf93de91",
+          "name": "SEDANUR DEMİR",
+          "shift": "16–24",
+          "phone": "",
+          "note": ""
+        },
+        {
+          "id": "355ed561-ec22-4d44-b6c2-b55f33dc1336",
+          "name": "YUSUF CAN ÖZDEMİR",
+          "shift": "24–08",
+          "phone": "",
+          "note": ""
+        }
+      ],
       "meal": {
         "text": "EZOGELİN ÇORBA\nPİLİÇ FLORENTİN\nZERDEÇALLI PİRİNÇ PİLAVI\nFIRIN SÜTLAÇ\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + ZEYTİNYAĞLI PIRASA",
         "updatedAt": 1796160368859,
@@ -3010,7 +3331,29 @@
       }
     },
     "2026-12-27": {
-      "team": [],
+      "team": [
+        {
+          "id": "45444fa7-012b-40ce-abae-da05e5a116e5",
+          "name": "FATİH KARABULUT",
+          "shift": "08–16",
+          "phone": "",
+          "note": "MR"
+        },
+        {
+          "id": "c65824e1-e76c-46ed-9008-06f3e47cd43b",
+          "name": "DAMLANUR KÖKSALAN",
+          "shift": "16–24",
+          "phone": "",
+          "note": ""
+        },
+        {
+          "id": "7603d394-2bff-4fe2-8dd6-95aff68d4e60",
+          "name": "HAZAL KAŞIKCI",
+          "shift": "24–08",
+          "phone": "",
+          "note": ""
+        }
+      ],
       "meal": {
         "text": "SÜTLÜ ISPANAK ÇORBASI\nKIYMALI YUFKADA PAŞA KEBABI\nARPA ŞEHRİYE PİLAVI\nMEYVE\nMEVSİM SALATA + HAYDARİ",
         "updatedAt": 1796160368859,
