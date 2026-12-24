@@ -1,6 +1,6 @@
 # Günün Panosu · Radyoloji
 
-Radyoloji departmanının günlük operasyon panosu: **günün ekibi**, **günün yemeği**, **notlar**, **telefon rehberi** ve **modalite özeti**. Veri artık tarayıcıda değil, sitenin yanındaki **`content.json`** dosyasında tutulur.
+Radyoloji departmanının günlük operasyon panosu: **günün ekibi**, **günün yemeği**, **notlar**, **telefon rehberi**, **modalite özeti** ve **izin takvimi**. Veri artık tarayıcıda değil, sitenin yanındaki **`content.json`** dosyasında tutulur.
 
 - **Ekip** normal adresi açar, sadece **görüntüler**; düzenleme düğmesi görmez.
 - **Yönetici** (`?admin=1`) düzenler, listeyi içe aktarır ve **Yayınla** ile `content.json` dosyasını GitHub'a yazar. GitHub Pages 1-2 dakikada yeni hâli yayınlar.
@@ -49,6 +49,7 @@ Sonra `phones.enc` commit'lenip push edilir; `sw.js` önbellek adı commit ile d
 - **Günün yemeği:** ekip ekranının altında kart; çok satırlı menü, dünkü menüyü kopyalama.
 - **Notlar:** etiketli (Sabit / Arıza / Duyuru / Hatırlatma), durum noktalı (Açık / Tamamlandı), yazar, saat, sabitleme; Tümü / Bugün / Sabit / Açık filtreleri.
 - **Modalite özeti:** ayrı sekme; içinde bulunulan ayın gün kayıtlarından kişi başına sabah cihaz atamalarını (MR, BT, RÖNT-PORT, RÖNTGEN, RÖNT-MAMO) ve akşam/gece vardiya sayılarını tablo hâlinde gösterir. Başlıkta ay ve gün sayısı yazar; başka aya geçince kendiliğinden o ayı gösterir.
+- **İzin takvimi:** ayrı sekme; yıllık izin ve şua izni günlerini aylık ızgarada noktalarla gösterir. Güne dokununca o gün izinli olanlar (tür, tarih aralığı, gün sayısı, not) listelenir; altta o ayki tüm izin kayıtları yer alır. Yönetici **İzin ekle** ile kayıt girer, düzenler veya siler; izin kayıtları `content.json` içinde `leaves` dizisinde yayınlanır.
 - **Telefon rehberi:** ayrı sekme; arama kutusu üst başlıkta (kelime kelime de bulur, "kaya ece" → Ece Kaya), sık kullanılanlar kutucuk olarak, sonuçlarda arama düğmesi. Cep ve dahili tek satırda iki ayrı `tel:` düğmesi. Yönetici Ayarlar'dan satır ekleyip düzenler, yıldızla sık kullanılana alır. İsimlerdeki ünvan (Dr., Doç., Uzm., Radyolog…) gösterilmez; kategoriler birime göre belirlenir. Arama kutusuna **#eksik** yazınca birimi boş ya da yer tutucu (`DOKTOR`, `RADYOLOG`, `DR`, `DT`…) kayıtlar listelenir.
 - **Cep numarası kilidi:** rehberdeki cep numaraları `phones.enc` dosyasında şifreli durur. Şifre girilmeden maskeli görünür; doğru şifre girilince tıklanabilir olur ve cihazda hatırlanır.
 - **Liste içe aktarma (yönetici):** haftalık/aylık çalışma listesini veya yemek listesini yapıştırın, `.xlsx` / `.docx` seçin ya da çizelgenin **fotoğrafını** verin; tarih, gün adı, vardiya, isim ve cihaz otomatik ayrılır, aktarmadan önce önizleme gösterilir.
@@ -111,7 +112,7 @@ E-Tablo'ya giremeden, çizelgenin fotoğrafından da liste çıkarılabilir:
 
 1. `?admin=1` adresini açın (yer imine ekleyin). Duyuruları **Ayarlar → Duyuru şeridi**'nden yazın; üstteki düzenle düğmesi de oraya götürür.
 2. Üstteki turuncu/kırmızı yazı **"Yayınlanmamış değişiklikler var"** olduğunda değişiklikler yalnızca sizde demektir.
-3. Ekip / Rehber / Notlar sekmelerinde düzenleyin. **Listeden içe aktar** ile Excel, Word veya WhatsApp metnini kullanın. Nöbetçi radyolog listesini **Ayarlar → Nöbetçi radyolog listesi**'ne aylık olarak topluca yapıştırın.
+3. Ekip / Rehber / Notlar sekmelerinde düzenleyin. **Listeden içe aktar** ile Excel, Word veya WhatsApp metnini kullanın. Nöbetçi radyolog listesini **Ayarlar → Nöbetçi radyolog listesi**'ne aylık olarak topluca yapıştırın. Yıllık izin ve şua izinlerini **İzin** sekmesinde gün seçip **İzin ekle** ile girin.
 4. **Yayınla** → "Yayınlandı" yazısı çıkar. GitHub Pages 1-2 dakika içinde güncellenir.
 5. Ekip sayfayı yenilediğinde (ya da birkaç dakika sonra kendiliğinden) yeni içeriği görür.
 6. Yayından sonra düzenlemeye devam edecekseniz sayfayı yenileyin. Açık kalan eski sekme eski listeyi taşır; sonraki **Yayınla** başka yerden yapılan değişiklikleri geri alabilir.
@@ -152,7 +153,7 @@ Yayın ayarları olmadan da düzenleyip `content.json` indirebilirsiniz.
 index.html            arayüz (görüntüleme + yönetici modu)
 styles.css            mobil + masaüstü stilleri
 app.js                tüm işlevler (bağımlılık yok)
-content.json          YAYINLANAN İÇERİK — tek veri kaynağı (gün kaydında team, doctor, meal)
+content.json          YAYINLANAN İÇERİK — tek veri kaynağı (gün kaydında team, doctor, meal; izinler leaves)
 phones.enc            şifreli cep numaraları (AES-GCM)
 manifest.webmanifest  uygulama bilgileri
 sw.js                 çevrimdışı kabuk; content.json her zaman ağdan
@@ -166,9 +167,10 @@ LICENSE               MIT lisansı
 
 ```bash
 npm ci                     # yalnızca jsdom, geliştirme bağımlılığı
-npm test                   # 147 kontrol: görüntüleme, yönetici, yayın API'si,
+npm test                   # 244 kontrol: görüntüleme, yönetici, yayın API'si,
                            # duyuru, içe aktarma, önbellek, bozuk içerik,
-                           # gece vardiyası, modalite özeti, cep şifresi
+                           # gece vardiyası, modalite özeti, cep şifresi,
+                           # izin takvimi (yıllık izin · şua izni)
 python -m unittest discover tests   # çizelge ayrıştırıcısı (openpyxl gerekir)
 ```
 

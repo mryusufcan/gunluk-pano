@@ -2427,3 +2427,181 @@ main {
 .modality-summary td:first-child { text-align: left; }
 .modality-summary thead th { font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 .modality-summary tbody tr:last-child td { border-bottom: 0; }
+
+/* =========================================================
+   İzin takvimi (yıllık izin · şua izni)
+   ========================================================= */
+
+.calendar-panel { padding: 14px; }
+
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.calendar-month {
+  flex: 1;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+
+.calendar-month:hover { border-color: var(--line-strong); }
+
+.calendar-legend {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.cal-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cal-legend::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cal-color);
+}
+
+.cal-legend.is-yillik,
+.cal-dot.is-yillik { --cal-color: #0f6f66; }
+.cal-legend.is-sua,
+.cal-dot.is-sua { --cal-color: #b4690e; }
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.calendar-head {
+  padding: 2px 0 4px;
+  text-align: center;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.calendar-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 46px;
+  padding: 4px 2px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.calendar-cell.is-out {
+  background: transparent;
+  color: var(--muted);
+  opacity: 0.45;
+  cursor: default;
+}
+
+.calendar-cell.has-yillik { background: #e7f2ef; }
+.calendar-cell.has-sua { background: #fdf1e0; }
+.calendar-cell.has-yillik.has-sua {
+  background: linear-gradient(135deg, #e7f2ef 50%, #fdf1e0 50%);
+}
+
+.calendar-cell.is-today { border-color: var(--accent); }
+
+.calendar-cell.is-selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-weak);
+}
+
+.calendar-cell:not(.is-out):hover { border-color: var(--line-strong); }
+
+.calendar-day { line-height: 1; }
+
+.calendar-dots {
+  display: flex;
+  gap: 3px;
+  min-height: 6px;
+}
+
+.cal-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cal-color);
+}
+
+.leave-list { display: flex; flex-direction: column; }
+
+.leave-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.leave-row:first-child { border-top: 0; padding-top: 2px; }
+
+.leave-row .avatar {
+  width: 36px;
+  height: 36px;
+  font-size: 0.72rem;
+}
+
+.leave-tag {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.leave-tag.is-yillik {
+  background: #e7f2ef;
+  color: #0f6f66;
+}
+
+.leave-tag.is-sua {
+  background: #fdf1e0;
+  color: #8a4f06;
+}
+
+[data-theme="dark"] .calendar-cell.has-yillik { background: #16332c; }
+[data-theme="dark"] .calendar-cell.has-sua { background: #33260f; }
+[data-theme="dark"] .calendar-cell.has-yillik.has-sua {
+  background: linear-gradient(135deg, #16332c 50%, #33260f 50%);
+}
+[data-theme="dark"] .cal-legend.is-yillik,
+[data-theme="dark"] .cal-dot.is-yillik { --cal-color: #4cc9b0; }
+[data-theme="dark"] .cal-legend.is-sua,
+[data-theme="dark"] .cal-dot.is-sua { --cal-color: #e0a34a; }
+[data-theme="dark"] .leave-tag.is-yillik { background: #16332c; color: #7ad7c3; }
+[data-theme="dark"] .leave-tag.is-sua { background: #33260f; color: #e8b463; }

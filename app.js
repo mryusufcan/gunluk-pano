@@ -21,7 +21,10 @@ const SHIFT_DEVICES = ["MR", "BT", "RÖNT-PORT", "RÖNTGEN", "RÖNT-MAMO"];
 const SHIFTS = ["08–16", "16–24", "24–08", "İdari", "İzinli"];
 const SHIFT_LABELS = { "08–16": "Sabah", "16–24": "Akşam", "24–08": "Gece", "İdari": "İdari", "İzinli": "İzinli" };
 const NOTE_TAGS = { sabit: "Sabit", ariza: "Arıza", duyuru: "Duyuru", hatirlatma: "Hatırlatma" };
-const VIEWS = ["ekip", "modalite", "rehber", "notlar", "ayarlar"];
+const LEAVE_TYPES = { yillik: "Yıllık izin", sua: "Şua izni" };
+const VIEWS = ["ekip", "modalite", "rehber", "takvim", "notlar", "ayarlar"];
+// Klavye kısayolları: 1-5 arası sekmeler (eski sıra korunur, takvim 5 oldu).
+const KEY_VIEWS = ["ekip", "modalite", "rehber", "notlar", "takvim"];
 const WEEKDAYS = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
 const WEEKDAYS_SHORT = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
 const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
@@ -139,6 +142,7 @@ function blankState() {
     settings: { title: "Günün Panosu", dept: "Radyoloji" },
     days: {},
     notes: [],
+    leaves: [],
     directory: [],
     notice: { text: "", tone: "info", updatedAt: 0 },
     updatedAt: 0,
@@ -304,6 +308,22 @@ function normalizeNote(raw) {
   };
 }
 
+function normalizeLeave(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const name = str(raw.name, "", 60).trim();
+  const start = str(raw.start, "", 10).trim();
+  if (!name || !/^\d{4}-\d{2}-\d{2}$/.test(start)) return null;
+  const days = Math.min(60, Math.max(1, Math.round(Number(raw.days) || 1)));
+  return {
+    id: str(raw.id, uid(), 60),
+    name,
+    type: raw.type === "sua" ? "sua" : "yillik",
+    start,
+    days,
+    note: str(raw.note, "", 80).trim(),
+  };
+}
+
 function normalizeDay(raw) {
   const day = { team: [], meal: { text: "", updatedAt: 0 } };
   if (!raw || typeof raw !== "object") return day;
@@ -359,6 +379,10 @@ function normalizeState(raw) {
     state.notes = raw.notes.map(normalizeNote).filter(Boolean).slice(0, 300);
   }
 
+  if (Array.isArray(raw.leaves)) {
+    state.leaves = raw.leaves.map(normalizeLeave).filter(Boolean).slice(0, 500);
+  }
+
   state.notice = normalizeNotice(raw.notice);
 
   const updated = Number(raw.updatedAt);
@@ -374,6 +398,7 @@ function contentPayload() {
     settings: state.settings,
     days: state.days,
     notes: state.notes,
+    leaves: state.leaves,
     directory: state.directory,
     notice: state.notice,
   };
@@ -388,6 +413,9 @@ try {
   /* depolama kapalıysa bugünle devam */
 }
 let noteFilter = "all";
+let calendarMonth = selected.slice(0, 7);
+let selectedLeaveDay = selected;
+let editingLeaveId = null;
 let directoryQuery = "";
 let directoryGroup = "Tümü";
 let directoryEditQuery = "";
@@ -700,6 +728,10 @@ function renderHero() {
   } else if (view === "notlar") {
     el("hero-eyebrow").textContent = `${shortDate(selected)} · ${weekdayOf(selected)}`;
     title.textContent = "Notlar";
+    sub.textContent = "";
+  } else if (view === "takvim") {
+    el("hero-eyebrow").textContent = monthLabel(calendarMonth);
+    title.textContent = "İzin takvimi";
     sub.textContent = "";
   } else {
     el("hero-eyebrow").textContent = "Yönetici";
@@ -1279,7 +1311,223 @@ function renderModality() {
 function renderStats() {
   const days = Object.keys(state.days).length;
   const teams = Object.values(state.days).reduce((total, day) => total + day.team.length, 0);
-  el("stats").textContent = `${days} gün kaydı · ${teams} ekip kaydı · ${state.notes.length} not`;
+  el("stats").textContent = `${days} gün kaydı · ${teams} ekip kaydı · ${state.notes.length} not · ${state.leaves.length} izin`;
+}
+
+/* ---------- İzin takvimi ---------- */
+// Yıllık izin ve şua izni günleri takvimde işaretlenir. Kayıt: kişi + tür + başlangıç + gün sayısı.
+// Aynı kişinin birden çok izni olabilir; günler başlangıçtan itibaren sayılır (hafta sonu dahil).
+function leaveDays(leave) {
+  const list = [];
+  for (let offset = 0; offset < leave.days; offset += 1) list.push(addDays(leave.start, offset));
+  return list;
+}
+
+function leaveMap() {
+  const map = new Map();
+  for (const leave of state.leaves) {
+    for (const key of leaveDays(leave)) {
+      const list = map.get(key);
+      if (list) list.push(leave);
+      else map.set(key, [leave]);
+    }
+  }
+  return map;
+}
+
+function leaveRangeLabel(leave) {
+  const start = parseKey(leave.start);
+  const endKey = addDays(leave.start, leave.days - 1);
+  const end = parseKey(endKey);
+  if (leave.days <= 1) return longDate(leave.start);
+  if (start.getFullYear() === end.getFullYear() && start.getMonth() === end.getMonth()) {
+    return `${start.getDate()}–${end.getDate()} ${MONTHS[end.getMonth()]} ${end.getFullYear()}`;
+  }
+  if (start.getFullYear() === end.getFullYear()) {
+    return `${shortDate(leave.start)} – ${shortDate(endKey)} ${end.getFullYear()}`;
+  }
+  return `${shortDate(leave.start)} ${start.getFullYear()} – ${shortDate(endKey)} ${end.getFullYear()}`;
+}
+
+function leaveTypeLabel(type) {
+  return LEAVE_TYPES[type] || LEAVE_TYPES.yillik;
+}
+
+function monthLabel(monthKey) {
+  const [year, month] = monthKey.split("-").map(Number);
+  return `${MONTHS[month - 1]} ${year}`;
+}
+
+function shiftMonth(monthKey, amount) {
+  const [year, month] = monthKey.split("-").map(Number);
+  const date = new Date(year, month - 1 + amount, 1);
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}`;
+}
+
+function leavesInMonth(monthKey) {
+  const first = `${monthKey}-01`;
+  const last = `${monthKey}-${pad(new Date(Number(monthKey.slice(0, 4)), Number(monthKey.slice(5, 7)), 0).getDate())}`;
+  return state.leaves
+    .filter((leave) => leaveDays(leave).some((key) => key >= first && key <= last))
+    .sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name, "tr"));
+}
+
+function leavePersonOptions() {
+  const names = new Set();
+  for (const item of state.directory) if (item.name) names.add(item.name);
+  for (const day of Object.values(state.days)) for (const member of day.team) if (member.name) names.add(member.name);
+  for (const leave of state.leaves) if (leave.name) names.add(leave.name);
+  return [...names].sort((a, b) => a.localeCompare(b, "tr")).slice(0, 400);
+}
+
+function leaveRowHtml(leave, dayKey) {
+  const type = leave.type === "sua" ? "sua" : "yillik";
+  const range = leaveRangeLabel(leave);
+  return `<article class="leave-row is-${type}">
+    <span class="avatar" style="--h:${hueOf(leave.name)}" aria-hidden="true">${esc(initialsOf(leave.name))}</span>
+    <div class="person-body">
+      <div class="person-name">${esc(leave.name)}</div>
+      <div class="person-meta">
+        <span class="leave-tag is-${type}">${esc(leaveTypeLabel(type))}</span>
+        <span>${esc(range)}</span>
+        <span>${leave.days} gün</span>
+        ${leave.note ? `<span>${esc(leave.note)}</span>` : ""}
+        ${dayKey && leave.days > 1 ? `<span>${esc(`${leaveDays(leave).indexOf(dayKey) + 1}/${leave.days} gün`)}</span>` : ""}
+      </div>
+    </div>
+    ${
+      ADMIN_MODE
+        ? `<div class="person-actions">
+      <button class="mini-btn" type="button" data-edit-leave="${esc(leave.id)}" aria-label="${esc(leave.name)} iznini düzenle" title="Düzenle">${ICON_EDIT}</button>
+      <button class="mini-btn" type="button" data-delete-leave="${esc(leave.id)}" aria-label="${esc(leave.name)} iznini sil" title="Sil">${ICON_TRASH}</button>
+    </div>`
+        : ""
+    }
+  </article>`;
+}
+
+function renderCalendar() {
+  const grid = el("calendar-grid");
+  if (!grid) return;
+  const map = leaveMap();
+  const [year, month] = calendarMonth.split("-").map(Number);
+  const first = new Date(year, month - 1, 1);
+  const daysInMonth = new Date(year, month, 0).getDate();
+  const lead = (first.getDay() + 6) % 7;
+  const today = todayKey();
+
+  el("cal-month").textContent = monthLabel(calendarMonth);
+  el("cal-prev").setAttribute("aria-label", `${monthLabel(shiftMonth(calendarMonth, -1))} ayına git`);
+  el("cal-next").setAttribute("aria-label", `${monthLabel(shiftMonth(calendarMonth, 1))} ayına git`);
+
+  const heads = [1, 2, 3, 4, 5, 6, 0]
+    .map((index) => `<span class="calendar-head">${esc(WEEKDAYS_SHORT[index])}</span>`)
+    .join("");
+
+  const cells = [];
+  for (let offset = lead; offset > 0; offset -= 1) {
+    const key = keyOf(new Date(year, month - 1, 1 - offset));
+    cells.push(`<span class="calendar-cell is-out" aria-hidden="true">${parseKey(key).getDate()}</span>`);
+  }
+  for (let day = 1; day <= daysInMonth; day += 1) {
+    const key = `${calendarMonth}-${pad(day)}`;
+    const list = map.get(key) || [];
+    const types = new Set(list.map((leave) => (leave.type === "sua" ? "sua" : "yillik")));
+    const classes = ["calendar-cell"];
+    if (key === today) classes.push("is-today");
+    if (key === selectedLeaveDay) classes.push("is-selected");
+    if (types.has("yillik")) classes.push("has-yillik");
+    if (types.has("sua")) classes.push("has-sua");
+    const label = list.length
+      ? `${day} ${MONTHS[month - 1]} · ${list.map((leave) => `${leave.name} (${leaveTypeLabel(leave.type)})`).join(", ")}`
+      : `${day} ${MONTHS[month - 1]} · izin yok`;
+    cells.push(
+      `<button class="${classes.join(" ")}" type="button" data-cal-day="${key}" aria-label="${esc(label)}" aria-pressed="${key === selectedLeaveDay}">
+        <span class="calendar-day">${day}</span>
+        <span class="calendar-dots" aria-hidden="true">${
+          types.has("yillik") ? '<i class="cal-dot is-yillik"></i>' : ""
+        }${types.has("sua") ? '<i class="cal-dot is-sua"></i>' : ""}</span>
+      </button>`,
+    );
+  }
+  const tail = (7 - ((lead + daysInMonth) % 7)) % 7;
+  for (let offset = 1; offset <= tail; offset += 1) {
+    const key = keyOf(new Date(year, month - 1, daysInMonth + offset));
+    cells.push(`<span class="calendar-cell is-out" aria-hidden="true">${parseKey(key).getDate()}</span>`);
+  }
+  grid.innerHTML = heads + cells.join("");
+
+  const dayList = map.get(selectedLeaveDay) || [];
+  el("calendar-day-title").textContent = `${longDate(selectedLeaveDay)} · ${weekdayOf(selectedLeaveDay)}`;
+  el("calendar-day-hint").textContent = dayList.length
+    ? `${dayList.length} kişi izinli`
+    : ADMIN_MODE
+      ? "Bu gün için izin yok. İzin ekle ile yazabilirsiniz."
+      : "Bu gün için izin kaydı yok.";
+  el("calendar-day-list").innerHTML = dayList.length
+    ? dayList.map((leave) => leaveRowHtml(leave, selectedLeaveDay)).join("")
+    : `<div class="empty"><strong>İzin yok</strong>${
+        ADMIN_MODE ? "Takvimden gün seçip İzin ekle düğmesini kullanın." : "Yönetici izin kaydı yayınladığında burada görünür."
+      }</div>`;
+
+  const monthLeaves = leavesInMonth(calendarMonth);
+  el("calendar-month-hint").textContent = monthLeaves.length
+    ? `${monthLabel(calendarMonth)} · ${monthLeaves.length} izin kaydı`
+    : `${monthLabel(calendarMonth)} · kayıt yok`;
+  const countPill = el("leave-count");
+  countPill.hidden = !monthLeaves.length;
+  countPill.textContent = monthLeaves.length ? `${monthLeaves.length} kayıt` : "";
+  el("calendar-month-list").innerHTML = monthLeaves.length
+    ? monthLeaves.map((leave) => leaveRowHtml(leave)).join("")
+    : `<div class="empty"><strong>Bu ay izin yok</strong>Yıllık izin ve şua izni kayıtları burada listelenir.</div>`;
+
+  el("add-leave").hidden = !ADMIN_MODE;
+  el("calendar-hint").textContent = state.leaves.length
+    ? `${monthLabel(calendarMonth)} · ${monthLeaves.length} kayıt`
+    : "Yıllık izin ve şua izni günleri";
+
+  const badge = el("badge-takvim");
+  if (badge) {
+    const todayCount = (map.get(today) || []).length;
+    badge.hidden = !todayCount;
+    badge.textContent = todayCount > 9 ? "9+" : String(todayCount);
+  }
+}
+
+function openLeaveDialog(leaveId = null, startKey = null) {
+  if (!ADMIN_MODE) return;
+  editingLeaveId = leaveId || null;
+  const leave = leaveId ? state.leaves.find((item) => item.id === leaveId) : null;
+  const dayKey = leave ? leave.start : startKey || selectedLeaveDay;
+  el("leave-title").textContent = leave ? "İzni düzenle" : "İzin ekle";
+  el("leave-date").textContent = `${longDate(dayKey)} · ${weekdayOf(dayKey)}`;
+  el("leave-name").value = leave ? leave.name : "";
+  el("leave-type").value = leave ? (leave.type === "sua" ? "sua" : "yillik") : "yillik";
+  el("leave-days").value = leave ? String(leave.days) : "1";
+  el("leave-start").value = leave ? leave.start : dayKey;
+  el("leave-note").value = leave ? leave.note : "";
+  el("leave-error").hidden = true;
+  el("leave-delete").hidden = !leave;
+  el("leave-people").innerHTML = leavePersonOptions()
+    .map((name) => `<option value="${esc(name)}"></option>`)
+    .join("");
+  openDialog(el("leave-dialog"));
+  setTimeout(() => el("leave-name").focus(), 60);
+}
+
+async function deleteLeave(leaveId) {
+  const leave = state.leaves.find((item) => item.id === leaveId);
+  if (!leave) return;
+  const ok = await askConfirm({
+    text: `${leave.name} için ${leaveTypeLabel(leave.type).toLocaleLowerCase("tr-TR")} (${leaveRangeLabel(leave)}) silinsin mi?`,
+    ok: "Sil",
+  });
+  if (!ok) return;
+  state.leaves = state.leaves.filter((item) => item.id !== leaveId);
+  save();
+  render();
+  closeDialog(el("leave-dialog"));
+  toast("İzin silindi.");
 }
 
 function renderTabs() {
@@ -1302,6 +1550,11 @@ function switchView(view) {
   if (!VIEWS.includes(view)) return;
   if (view === "ayarlar" && !ADMIN_MODE) return;
   currentView = view;
+  if (view === "takvim") {
+    calendarMonth = selected.slice(0, 7);
+    selectedLeaveDay = selected;
+    renderCalendar();
+  }
   document.querySelectorAll(".view").forEach((section) => {
     section.classList.toggle("is-active", section.dataset.view === view);
   });
@@ -1318,6 +1571,8 @@ function switchView(view) {
 function setDate(key) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return;
   selected = key;
+  selectedLeaveDay = key;
+  calendarMonth = key.slice(0, 7);
   openShifts = null;
   try {
     sessionStorage.setItem("pano-date", key);
@@ -1339,6 +1594,7 @@ function render() {
   renderModality();
   renderMeal();
   renderNotes();
+  renderCalendar();
   renderDirectory();
   if (ADMIN_MODE) renderDirectoryEditor();
   renderSettings();
@@ -3586,6 +3842,79 @@ function bindEvents() {
   el("doctor-list-example").addEventListener("click", fillDoctorListExample);
   el("doctor-list-apply").addEventListener("click", applyDoctorList);
 
+  /* İzin takvimi */
+  el("cal-prev").addEventListener("click", () => {
+    calendarMonth = shiftMonth(calendarMonth, -1);
+    selectedLeaveDay = `${calendarMonth}-01`;
+    renderCalendar();
+    renderHero();
+  });
+  el("cal-next").addEventListener("click", () => {
+    calendarMonth = shiftMonth(calendarMonth, 1);
+    selectedLeaveDay = `${calendarMonth}-01`;
+    renderCalendar();
+    renderHero();
+  });
+  el("cal-month").addEventListener("click", () => {
+    const today = todayKey();
+    calendarMonth = today.slice(0, 7);
+    selectedLeaveDay = today;
+    renderCalendar();
+    renderHero();
+  });
+  el("calendar-grid").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-cal-day]");
+    if (!button) return;
+    selectedLeaveDay = button.dataset.calDay;
+    renderCalendar();
+  });
+  el("add-leave").addEventListener("click", () => openLeaveDialog(null, selectedLeaveDay));
+  el("leave-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!ADMIN_MODE) return;
+    const name = el("leave-name").value.trim();
+    const start = el("leave-start").value;
+    if (!name) {
+      el("leave-error").hidden = false;
+      el("leave-error").textContent = "Ad soyad gerekli.";
+      el("leave-name").focus();
+      return;
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(start)) {
+      el("leave-error").hidden = false;
+      el("leave-error").textContent = "Başlangıç tarihi gerekli.";
+      el("leave-start").focus();
+      return;
+    }
+    const leave = {
+      id: editingLeaveId || uid(),
+      name: name.slice(0, 60),
+      type: el("leave-type").value === "sua" ? "sua" : "yillik",
+      start,
+      days: Math.min(60, Math.max(1, Math.round(Number(el("leave-days").value) || 1))),
+      note: el("leave-note").value.trim().slice(0, 80),
+    };
+    const index = state.leaves.findIndex((item) => item.id === leave.id);
+    if (index === -1) state.leaves.push(leave);
+    else state.leaves[index] = leave;
+    calendarMonth = leave.start.slice(0, 7);
+    selectedLeaveDay = leave.start;
+    save();
+    render();
+    renderHero();
+    closeDialog(el("leave-dialog"));
+    toast(index === -1 ? "İzin eklendi." : "İzin güncellendi.");
+  });
+  el("leave-start").addEventListener("change", () => {
+    const value = el("leave-start").value;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+      el("leave-date").textContent = `${longDate(value)} · ${weekdayOf(value)}`;
+    }
+  });
+  el("leave-delete").addEventListener("click", () => {
+    if (editingLeaveId) deleteLeave(editingLeaveId);
+  });
+
   el("notice-input").addEventListener("input", () => {
     if (!ADMIN_MODE) return;
     state.notice.text = el("notice-input").value.slice(0, 200);
@@ -3916,7 +4245,7 @@ function bindEvents() {
   el("clear-board").addEventListener("click", async () => {
     const ok = await askConfirm({
       title: "Tüm veriler silinsin mi?",
-      text: "Ekip, menü ve not kayıtları bu cihazdan kalıcı olarak silinir. Önce yedek almak isterseniz vazgeçin.",
+      text: "Ekip, menü, not ve izin kayıtları bu cihazdan kalıcı olarak silinir. Önce yedek almak isterseniz vazgeçin.",
       ok: "Sil",
     });
     if (!ok) return;
@@ -3957,6 +4286,20 @@ function bindEvents() {
     const editMember = event.target.closest("[data-edit-member]");
     if (editMember) {
       openMemberDialog(editMember.dataset.editMember);
+      return;
+    }
+
+    const editLeave = event.target.closest("[data-edit-leave]");
+    if (editLeave) {
+      if (!ADMIN_MODE) return;
+      openLeaveDialog(editLeave.dataset.editLeave);
+      return;
+    }
+
+    const removeLeave = event.target.closest("[data-delete-leave]");
+    if (removeLeave) {
+      if (!ADMIN_MODE) return;
+      deleteLeave(removeLeave.dataset.deleteLeave);
       return;
     }
 
@@ -4022,8 +4365,8 @@ function bindEvents() {
   document.addEventListener("keydown", (event) => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
     if (event.target.closest("input, textarea, select, [contenteditable]")) return;
-    if (event.key >= "1" && event.key <= "4") {
-      switchView(VIEWS[Number(event.key) - 1]);
+    if (event.key >= "1" && event.key <= "5") {
+      switchView(KEY_VIEWS[Number(event.key) - 1]);
       return;
     }
     if (event.key.toLowerCase() === "n" && ADMIN_MODE) {

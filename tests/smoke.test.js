@@ -938,6 +938,135 @@ async function main() {
   check("rehberde olmayan doktorda arama düğmesi yok", !doc.querySelector("#doctor-card .call-btn"));
   dom.window.close();
 
+  console.log("\n23) İzin takvimi (yıllık izin · şua izni)");
+  const monthKey = TODAY.slice(0, 7);
+  const leaveContent = baseContent();
+  leaveContent.leaves = [
+    { id: "l1", name: "Ayşe Yılmaz", type: "yillik", start: `${monthKey}-10`, days: 2, note: "yaz izni" },
+    { id: "l2", name: "Murat Demir", type: "sua", start: `${monthKey}-10`, days: 1, note: "" },
+  ];
+  ({ dom } = await boot({ content: leaveContent, hour: 12 }));
+  doc = dom.window.document;
+  check("takvim sekmesi var", Boolean(doc.querySelector('.tab[data-view="takvim"]')));
+  check("izin ekle gizli (görüntüleyici)", doc.getElementById("add-leave").hidden);
+  doc.querySelector('.tab[data-view="takvim"]').click();
+  check("takvim görünümü açıldı", doc.querySelector('.view[data-view="takvim"]').classList.contains("is-active"));
+  check("takvim başlığı", doc.getElementById("date-title").textContent === "İzin takvimi");
+  check("ay başlığı", doc.getElementById("cal-month").textContent.includes(String(new Date().getFullYear())));
+  check("takvim ızgarası", doc.querySelectorAll("#calendar-grid .calendar-cell:not(.is-out)").length >= 28);
+  const leaveCell = doc.querySelector(`#calendar-grid [data-cal-day="${monthKey}-10"]`);
+  check("izinli gün işaretli", Boolean(leaveCell) && leaveCell.classList.contains("has-yillik") && leaveCell.classList.contains("has-sua"));
+  check("izin günü iki nokta", Boolean(leaveCell) && leaveCell.querySelectorAll(".cal-dot").length === 2);
+  check("izinli gün etiketi", Boolean(leaveCell) && leaveCell.getAttribute("aria-label").includes("Ayşe Yılmaz"));
+  leaveCell.click();
+  check("gün detayı seçildi", doc.getElementById("calendar-day-title").textContent.includes("10"));
+  const dayListText = doc.getElementById("calendar-day-list").textContent;
+  check("gün detayında kişiler", dayListText.includes("Ayşe Yılmaz") && dayListText.includes("Murat Demir"));
+  check("izin türleri yazıldı", dayListText.includes("Yıllık izin") && dayListText.includes("Şua izni"));
+  check("izin aralığı ve gün sayısı", dayListText.includes("10–11") && dayListText.includes("2 gün"));
+  check("izin notu", dayListText.includes("yaz izni"));
+  check("gün detayında düzenleme yok", doc.querySelectorAll("#calendar-day-list [data-edit-leave]").length === 0);
+  check("aylık izin listesi", doc.getElementById("calendar-month-list").textContent.includes("Murat Demir"));
+  check("izin sayacı", doc.getElementById("leave-count").textContent.includes("2"));
+  const emptyCell = doc.querySelector(`#calendar-grid [data-cal-day="${monthKey}-15"]`);
+  emptyCell.click();
+  check("boş gün mesajı", doc.getElementById("calendar-day-list").textContent.includes("İzin yok"));
+  const prevMonthLabel = doc.getElementById("cal-month").textContent;
+  doc.getElementById("cal-prev").click();
+  check("önceki ay", doc.getElementById("cal-month").textContent !== prevMonthLabel);
+  doc.getElementById("cal-month").click();
+  check("bu aya dönüş", doc.getElementById("cal-month").textContent === prevMonthLabel);
+  const normLeaves = dom.window.normalizeState({
+    leaves: [
+      { id: "x1", name: "Ali Veli", type: "sua", start: `${monthKey}-05`, days: 99 },
+      { name: "", start: `${monthKey}-05`, days: 1 },
+      { name: "Veli", start: "yanlış", days: 1 },
+    ],
+  });
+  check(
+    "izin normalize",
+    normLeaves.leaves.length === 1 && normLeaves.leaves[0].type === "sua" && normLeaves.leaves[0].days === 60,
+  );
+  dom.window.close();
+
+  console.log("\n24) İzin takvimi yönetici düzenleme");
+  ({ dom } = await boot({ mode: "admin", hour: 12 }));
+  doc = dom.window.document;
+  doc.querySelector('.tab[data-view="takvim"]').click();
+  check("izin ekle görünür (yönetici)", !doc.getElementById("add-leave").hidden);
+  doc.getElementById("add-leave").click();
+  check("izin diyaloğu açıldı", doc.getElementById("leave-dialog").hasAttribute("open"));
+  check("başlangıç seçili gün", doc.getElementById("leave-start").value === TODAY);
+  doc.getElementById("leave-form").dispatchEvent(new dom.window.Event("submit", { bubbles: true, cancelable: true }));
+  await wait(30);
+  check("boş isim uyarısı", !doc.getElementById("leave-error").hidden);
+  doc.getElementById("leave-name").value = "Ayşe Yılmaz";
+  doc.getElementById("leave-type").value = "sua";
+  doc.getElementById("leave-days").value = "3";
+  doc.getElementById("leave-note").value = "BT odası";
+  doc.getElementById("leave-form").dispatchEvent(new dom.window.Event("submit", { bubbles: true, cancelable: true }));
+  await wait(50);
+  check("izin diyaloğu kapandı", !doc.getElementById("leave-dialog").hasAttribute("open"));
+  const leaveDraft = JSON.parse(dom.window.localStorage.getItem("pano-draft"));
+  check(
+    "izin taslağa yazıldı",
+    Array.isArray(leaveDraft.leaves) &&
+      leaveDraft.leaves.length === 1 &&
+      leaveDraft.leaves[0].name === "Ayşe Yılmaz" &&
+      leaveDraft.leaves[0].type === "sua" &&
+      leaveDraft.leaves[0].days === 3 &&
+      leaveDraft.leaves[0].note === "BT odası",
+  );
+  check("izin takvimde göründü", doc.getElementById("calendar-day-list").textContent.includes("Ayşe Yılmaz"));
+  check("izin türü şua", doc.getElementById("calendar-day-list").textContent.includes("Şua izni"));
+  check("izin düzenle düğmesi", Boolean(doc.querySelector("#calendar-day-list [data-edit-leave]")));
+  doc.querySelector("#calendar-day-list [data-edit-leave]").click();
+  check("düzenlemede isim dolu", doc.getElementById("leave-name").value === "Ayşe Yılmaz");
+  doc.getElementById("leave-name").value = "Ayşe Kaya";
+  doc.getElementById("leave-type").value = "yillik";
+  doc.getElementById("leave-days").value = "2";
+  doc.getElementById("leave-form").dispatchEvent(new dom.window.Event("submit", { bubbles: true, cancelable: true }));
+  await wait(50);
+  const editedDraft = JSON.parse(dom.window.localStorage.getItem("pano-draft"));
+  check(
+    "izin güncellendi",
+    editedDraft.leaves.length === 1 && editedDraft.leaves[0].name === "Ayşe Kaya" && editedDraft.leaves[0].type === "yillik" && editedDraft.leaves[0].days === 2,
+  );
+  check("güncellenen izin listede", doc.getElementById("calendar-day-list").textContent.includes("Ayşe Kaya"));
+  doc.querySelector("#calendar-day-list [data-delete-leave]").click();
+  await wait(40);
+  check("izin silme onayı", doc.getElementById("confirm-dialog").hasAttribute("open"));
+  doc.getElementById("confirm-ok").dispatchEvent(new dom.window.Event("click", { bubbles: true }));
+  await wait(80);
+  const deletedDraft = JSON.parse(dom.window.localStorage.getItem("pano-draft"));
+  check("izin silindi", Array.isArray(deletedDraft.leaves) && deletedDraft.leaves.length === 0);
+  check("silme sonrası gün boş", doc.getElementById("calendar-day-list").textContent.includes("İzin yok"));
+  dom.window.close();
+
+  console.log("\n25) İzin takvimi yayını");
+  const leavePubInstance = await boot({
+    mode: "admin",
+    hour: 12,
+    publish: { repo: "mryusufcan/gunluk-pano", branch: "main", path: "content.json", token: "test-token" },
+  });
+  const lvDoc = leavePubInstance.dom.window.document;
+  lvDoc.querySelector('.tab[data-view="takvim"]').click();
+  lvDoc.getElementById("add-leave").click();
+  lvDoc.getElementById("leave-name").value = "Yayın İzni";
+  lvDoc.getElementById("leave-type").value = "yillik";
+  lvDoc.getElementById("leave-days").value = "2";
+  lvDoc.getElementById("leave-form").dispatchEvent(new leavePubInstance.dom.window.Event("submit", { bubbles: true, cancelable: true }));
+  await wait(60);
+  lvDoc.getElementById("admin-publish").click();
+  await wait(250);
+  const leavePut = leavePubInstance.store.puts[0];
+  const leaveDecoded = leavePut ? JSON.parse(Buffer.from(leavePut.body.content, "base64").toString("utf8")) : {};
+  check(
+    "yayında izinler var",
+    Array.isArray(leaveDecoded.leaves) && leaveDecoded.leaves.length === 1 && leaveDecoded.leaves[0].name === "Yayın İzni" && leaveDecoded.leaves[0].type === "yillik",
+  );
+  leavePubInstance.dom.window.close();
+
   const exitCode = failures.length ? 1 : 0;
   console.log("\n" + (failures.length ? `BAŞARISIZ: ${failures.length} kontrol` : "TÜM KONTROLLER GEÇTİ"));
   process.exitCode = exitCode;
@@ -949,3 +1078,4 @@ main().catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });
+
