@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T19:31:16.628Z",
+  "updatedAt": "2026-12-25T19:32:11.045Z",
   "settings": {
     "title": "Günün Panosu",
     "dept": "Radyoloji"
@@ -3210,7 +3210,7 @@
       "team": [
         {
           "id": "sheet-2026-12-25-0",
-          "name": "Mert Aslan",
+          "name": "Abdullah Tecen",
           "shift": "08–16",
           "phone": "",
           "note": "MR"
