@@ -22,6 +22,7 @@ const SHIFTS = ["08–16", "16–24", "24–08", "İdari", "İzinli"];
 const SHIFT_LABELS = { "08–16": "Sabah", "16–24": "Akşam", "24–08": "Gece", "İdari": "İdari", "İzinli": "İzinli" };
 const NOTE_TAGS = { sabit: "Sabit", ariza: "Arıza", duyuru: "Duyuru", hatirlatma: "Hatırlatma" };
 const LEAVE_TYPES = { yillik: "Yıllık izin", sua: "Şua izni" };
+const APP_VERSION = "2.1";
 const VIEWS = ["ekip", "modalite", "rehber", "takvim", "notlar", "ayarlar"];
 // Klavye kısayolları: 1-5 arası sekmeler (eski sıra korunur, takvim 5 oldu).
 const KEY_VIEWS = ["ekip", "modalite", "rehber", "notlar", "takvim"];
@@ -1254,11 +1255,13 @@ function renderSettings() {
     el("view-dept").textContent = state.settings.dept;
   }
   el("set-theme").value = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  if (el("credit-product")) el("credit-product").textContent = `${state.settings.title} · ${state.settings.dept}`;
+  if (el("credit-version")) el("credit-version").textContent = APP_VERSION;
   renderStats();
   const updated = state.updatedAt || publishedAt;
   el("version-note").textContent = updated
-    ? `${offlineMode ? "Önbellek" : "Son güncelleme"}: ${formatStamp(updated)} · Sürüm 2.1`
-    : "Sürüm 2.1 · Henüz içerik yayınlanmadı";
+    ? `${offlineMode ? "Önbellek" : "Son güncelleme"}: ${formatStamp(updated)} · Sürüm ${APP_VERSION}`
+    : `Sürüm ${APP_VERSION} · Henüz içerik yayınlanmadı`;
 }
 
 const MODALITIES = ["MR", "BT", "RÖNT-PORT", "RÖNTGEN", "RÖNT-MAMO"];

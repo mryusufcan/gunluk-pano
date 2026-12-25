@@ -793,6 +793,20 @@ main {
   color: var(--muted);
 }
 
+.credit-card {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.credit-card .sub-title { margin-top: 0; }
+.credit-list { margin: 0; display: grid; gap: 6px; font-size: 0.8rem; }
+.credit-list > div { display: flex; gap: 12px; align-items: baseline; }
+.credit-list dt { flex: 0 0 86px; color: var(--muted); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+.credit-list dd { margin: 0; color: var(--text); font-weight: 600; }
+.credit-list a { color: var(--accent); text-decoration: none; }
+.credit-list a:hover { text-decoration: underline; }
+.credit-card .footnote { margin-top: 10px; }
+
 /* ---------- Alt sekmeler ---------- */
 
 .tabbar {
@@ -2316,8 +2330,6 @@ main {
 .hero-title { font-size: 1.6rem; font-weight: 720; letter-spacing: -0.025em; }
 .hero-sub { font-size: 0.76rem; margin-top: 2px; }
 .hero-eyebrow { font-size: 0.84rem; letter-spacing: 0.1em; }
-.hero-credit { margin-left: auto; font-size: 0.72rem; color: rgba(255, 255, 255, 0.78); text-decoration: none; white-space: nowrap; }
-.hero-credit:hover { color: #ffffff; text-decoration: underline; }
 .hero-meta { margin-top: 6px; }
 
 /* Vardiya kartları: sert border yerine yumuşak gölge */
