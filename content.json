@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T15:17:33.904Z",
+  "updatedAt": "2026-12-25T07:13:22.474Z",
   "settings": {
     "title": "Günün Panosu",
     "dept": "Radyoloji"
@@ -3210,7 +3210,7 @@
       "team": [
         {
           "id": "0f397292-0882-438d-986a-dc911fe7687b",
-          "name": "MERT ASLAN",
+          "name": "ABDULLAH TECEN",
           "shift": "08–16",
           "phone": "",
           "note": "MR"
@@ -3231,21 +3231,21 @@
         },
         {
           "id": "eadb0dba-0ad3-4df5-9c43-8cea72d0988b",
-          "name": "HAZAL KAŞIKCI",
+          "name": "SEDA NUR DEMİR",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-MAMO"
         },
         {
           "id": "1e0f0a83-ef4b-47e4-a334-e17c569cd261",
-          "name": "SEDANUR DEMİR",
+          "name": "BAHAR YARENOGLU",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "98b4bf94-de23-4d68-9ee2-6bd30f3f57a8",
-          "name": "ABDULLAH TECEN",
+          "name": "MERT ARSLAN",
           "shift": "16–24",
           "phone": "",
           "note": ""
@@ -3293,7 +3293,7 @@
         },
         {
           "id": "69c0a2b7-2a07-46ce-9820-a89a808169d3",
-          "name": "BAHAR YARENOĞLU",
+          "name": "HAZAL KAŞIKCI",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-MAMO"
