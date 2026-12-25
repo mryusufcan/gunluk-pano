@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T07:13:22.474Z",
+  "updatedAt": "2026-12-25T07:13:39.532Z",
   "settings": {
     "title": "Günün Panosu",
     "dept": "Radyoloji"
@@ -3419,8 +3419,8 @@
       "text": "Isı ve nem çizelgelerini doldurmayı unutmayalım.",
       "author": "",
       "ts": 1797451656965,
-      "tag": "hatirlatma",
-      "pinned": false,
+      "tag": "sabit",
+      "pinned": true,
       "done": false
     },
     {
@@ -3428,8 +3428,8 @@
       "text": "Gece nöbetinde MR ve BT cihazını yeniden başlatmayı unutmayalım.",
       "author": "",
       "ts": 1797451701924,
-      "tag": "",
-      "pinned": false,
+      "tag": "sabit",
+      "pinned": true,
       "done": false
     }
   ],
