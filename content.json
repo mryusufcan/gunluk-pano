@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T09:50:48.222Z",
+  "updatedAt": "2026-12-25T11:50:43Z",
   "settings": {
     "title": "Günün Panosu",
     "dept": "Radyoloji"
@@ -2059,49 +2059,49 @@
       "team": [
         {
           "id": "fa82280b-1eb2-41af-a963-0d4586156d0d",
-          "name": "KUTAY HOŞ",
+          "name": "Kutay Hoş",
           "shift": "08–16",
           "phone": "",
           "note": "MR"
         },
         {
           "id": "36bf1bf5-0fa0-4712-bb53-1fe96736a073",
-          "name": "DAMLANUR KÖKSALAN",
+          "name": "Damlanur Köksalan",
           "shift": "08–16",
           "phone": "",
           "note": "BT"
         },
         {
           "id": "2472b779-b94a-49cd-84d1-6b0fcfe6d51d",
-          "name": "ERCAN KURT",
+          "name": "Ercan Kurt",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-PORT"
         },
         {
           "id": "4787c82c-961d-4f9a-a20f-8e2045abec73",
-          "name": "BAHAR YARENOĞLU",
+          "name": "Bahar Yarenoğlu",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-MAMO"
         },
         {
           "id": "2ba93530-df62-4c56-8456-e9472f96cc93",
-          "name": "MERT ASLAN",
+          "name": "Mert Aslan",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "6a493eda-8a11-4a65-bec1-82ed83096998",
-          "name": "ABDULLAH TECEN",
+          "name": "Abdullah Tecen",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
-          "id": "2fce1f33-e4b5-44a4-8712-3fd151689f10",
-          "name": "YUSUF CAN ÖZDEMİR",
+          "id": "sheet-2026-12-07-6",
+          "name": "Yusuf Can Özdemir",
           "shift": "24–08",
           "phone": "",
           "note": ""
@@ -2121,56 +2121,56 @@
       "team": [
         {
           "id": "e602df2e-dac8-4cac-8a7b-de8335a52527",
-          "name": "DAMLANUR KÖKSALAN",
+          "name": "Damlanur Köksalan",
           "shift": "08–16",
           "phone": "",
           "note": "MR"
         },
         {
-          "id": "d3ae3732-1b0c-45c1-9f79-aa1207082477",
-          "name": "SEDANUR DEMİR",
+          "id": "sheet-2026-12-08-1",
+          "name": "Sedanur Demir",
           "shift": "08–16",
           "phone": "",
           "note": "BT"
         },
         {
-          "id": "aa423ef6-a7b3-48f1-8d38-b077960a9be2",
-          "name": "FATİH KARABULUT",
+          "id": "sheet-2026-12-08-2",
+          "name": "Fatih Karabulut",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-PORT"
         },
         {
           "id": "c7d423e3-1829-4cfe-98d0-33aa81aa953f",
-          "name": "ERCAN KURT",
+          "name": "Ercan Kurt",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNTGEN"
         },
         {
-          "id": "a2d4bdb7-fe97-4cf2-a407-1b6e27936922",
-          "name": "HAZAL KAŞIKCI",
+          "id": "sheet-2026-12-08-4",
+          "name": "Hazal Kaşıkcı",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-MAMO"
         },
         {
           "id": "6e8d8f7c-ff71-4020-8e56-e138548b8dac",
-          "name": "BAHAR YARENOĞLU",
+          "name": "Bahar Yarenoğlu",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "1e3c3c70-1383-4ff7-b8d4-9f493aa3234c",
-          "name": "ABDULLAH TECEN",
+          "name": "Abdullah Tecen",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "b42d8b01-bde8-4050-8f7f-f835d88a40d8",
-          "name": "MERT ASLAN",
+          "name": "Mert Aslan",
           "shift": "24–08",
           "phone": "",
           "note": ""
@@ -2189,57 +2189,57 @@
     "2026-12-09": {
       "team": [
         {
-          "id": "3abab97d-6164-47ef-9785-bcb692b5f6ec",
-          "name": "SEDANUR DEMİR",
+          "id": "sheet-2026-12-09-0",
+          "name": "Sedanur Demir",
           "shift": "08–16",
           "phone": "",
           "note": "MR"
         },
         {
-          "id": "0e3a4a8a-69b2-4a68-a0e4-dbac3db4491d",
-          "name": "FATİH KARABULUT",
+          "id": "sheet-2026-12-09-1",
+          "name": "Fatih Karabulut",
           "shift": "08–16",
           "phone": "",
           "note": "BT"
         },
         {
-          "id": "4bdb9c58-6bf9-4a86-b014-3d3af80a9b47",
-          "name": "YUSUF CAN ÖZDEMİR",
+          "id": "sheet-2026-12-09-2",
+          "name": "Yusuf Can Özdemir",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-PORT"
         },
         {
           "id": "5f988a93-2fe0-439e-b7b4-b25b850758da",
-          "name": "ERCAN KURT",
+          "name": "Ercan Kurt",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNTGEN"
         },
         {
-          "id": "16afbd1b-2d42-47f0-9048-359b2e77a17b",
-          "name": "HAZAL KAŞIKCI",
+          "id": "sheet-2026-12-09-4",
+          "name": "Hazal Kaşıkcı",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-MAMO"
         },
         {
           "id": "dbd8b197-f74d-4485-9a1b-6f7366b91619",
-          "name": "KUTAY HOŞ",
+          "name": "Kutay Hoş",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "142388b7-72bd-4300-ae61-c304cc241e8e",
-          "name": "DAMLANUR KÖKSALAN",
+          "name": "Damlanur Köksalan",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "af5e1952-712f-42c0-8a06-f2a5e9745289",
-          "name": "ABDULLAH TECEN",
+          "name": "Abdullah Tecen",
           "shift": "24–08",
           "phone": "",
           "note": ""
@@ -2258,57 +2258,57 @@
     "2026-12-10": {
       "team": [
         {
-          "id": "58211596-c345-45a6-9712-0a7c7dfa2ce9",
-          "name": "YUSUF CAN ÖZDEMİR",
+          "id": "sheet-2026-12-10-0",
+          "name": "Yusuf Can Özdemir",
           "shift": "08–16",
           "phone": "",
           "note": "MR"
         },
         {
-          "id": "706ec8c1-51a5-4e07-b039-73bba022e426",
-          "name": "HAZAL KAŞIKCI",
+          "id": "sheet-2026-12-10-1",
+          "name": "Hazal Kaşıkcı",
           "shift": "08–16",
           "phone": "",
           "note": "BT"
         },
         {
           "id": "38c2680d-ce6c-48fd-b83b-69f7d6837479",
-          "name": "ERCAN KURT",
+          "name": "Ercan Kurt",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-PORT"
         },
         {
-          "id": "4dac1bf6-e905-4749-9ac5-1538cd52cb69",
-          "name": "FATİH KARABULUT",
+          "id": "sheet-2026-12-10-3",
+          "name": "Fatih Karabulut",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNTGEN"
         },
         {
-          "id": "c442107f-c803-48cd-ad74-a55789fd859b",
-          "name": "SEDANUR DEMİR",
+          "id": "sheet-2026-12-10-4",
+          "name": "Sedanur Demir",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-MAMO"
         },
         {
           "id": "5b8623b2-3509-411a-bec7-635d02feaba7",
-          "name": "KUTAY HOŞ",
+          "name": "Kutay Hoş",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "1402cacb-518b-463a-a555-78caff86beaf",
-          "name": "BAHAR YARENOĞLU",
+          "name": "Bahar Yarenoğlu",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "b7afc856-b68d-4747-896f-54222973d7b0",
-          "name": "ABDULLAH TECEN",
+          "name": "Abdullah Tecen",
           "shift": "24–08",
           "phone": "",
           "note": ""
@@ -2327,57 +2327,57 @@
     "2026-12-11": {
       "team": [
         {
-          "id": "10b8c753-1fe5-4ccb-9a35-5c7f0ca30144",
-          "name": "HAZAL KAŞIKCI",
+          "id": "sheet-2026-12-11-0",
+          "name": "Hazal Kaşıkcı",
           "shift": "08–16",
           "phone": "",
           "note": "MR"
         },
         {
           "id": "ef3842f2-7f63-4033-b0ce-b2fa7a3e851b",
-          "name": "ERCAN KURT",
+          "name": "Ercan Kurt",
           "shift": "08–16",
           "phone": "",
           "note": "BT"
         },
         {
           "id": "6b93e306-883a-4eb6-9e84-b3bd2efd02ea",
-          "name": "DAMLANUR KÖKSALAN",
+          "name": "Damlanur Köksalan",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-PORT"
         },
         {
-          "id": "43a243e0-fe05-435c-953f-06584a284b74",
-          "name": "FATİH KARABULUT",
+          "id": "sheet-2026-12-11-3",
+          "name": "Fatih Karabulut",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNTGEN"
         },
         {
-          "id": "9da60b23-caac-4a4b-ab43-4a1b34958b24",
-          "name": "SEDANUR DEMİR",
+          "id": "sheet-2026-12-11-4",
+          "name": "Sedanur Demir",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-MAMO"
         },
         {
           "id": "ba0548a4-3aec-4e3b-8c93-bd6ecad45823",
-          "name": "MERT ASLAN",
+          "name": "Mert Aslan",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
-          "id": "5ce5d589-53f3-460e-ab74-0317ca168e8f",
-          "name": "YUSUF CAN ÖZDEMİR",
+          "id": "sheet-2026-12-11-6",
+          "name": "Yusuf Can Özdemir",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "a39827b9-14df-4d39-931b-c6cd2d39b14a",
-          "name": "KUTAY HOŞ",
+          "name": "Kutay Hoş",
           "shift": "24–08",
           "phone": "",
           "note": ""
@@ -2397,56 +2397,56 @@
       "team": [
         {
           "id": "0d77e278-ed3c-4597-8933-3ed200c5f5ae",
-          "name": "BAHAR YARENOĞLU",
+          "name": "Bahar Yarenoğlu",
           "shift": "08–16",
           "phone": "",
           "note": "MR"
         },
         {
           "id": "28248f2a-0bba-4e26-9eb5-71e02da9f956",
-          "name": "MERT ASLAN",
+          "name": "Mert Aslan",
           "shift": "08–16",
           "phone": "",
           "note": "BT"
         },
         {
           "id": "2ac4e50e-c305-4b81-b96b-047ee982d782",
-          "name": "ABDULLAH TECEN",
+          "name": "Abdullah Tecen",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-PORT"
         },
         {
-          "id": "b33e882f-526b-4381-ba6d-7d48b3a88729",
-          "name": "FATİH KARABULUT",
+          "id": "sheet-2026-12-12-3",
+          "name": "Fatih Karabulut",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNTGEN"
         },
         {
           "id": "8a7fc91b-e3d4-40ed-b6fe-1d26be3cef2a",
-          "name": "DAMLANUR KÖKSALAN",
+          "name": "Damlanur Köksalan",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-MAMO"
         },
         {
-          "id": "465db407-716c-4a6d-a39a-d955e0a5c89c",
-          "name": "YUSUF CAN ÖZDEMİR",
+          "id": "sheet-2026-12-12-5",
+          "name": "Yusuf Can Özdemir",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
-          "id": "bc9c66cc-de6f-4c90-b5b8-e5aaeb4fea95",
-          "name": "HAZAL KAŞIKCI",
+          "id": "sheet-2026-12-12-6",
+          "name": "Hazal Kaşıkcı",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
-          "id": "faa1a4e2-7119-425e-9cc9-f4b467e90dbe",
-          "name": "SEDANUR DEMİR",
+          "id": "sheet-2026-12-12-7",
+          "name": "Sedanur Demir",
           "shift": "24–08",
           "phone": "",
           "note": ""
@@ -2466,21 +2466,21 @@
       "team": [
         {
           "id": "fdcd485e-2bfa-4b30-85c4-81d32d34f44d",
-          "name": "BAHAR YARENOĞLU",
+          "name": "Bahar Yarenoğlu",
           "shift": "08–16",
           "phone": "",
           "note": "MR"
         },
         {
           "id": "9c18adf8-3af3-448f-97b3-b1ef0a58cac0",
-          "name": "MERT ASLAN",
+          "name": "Mert Aslan",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "c3df9823-8a8b-4567-8175-6c216e97d3ff",
-          "name": "KUTAY HOŞ",
+          "name": "Kutay Hoş",
           "shift": "24–08",
           "phone": "",
           "note": ""
@@ -2500,56 +2500,56 @@
       "team": [
         {
           "id": "88924407-718f-4d22-9d60-606cfc8c2240",
-          "name": "ERCAN KURT",
+          "name": "Ercan Kurt",
           "shift": "08–16",
           "phone": "",
           "note": "MR"
         },
         {
-          "id": "78ebecde-1e10-4e0d-9b57-be8bcf8f121b",
-          "name": "SEDANUR DEMİR",
+          "id": "sheet-2026-12-14-1",
+          "name": "Sedanur Demir",
           "shift": "08–16",
           "phone": "",
           "note": "BT"
         },
         {
-          "id": "8b2aa3fc-c84b-48bf-8104-93374c645996",
-          "name": "HAZAL KAŞIKCI",
+          "id": "sheet-2026-12-14-2",
+          "name": "Hazal Kaşıkcı",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-PORT"
         },
         {
-          "id": "fbc58c63-d1f5-4639-aa5e-2486fa46026b",
-          "name": "FATİH KARABULUT",
+          "id": "sheet-2026-12-14-3",
+          "name": "Fatih Karabulut",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNTGEN"
         },
         {
           "id": "89020f45-754a-4b1d-9fe1-b2f5235e5cd7",
-          "name": "BAHAR YARENOĞLU",
+          "name": "Bahar Yarenoğlu",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-MAMO"
         },
         {
-          "id": "529cce09-6952-40f1-b073-38eac8058f6b",
-          "name": "YUSUF CAN ÖZDEMİR",
+          "id": "sheet-2026-12-14-5",
+          "name": "Yusuf Can Özdemir",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "89070c66-b04d-4c37-aca7-e47807a35f8f",
-          "name": "ABDULLAH TECEN",
+          "name": "Abdullah Tecen",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "387f26cc-358e-4d24-9798-efb0853b0e93",
-          "name": "DAMLANUR KÖKSALAN",
+          "name": "Damlanur Köksalan",
           "shift": "24–08",
           "phone": "",
           "note": ""
@@ -2569,56 +2569,56 @@
       "team": [
         {
           "id": "6b8f8ab1-5184-4bcf-8ab3-36f9d4e02325",
-          "name": "MERT ASLAN",
+          "name": "Mert Aslan",
           "shift": "08–16",
           "phone": "",
           "note": "MR"
         },
         {
-          "id": "c0244048-7afe-48f5-bf4c-b988479927d0",
-          "name": "FATİH KARABULUT",
+          "id": "sheet-2026-12-15-1",
+          "name": "Fatih Karabulut",
           "shift": "08–16",
           "phone": "",
           "note": "BT"
         },
         {
           "id": "e0b4b72a-6d8f-41c2-8b16-d0bcc48d6ce1",
-          "name": "ERCAN KURT",
+          "name": "Ercan Kurt",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-PORT"
         },
         {
           "id": "c0a18a3c-09c7-4ead-8da1-a2d0755d7043",
-          "name": "KUTAY HOŞ",
+          "name": "Kutay Hoş",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNTGEN"
         },
         {
-          "id": "51ba7d9c-8214-40e3-924d-0122fce8b1bd",
-          "name": "SEDANUR DEMİR",
+          "id": "sheet-2026-12-15-4",
+          "name": "Sedanur Demir",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-MAMO"
         },
         {
-          "id": "91556b09-14d8-4813-a746-123d423be155",
-          "name": "HAZAL KAŞIKCI",
+          "id": "sheet-2026-12-15-5",
+          "name": "Hazal Kaşıkcı",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "008ff33e-b9e4-4f3c-b292-27fd7d47f831",
-          "name": "BAHAR YARENOĞLU",
+          "name": "Bahar Yarenoğlu",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
-          "id": "d42aa512-adbc-46fa-85d3-fd4de309b4ba",
-          "name": "YUSUF CAN ÖZDEMİR",
+          "id": "sheet-2026-12-15-7",
+          "name": "Yusuf Can Özdemir",
           "shift": "24–08",
           "phone": "",
           "note": ""
@@ -2638,56 +2638,56 @@
       "team": [
         {
           "id": "3c22b3c8-3e07-4d91-b0b4-8847c15aba4c",
-          "name": "MERT ASLAN",
+          "name": "Mert Aslan",
           "shift": "08–16",
           "phone": "",
           "note": "MR"
         },
         {
           "id": "de9650c0-3098-40dc-832c-66f8b06a9534",
-          "name": "KUTAY HOŞ",
+          "name": "Kutay Hoş",
           "shift": "08–16",
           "phone": "",
           "note": "BT"
         },
         {
           "id": "1e5d42f1-c94e-40af-a382-c9982482a3db",
-          "name": "ABDULLAH TECEN",
+          "name": "Abdullah Tecen",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-PORT"
         },
         {
-          "id": "7e7b189b-d8d9-4511-b01c-7819a2500fa3",
-          "name": "FATİH KARABULUT",
+          "id": "sheet-2026-12-16-3",
+          "name": "Fatih Karabulut",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNTGEN"
         },
         {
           "id": "5a46f125-63e6-4e2e-b46b-6157c2f01fec",
-          "name": "DAMLANUR KÖKSALAN",
+          "name": "Damlanur Köksalan",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-MAMO"
         },
         {
           "id": "83f54655-6215-4ff1-a2f8-ec2513a41452",
-          "name": "ERCAN KURT",
+          "name": "Ercan Kurt",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
-          "id": "d14079f8-18b2-4bc8-a956-e93b140f5122",
-          "name": "SEDANUR DEMİR",
+          "id": "sheet-2026-12-16-6",
+          "name": "Sedanur Demir",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
-          "id": "0faffb05-5aca-4968-bc5b-e9fe8e60b373",
-          "name": "HAZAL KAŞIKCI",
+          "id": "sheet-2026-12-16-7",
+          "name": "Hazal Kaşıkcı",
           "shift": "24–08",
           "phone": "",
           "note": ""
@@ -2707,49 +2707,49 @@
       "team": [
         {
           "id": "f0ee809f-26a4-4664-bab4-dd5592e34b11",
-          "name": "MERT ASLAN",
+          "name": "Mert Aslan",
           "shift": "08–16",
           "phone": "",
           "note": "MR"
         },
         {
-          "id": "70e1f4f1-eaba-47c0-9ef3-d8481f55bf9c",
-          "name": "YUSUF CAN ÖZDEMİR",
+          "id": "sheet-2026-12-17-1",
+          "name": "Yusuf Can Özdemir",
           "shift": "08–16",
           "phone": "",
           "note": "BT"
         },
         {
           "id": "56730589-d964-4642-8f04-eecdb301aab7",
-          "name": "BAHAR YARENOĞLU",
+          "name": "Bahar Yarenoğlu",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-PORT"
         },
         {
           "id": "b74a974f-5a45-4f25-a9a9-fe86ddb2755b",
-          "name": "DAMLANUR KÖKSALAN",
+          "name": "Damlanur Köksalan",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-MAMO"
         },
         {
-          "id": "246c1fbe-7f8e-4a16-bc3f-eee78b4eb7e1",
-          "name": "SEDANUR DEMİR",
+          "id": "sheet-2026-12-17-4",
+          "name": "Sedanur Demir",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "d78ed39f-3053-48ad-904f-b5a353c02e14",
-          "name": "KUTAY HOŞ",
+          "name": "Kutay Hoş",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "f1a61d21-bc98-471c-bbaf-fb4d29a72946",
-          "name": "ABDULLAH TECEN",
+          "name": "Abdullah Tecen",
           "shift": "24–08",
           "phone": "",
           "note": ""
@@ -2769,56 +2769,56 @@
       "team": [
         {
           "id": "3e9b17a3-a325-4feb-b6fc-9bb20fc0dbb4",
-          "name": "MERT ASLAN",
+          "name": "Mert Aslan",
           "shift": "08–16",
           "phone": "",
           "note": "MR"
         },
         {
-          "id": "d14d5dab-1ddc-4196-8f1c-6503da6a9906",
-          "name": "HAZAL KAŞIKCI",
+          "id": "sheet-2026-12-18-1",
+          "name": "Hazal Kaşıkcı",
           "shift": "08–16",
           "phone": "",
           "note": "BT"
         },
         {
-          "id": "62636c85-9631-481c-84a7-7986b6f40f27",
-          "name": "YUSUF CAN ÖZDEMİR",
+          "id": "sheet-2026-12-18-2",
+          "name": "Yusuf Can Özdemir",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-PORT"
         },
         {
-          "id": "0f8bf52e-7b2d-497c-be3f-38259f1b0640",
-          "name": "FATİH KARABULUT",
+          "id": "sheet-2026-12-18-3",
+          "name": "Fatih Karabulut",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNTGEN"
         },
         {
           "id": "98adb2dc-6a3b-4b46-80f2-1b6f05305306",
-          "name": "BAHAR YARENOĞLU",
+          "name": "Bahar Yarenoğlu",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-MAMO"
         },
         {
           "id": "9fd3961b-ec90-430f-9074-0bb0e6c28cba",
-          "name": "DAMLANUR KÖKSALAN",
+          "name": "Damlanur Köksalan",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "a307c657-587c-4906-a91d-de498a055278",
-          "name": "KUTAY HOŞ",
+          "name": "Kutay Hoş",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "284ffca0-b4fa-43fa-8f5d-b3984254acd6",
-          "name": "ERCAN KURT",
+          "name": "Ercan Kurt",
           "shift": "24–08",
           "phone": "",
           "note": ""
@@ -2838,56 +2838,56 @@
       "team": [
         {
           "id": "6ae1c3a4-b8a1-4ce9-a5c1-7e3728542690",
-          "name": "MERT ASLAN",
+          "name": "Mert Aslan",
           "shift": "08–16",
           "phone": "",
           "note": "MR"
         },
         {
           "id": "e162b71f-0f30-42a3-8af4-532779055ef0",
-          "name": "ABDULLAH TECEN",
+          "name": "Abdullah Tecen",
           "shift": "08–16",
           "phone": "",
           "note": "BT"
         },
         {
-          "id": "9f7c8fea-17d8-44de-a89a-decbd164321b",
-          "name": "FATİH KARABULUT",
+          "id": "sheet-2026-12-19-2",
+          "name": "Fatih Karabulut",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-PORT"
         },
         {
-          "id": "000b660c-0a38-4f15-8d44-e6e3237d5f3c",
-          "name": "YUSUF CAN ÖZDEMİR",
+          "id": "sheet-2026-12-19-3",
+          "name": "Yusuf Can Özdemir",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNTGEN"
         },
         {
-          "id": "bb2e8add-3704-4934-8ea6-5904db6aba4f",
-          "name": "HAZAL KAŞIKCI",
+          "id": "sheet-2026-12-19-4",
+          "name": "Hazal Kaşıkcı",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-MAMO"
         },
         {
           "id": "6902d6ff-2f49-47c0-8369-bc13b26f9285",
-          "name": "BAHAR YARENOĞLU",
+          "name": "Bahar Yarenoğlu",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "40e491ab-4bac-4708-ad2d-a1c00e893a8b",
-          "name": "DAMLANUR KÖKSALAN",
+          "name": "Damlanur Köksalan",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "36232b2c-fca6-4578-852f-a2585ada622b",
-          "name": "KUTAY HOŞ",
+          "name": "Kutay Hoş",
           "shift": "24–08",
           "phone": "",
           "note": ""
@@ -2907,21 +2907,21 @@
       "team": [
         {
           "id": "e23bcc25-48c6-41e8-a244-eb4b557f26c7",
-          "name": "ABDULLAH TECEN",
+          "name": "Abdullah Tecen",
           "shift": "08–16",
           "phone": "",
           "note": "MR"
         },
         {
           "id": "38911a70-5dcb-45ee-bfeb-8e41fcf608ec",
-          "name": "ERCAN KURT",
+          "name": "Ercan Kurt",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
-          "id": "7fa4ef1b-ade8-4270-ad70-b968ef48c311",
-          "name": "SEDANUR DEMİR",
+          "id": "sheet-2026-12-20-2",
+          "name": "Sedanur Demir",
           "shift": "24–08",
           "phone": "",
           "note": ""
@@ -2940,57 +2940,57 @@
     "2026-12-21": {
       "team": [
         {
-          "id": "b4cf58bd-f7bf-4434-b3ed-4bfd74deeb1d",
-          "name": "HAZAL KAŞIKCI",
+          "id": "sheet-2026-12-21-0",
+          "name": "Hazal Kaşıkcı",
           "shift": "08–16",
           "phone": "",
           "note": "MR"
         },
         {
           "id": "b35c2fa7-66b9-4bec-8fb4-2561c6995c22",
-          "name": "BAHAR YARENOĞLU",
+          "name": "Bahar Yarenoğlu",
           "shift": "08–16",
           "phone": "",
           "note": "BT"
         },
         {
           "id": "d9290e33-5d11-4b07-ac8f-f565b0b7cc5a",
-          "name": "MERT ASLAN",
+          "name": "Mert Aslan",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-PORT"
         },
         {
           "id": "775b50da-cbc8-4989-9094-d916faaff45f",
-          "name": "KUTAY HOŞ",
+          "name": "Kutay Hoş",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNTGEN"
         },
         {
           "id": "cff71524-30ec-447e-bc0f-2544519d00c5",
-          "name": "DAMLANUR KÖKSALAN",
+          "name": "Damlanur Köksalan",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-MAMO"
         },
         {
           "id": "44c258cc-8067-4734-bd76-97c8c546a7f3",
-          "name": "ERCAN KURT",
+          "name": "Ercan Kurt",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
-          "id": "cf83603d-893c-49a5-9ad7-8b5a016e8f77",
-          "name": "YUSUF CAN ÖZDEMİR",
+          "id": "sheet-2026-12-21-6",
+          "name": "Yusuf Can Özdemir",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "cceec45d-0a19-43de-ba9d-f48dae15f69f",
-          "name": "ABDULLAH TECEN",
+          "name": "Abdullah Tecen",
           "shift": "24–08",
           "phone": "",
           "note": ""
@@ -3010,56 +3010,56 @@
       "team": [
         {
           "id": "2acc6d7b-5d2f-43b8-a5dd-f8db74ad0b90",
-          "name": "BAHAR YARENOĞLU",
+          "name": "Bahar Yarenoğlu",
           "shift": "08–16",
           "phone": "",
           "note": "MR"
         },
         {
           "id": "e147eabb-f45e-42c3-bea3-dd77cfaf4a6a",
-          "name": "DAMLANUR KÖKSALAN",
+          "name": "Damlanur Köksalan",
           "shift": "08–16",
           "phone": "",
           "note": "BT"
         },
         {
           "id": "5d32fd99-af8c-40eb-900a-54471ac43769",
-          "name": "KUTAY HOŞ",
+          "name": "Kutay Hoş",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-PORT"
         },
         {
-          "id": "e39aa73d-32d6-4c78-9e9f-7244db44e3f6",
-          "name": "FATİH KARABULUT",
+          "id": "sheet-2026-12-22-3",
+          "name": "Fatih Karabulut",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNTGEN"
         },
         {
-          "id": "7fc24dbb-9c7a-45df-bdc9-0a18fa9b14e0",
-          "name": "SEDANUR DEMİR",
+          "id": "sheet-2026-12-22-4",
+          "name": "Sedanur Demir",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-MAMO"
         },
         {
           "id": "3565eae2-0698-422a-9068-33988e44e235",
-          "name": "ERCAN KURT",
+          "name": "Ercan Kurt",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
-          "id": "86a88ec2-cdbf-4259-a591-03ae55b44486",
-          "name": "HAZAL KAŞIKCI",
+          "id": "sheet-2026-12-22-6",
+          "name": "Hazal Kaşıkcı",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "b9ed062a-0ba9-4f9b-9f40-6535137deb9c",
-          "name": "MERT ASLAN",
+          "name": "Mert Aslan",
           "shift": "24–08",
           "phone": "",
           "note": ""
@@ -3078,50 +3078,50 @@
     "2026-12-23": {
       "team": [
         {
-          "id": "bd9b9323-2c82-4aeb-bad9-836fe8a6beaf",
-          "name": "YUSUF CAN ÖZDEMİR",
+          "id": "sheet-2026-12-23-0",
+          "name": "Yusuf Can Özdemir",
           "shift": "08–16",
           "phone": "",
           "note": "MR"
         },
         {
           "id": "bdec680a-61b4-4d06-91a1-d23cba465391",
-          "name": "ABDULLAH TECEN",
+          "name": "Abdullah Tecen",
           "shift": "08–16",
           "phone": "",
           "note": "BT"
         },
         {
-          "id": "3b57094f-86fd-424a-854c-8ba8ca5b2596",
-          "name": "FATİH KARABULUT",
+          "id": "sheet-2026-12-23-2",
+          "name": "Fatih Karabulut",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-PORT"
         },
         {
-          "id": "49db3172-b736-42a0-9da3-148ec05e6fa6",
-          "name": "SEDANUR DEMİR",
+          "id": "sheet-2026-12-23-3",
+          "name": "Sedanur Demir",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-MAMO"
         },
         {
           "id": "fe10756f-a965-49c0-9c8b-c85e494d772d",
-          "name": "KUTAY HOŞ",
+          "name": "Kutay Hoş",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "324ca18a-c07b-4728-a437-10963938f783",
-          "name": "BAHAR YARENOĞLU",
+          "name": "Bahar Yarenoğlu",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "0598c1ac-6094-4922-995d-dfc93eb6ba12",
-          "name": "ERCAN KURT",
+          "name": "Ercan Kurt",
           "shift": "24–08",
           "phone": "",
           "note": ""
@@ -3140,57 +3140,57 @@
     "2026-12-24": {
       "team": [
         {
-          "id": "237fc399-f74a-45d4-a76a-4413433825da",
-          "name": "SEDANUR DEMİR",
+          "id": "sheet-2026-12-24-0",
+          "name": "Sedanur Demir",
           "shift": "08–16",
           "phone": "",
           "note": "MR"
         },
         {
           "id": "b96dd773-aab6-43eb-bc55-519ca9d667c3",
-          "name": "MERT ASLAN",
+          "name": "Mert Aslan",
           "shift": "08–16",
           "phone": "",
           "note": "BT"
         },
         {
           "id": "d7496513-68b2-403c-80e4-be3f6f6d8ebb",
-          "name": "ABDULLAH TECEN",
+          "name": "Abdullah Tecen",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-PORT"
         },
         {
-          "id": "fc201cfd-b97d-4b09-8f26-662c3547a3f3",
-          "name": "YUSUF CAN ÖZDEMİR",
+          "id": "sheet-2026-12-24-3",
+          "name": "Yusuf Can Özdemir",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNTGEN"
         },
         {
-          "id": "8d22e981-4a3a-4b11-a933-39ef4825aeed",
-          "name": "HAZAL KAŞIKCI",
+          "id": "sheet-2026-12-24-4",
+          "name": "Hazal Kaşıkcı",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-MAMO"
         },
         {
           "id": "e52a3bb3-7068-43ce-af81-dd388d08a93c",
-          "name": "BAHAR YARENOĞLU",
+          "name": "Bahar Yarenoğlu",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "e1cb4c49-b43c-47b3-a7a5-658014c4eaed",
-          "name": "DAMLANUR KÖKSALAN",
+          "name": "Damlanur Köksalan",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "6d38ef47-0aca-46c0-84c6-c94782395c3a",
-          "name": "KUTAY HOŞ",
+          "name": "Kutay Hoş",
           "shift": "24–08",
           "phone": "",
           "note": ""
@@ -3209,60 +3209,53 @@
     "2026-12-25": {
       "team": [
         {
-          "id": "0f397292-0882-438d-986a-dc911fe7687b",
-          "name": "ABDULLAH TECEN",
+          "id": "sheet-2026-12-25-0",
+          "name": "Mert Aslan",
           "shift": "08–16",
           "phone": "",
           "note": "MR"
         },
         {
-          "id": "2a4f2985-73de-4e79-ad65-a03c385ae975",
-          "name": "YUSUF CAN ÖZDEMİR",
+          "id": "sheet-2026-12-25-1",
+          "name": "Yusuf Can Özdemir",
           "shift": "08–16",
           "phone": "",
           "note": "BT"
         },
         {
-          "id": "cd810af9-c6e7-4ece-abbf-a6612c7f0049",
-          "name": "FATİH KARABULUT",
+          "id": "sheet-2026-12-25-2",
+          "name": "Fatih Karabulut",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-PORT"
         },
         {
-          "id": "eadb0dba-0ad3-4df5-9c43-8cea72d0988b",
-          "name": "SEDA NUR DEMİR",
+          "id": "sheet-2026-12-25-3",
+          "name": "Hazal Kaşıkcı",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-MAMO"
         },
         {
-          "id": "1e0f0a83-ef4b-47e4-a334-e17c569cd261",
-          "name": "BAHAR YARENOGLU",
+          "id": "sheet-2026-12-25-4",
+          "name": "Sedanur Demir",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
-          "id": "98b4bf94-de23-4d68-9ee2-6bd30f3f57a8",
-          "name": "MERT ARSLAN",
+          "id": "0f397292-0882-438d-986a-dc911fe7687b",
+          "name": "Abdullah Tecen",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
           "id": "c3efa1db-21de-4c3d-a587-b9b277be4633",
-          "name": "DAMLANUR KÖKSALAN",
+          "name": "Damlanur Köksalan",
           "shift": "24–08",
           "phone": "",
           "note": ""
-        },
-        {
-          "id": "13b9c226-cd49-47c5-bdcb-94ccaa10d68b",
-          "name": "ERCAN KURT",
-          "shift": "08–16",
-          "phone": "",
-          "note": "RÖNTGEN"
         }
       ],
       "meal": {
@@ -3279,49 +3272,49 @@
       "team": [
         {
           "id": "d4451dce-14b2-41e9-89ca-98827c5b6a39",
-          "name": "KUTAY HOŞ",
+          "name": "Kutay Hoş",
           "shift": "08–16",
           "phone": "",
           "note": "MR"
         },
         {
-          "id": "65cd97ae-388b-4a8b-9414-56300df34d3e",
-          "name": "FATİH KARABULUT",
+          "id": "sheet-2026-12-26-1",
+          "name": "Fatih Karabulut",
           "shift": "08–16",
           "phone": "",
           "note": "BT"
         },
         {
           "id": "ce75b623-b791-471f-a27f-50f772a49f2a",
-          "name": "MERT ASLAN",
+          "name": "Mert Aslan",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-PORT"
         },
         {
-          "id": "69c0a2b7-2a07-46ce-9820-a89a808169d3",
-          "name": "HAZAL KAŞIKCI",
+          "id": "sheet-2026-12-26-3",
+          "name": "Bahar Yarenoğlu",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-MAMO"
         },
         {
           "id": "d4d09ebf-e2ae-418a-8f7f-5b70b9c74cd5",
-          "name": "ABDULLAH TECEN",
+          "name": "Abdullah Tecen",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
-          "id": "903ef472-f181-4278-85c8-a29ecf93de91",
-          "name": "SEDANUR DEMİR",
+          "id": "sheet-2026-12-26-5",
+          "name": "Sedanur Demir",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
-          "id": "355ed561-ec22-4d44-b6c2-b55f33dc1336",
-          "name": "YUSUF CAN ÖZDEMİR",
+          "id": "sheet-2026-12-26-6",
+          "name": "Yusuf Can Özdemir",
           "shift": "24–08",
           "phone": "",
           "note": ""
@@ -3340,22 +3333,22 @@
     "2026-12-27": {
       "team": [
         {
-          "id": "45444fa7-012b-40ce-abae-da05e5a116e5",
-          "name": "FATİH KARABULUT",
+          "id": "sheet-2026-12-27-0",
+          "name": "Fatih Karabulut",
           "shift": "08–16",
           "phone": "",
           "note": "MR"
         },
         {
           "id": "c65824e1-e76c-46ed-9008-06f3e47cd43b",
-          "name": "DAMLANUR KÖKSALAN",
+          "name": "Damlanur Köksalan",
           "shift": "16–24",
           "phone": "",
           "note": ""
         },
         {
-          "id": "7603d394-2bff-4fe2-8dd6-95aff68d4e60",
-          "name": "HAZAL KAŞIKCI",
+          "id": "sheet-2026-12-27-2",
+          "name": "Hazal Kaşıkcı",
           "shift": "24–08",
           "phone": "",
           "note": ""
