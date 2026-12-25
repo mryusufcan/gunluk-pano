@@ -107,6 +107,10 @@
           <span class="pill on-dark" id="team-count" hidden></span>
           <span class="pill on-dark" id="notes-count" hidden></span>
           <span class="hero-updated" id="updated-line" hidden></span>
+          <button class="hero-about" id="about-btn" type="button" aria-label="Hakkında ve künye" title="Hakkında">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 11v5M12 7.6v.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+            <span>Hakkında</span>
+          </button>
         </div>
 
         <label class="hero-search" id="hero-search" hidden>
@@ -462,15 +466,6 @@
               <li><strong>Android:</strong> Chrome → ⋮ → <em>Ana ekrana ekle</em>.</li>
               <li>Simge eklenince site uygulama gibi tam ekran açılır.</li>
             </ul>
-            <div class="credit-card">
-              <h3 class="sub-title">Künye</h3>
-              <dl class="credit-list">
-                <div><dt>Ürün</dt><dd id="credit-product">Günün Panosu · Radyoloji</dd></div>
-                <div><dt>Geliştirici</dt><dd><a href="https://github.com/mryusufcan" target="_blank" rel="noopener">Yusuf Can Özdemir</a></dd></div>
-                <div><dt>Sürüm</dt><dd id="credit-version">2.1</dd></div>
-              </dl>
-              <p class="footnote">© 2026 Radyoloji Günlük Panosu</p>
-            </div>
             <p class="footnote" id="version-note"></p>
             <p class="footnote viewer-only"><a href="./?admin=1">Yönetici girişi</a></p>
           </div>
@@ -684,6 +679,22 @@
           <span class="spacer"></span>
           <button type="button" class="btn secondary" data-close>Kapat</button>
           <button type="button" class="btn" id="share-copy">Kopyala</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="about-dialog" class="dialog small" aria-labelledby="about-title">
+      <div class="dialog-body">
+        <h2 id="about-title">Hakkında</h2>
+        <dl class="credit-list">
+          <div><dt>Ürün</dt><dd id="about-product">Günün Panosu · Radyoloji</dd></div>
+          <div><dt>Geliştirici</dt><dd><a href="https://github.com/mryusufcan" target="_blank" rel="noopener">Yusuf Can Özdemir</a></dd></div>
+          <div><dt>Sürüm</dt><dd id="about-version">2.1</dd></div>
+        </dl>
+        <p class="footnote about-foot">© 2026 Radyoloji Günlük Panosu</p>
+        <div class="dialog-actions">
+          <span class="spacer"></span>
+          <button type="button" class="btn secondary" data-close>Kapat</button>
         </div>
       </div>
     </dialog>

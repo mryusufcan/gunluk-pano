@@ -793,19 +793,14 @@ main {
   color: var(--muted);
 }
 
-.credit-card {
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-}
-.credit-card .sub-title { margin-top: 0; }
-.credit-list { margin: 0; display: grid; gap: 6px; font-size: 0.8rem; }
-.credit-list > div { display: flex; gap: 12px; align-items: baseline; }
+.credit-list { margin: 0; display: grid; gap: 8px; font-size: 0.84rem; }
+.credit-list > div { display: flex; gap: 12px; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.credit-list > div:last-child { padding-bottom: 0; border-bottom: 0; }
 .credit-list dt { flex: 0 0 86px; color: var(--muted); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
 .credit-list dd { margin: 0; color: var(--text); font-weight: 600; }
 .credit-list a { color: var(--accent); text-decoration: none; }
 .credit-list a:hover { text-decoration: underline; }
-.credit-card .footnote { margin-top: 10px; }
+.dialog .about-foot { margin: 14px 0 0; font-size: 0.72rem; }
 
 /* ---------- Alt sekmeler ---------- */
 
@@ -2330,6 +2325,22 @@ main {
 .hero-title { font-size: 1.6rem; font-weight: 720; letter-spacing: -0.025em; }
 .hero-sub { font-size: 0.76rem; margin-top: 2px; }
 .hero-eyebrow { font-size: 0.84rem; letter-spacing: 0.1em; }
+.hero-about {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.82);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.hero-about:hover { color: #ffffff; text-decoration: underline; }
+.hero-about svg { width: 14px; height: 14px; }
 .hero-meta { margin-top: 6px; }
 
 /* Vardiya kartları: sert border yerine yumuşak gölge */

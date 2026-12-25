@@ -1255,8 +1255,8 @@ function renderSettings() {
     el("view-dept").textContent = state.settings.dept;
   }
   el("set-theme").value = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-  if (el("credit-product")) el("credit-product").textContent = `${state.settings.title} · ${state.settings.dept}`;
-  if (el("credit-version")) el("credit-version").textContent = APP_VERSION;
+  if (el("about-product")) el("about-product").textContent = `${state.settings.title} · ${state.settings.dept}`;
+  if (el("about-version")) el("about-version").textContent = APP_VERSION;
   renderStats();
   const updated = state.updatedAt || publishedAt;
   el("version-note").textContent = updated
@@ -3783,6 +3783,7 @@ function bindEvents() {
   el("set-theme").addEventListener("change", (event) => applyTheme(event.target.value));
 
   el("share-btn").addEventListener("click", shareBoard);
+  el("about-btn").addEventListener("click", () => openDialog(el("about-dialog")));
   el("share-copy").addEventListener("click", async () => {
     const ok = await copyText(el("share-text").value);
     toast(ok ? "Metin kopyalandı." : "Kopyalanamadı; metni elle seçin.", !ok);
