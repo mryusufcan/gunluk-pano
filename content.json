@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T11:50:43Z",
+  "updatedAt": "2026-12-25T18:19:35Z",
   "settings": {
     "title": "Günün Panosu",
     "dept": "Radyoloji"
@@ -3439,6 +3439,78 @@
       "name": "BAHAR YARENOĞLU",
       "type": "sua",
       "start": "2027-01-02",
+      "days": 30,
+      "note": ""
+    },
+    {
+      "id": "75a16c1f-b01b-4a59-abea-22c2399bb635",
+      "name": "KUTAY HOŞ",
+      "type": "sua",
+      "start": "2027-02-02",
+      "days": 30,
+      "note": ""
+    },
+    {
+      "id": "2876abe8-0db1-468b-a939-55172674ff56",
+      "name": "HAZAL KAŞIKÇI",
+      "type": "sua",
+      "start": "2027-03-02",
+      "days": 30,
+      "note": ""
+    },
+    {
+      "id": "c6121cb1-79ee-4da7-9745-67b70e4a835b",
+      "name": "FATİH KARABULUT",
+      "type": "sua",
+      "start": "2027-04-02",
+      "days": 30,
+      "note": ""
+    },
+    {
+      "id": "74daf953-bf5f-443d-ab23-613be1b5b866",
+      "name": "DAMLANUR KÖKSALAN",
+      "type": "sua",
+      "start": "2027-05-02",
+      "days": 30,
+      "note": ""
+    },
+    {
+      "id": "5459e1cb-1141-41c0-acdb-413fac0a096a",
+      "name": "ERCAN RESUL KURT",
+      "type": "sua",
+      "start": "2027-06-02",
+      "days": 30,
+      "note": ""
+    },
+    {
+      "id": "a109dda1-2ab3-47f8-8c75-4b2e07645343",
+      "name": "YUSUF CAN ÖZDEMİR",
+      "type": "sua",
+      "start": "2027-09-02",
+      "days": 30,
+      "note": ""
+    },
+    {
+      "id": "eacc7c8b-e014-4c44-a11c-a97f1de1c250",
+      "name": "ABDULLAH TECEN",
+      "type": "sua",
+      "start": "2027-10-02",
+      "days": 30,
+      "note": ""
+    },
+    {
+      "id": "df77a030-c59b-4b66-9136-413b846b9b91",
+      "name": "SEDA NUR DEMİR",
+      "type": "sua",
+      "start": "2027-11-02",
+      "days": 30,
+      "note": ""
+    },
+    {
+      "id": "32514010-5b85-4466-bfa2-cffa49b2ba80",
+      "name": "MERT ARSLAN",
+      "type": "sua",
+      "start": "2027-12-02",
       "days": 30,
       "note": ""
     }
