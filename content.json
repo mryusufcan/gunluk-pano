@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T19:32:11.045Z",
+  "updatedAt": "2026-12-25T19:33:41.133Z",
   "settings": {
     "title": "Günün Panosu",
     "dept": "Radyoloji"
@@ -3293,7 +3293,7 @@
         },
         {
           "id": "ce75b623-b791-471f-a27f-50f772a49f2a",
-          "name": "Mert Aslan",
+          "name": "Ercan Kurt",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-PORT"
