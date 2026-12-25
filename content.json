@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T07:13:39.532Z",
+  "updatedAt": "2026-12-25T07:14:27.660Z",
   "settings": {
     "title": "Günün Panosu",
     "dept": "Radyoloji"
@@ -3256,6 +3256,13 @@
           "shift": "24–08",
           "phone": "",
           "note": ""
+        },
+        {
+          "id": "13b9c226-cd49-47c5-bdcb-94ccaa10d68b",
+          "name": "ERCAN KURT",
+          "shift": "08–16",
+          "phone": "",
+          "note": "RÖNTGEN"
         }
       ],
       "meal": {
