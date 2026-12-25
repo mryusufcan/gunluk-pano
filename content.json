@@ -17232,6 +17232,28 @@
       "group": "Hekimler",
       "fav": false,
       "hasMobile": true
+    },
+    {
+      "id": "d1361",
+      "name": "HALİT",
+      "phone": "",
+      "phone2": "",
+      "unit": "RADYOLOJİ",
+      "title": "",
+      "group": "Hekimler",
+      "fav": false,
+      "hasMobile": true
+    },
+    {
+      "id": "d1362",
+      "name": "HÜSEYİN",
+      "phone": "",
+      "phone2": "",
+      "unit": "RADYOLOJİ",
+      "title": "",
+      "group": "Hekimler",
+      "fav": false,
+      "hasMobile": true
     }
   ],
   "notice": {
