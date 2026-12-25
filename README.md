@@ -49,7 +49,7 @@ Sonra `phones.enc` commit'lenip push edilir; `sw.js` önbellek adı commit ile d
 - **Günün yemeği:** ekip ekranının altında kart; çok satırlı menü, dünkü menüyü kopyalama.
 - **Notlar:** etiketli (Sabit / Arıza / Duyuru / Hatırlatma), durum noktalı (Açık / Tamamlandı), yazar, saat, sabitleme; Tümü / Bugün / Sabit / Açık filtreleri.
 - **Modalite özeti:** ayrı sekme; içinde bulunulan ayın gün kayıtlarından kişi başına sabah cihaz atamalarını (MR, BT, RÖNT-PORT, RÖNTGEN, RÖNT-MAMO) ve akşam/gece vardiya sayılarını tablo hâlinde gösterir. Başlıkta ay ve gün sayısı yazar; başka aya geçince kendiliğinden o ayı gösterir.
-- **İzin takvimi:** ayrı sekme; yıllık izin ve şua izni günlerini aylık ızgarada noktalarla gösterir. Güne dokununca o gün izinli olanlar (tür, tarih aralığı, gün sayısı, not) listelenir; altta o ayki tüm izin kayıtları yer alır. Yönetici **İzin ekle** ile kayıt girer, düzenler veya siler; izin kayıtları `content.json` içinde `leaves` dizisinde yayınlanır.
+- **İzin takvimi:** ayrı sekme; yıllık izin ve şua izni günlerini aylık ızgarada noktalarla gösterir. Altındaki "Bu ayki izinler" listesinde o ayki tüm kayıtlar (tür, tarih aralığı, gün sayısı, not) yer alır. Yönetici gün seçip **İzin ekle** ile kayıt girer, düzenler veya siler; izin kayıtları `content.json` içinde `leaves` dizisinde yayınlanır.
 - **Telefon rehberi:** ayrı sekme; arama kutusu üst başlıkta (kelime kelime de bulur, "kaya ece" → Ece Kaya), sık kullanılanlar kutucuk olarak, sonuçlarda arama düğmesi. Cep ve dahili tek satırda iki ayrı `tel:` düğmesi. Yönetici Ayarlar'dan satır ekleyip düzenler, yıldızla sık kullanılana alır. İsimlerdeki ünvan (Dr., Doç., Uzm., Radyolog…) gösterilmez; kategoriler birime göre belirlenir. Arama kutusuna **#eksik** yazınca birimi boş ya da yer tutucu (`DOKTOR`, `RADYOLOG`, `DR`, `DT`…) kayıtlar listelenir.
 - **Cep numarası kilidi:** rehberdeki cep numaraları `phones.enc` dosyasında şifreli durur. Şifre girilmeden maskeli görünür; doğru şifre girilince tıklanabilir olur ve cihazda hatırlanır.
 - **Liste içe aktarma (yönetici):** haftalık/aylık çalışma listesini veya yemek listesini yapıştırın, `.xlsx` / `.docx` seçin ya da çizelgenin **fotoğrafını** verin; tarih, gün adı, vardiya, isim ve cihaz otomatik ayrılır, aktarmadan önce önizleme gösterilir.
@@ -167,7 +167,7 @@ LICENSE               MIT lisansı
 
 ```bash
 npm ci                     # yalnızca jsdom, geliştirme bağımlılığı
-npm test                   # 244 kontrol: görüntüleme, yönetici, yayın API'si,
+npm test                   # 243 kontrol: görüntüleme, yönetici, yayın API'si,
                            # duyuru, içe aktarma, önbellek, bozuk içerik,
                            # gece vardiyası, modalite özeti, cep şifresi,
                            # izin takvimi (yıllık izin · şua izni)

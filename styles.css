@@ -1735,12 +1735,12 @@ main {
 
 @media (min-width: 960px) {
   .hero {
-    margin: 16px 22px 0;
-    padding: 18px 22px 16px;
+    margin: 10px 22px 0;
+    padding: 10px 20px;
   }
 
   .hero-title {
-    font-size: 2.6rem;
+    font-size: 1.7rem;
   }
 
   .notice {
@@ -1775,9 +1775,9 @@ main {
 
 .hero {
   grid-area: top;
-  margin: calc(env(safe-area-inset-top) + 10px) 14px 0;
-  padding: 16px 16px 14px;
-  border-radius: 20px;
+  margin: calc(env(safe-area-inset-top) + 6px) 14px 0;
+  padding: 10px 14px;
+  border-radius: 18px;
   background: linear-gradient(160deg, #12766c, var(--accent) 55%, #0b5a53);
   color: #ffffff;
   box-shadow: 0 18px 32px -24px rgba(15, 111, 102, 0.6);
@@ -1815,8 +1815,8 @@ main {
 }
 
 .hero .icon-btn {
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(255, 255, 255, 0.12);
@@ -1828,21 +1828,22 @@ main {
 }
 
 .hero .icon-btn svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
 }
 
 .hero-main {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 14px;
+  gap: 8px;
+  margin-top: 6px;
 }
 
 .hero-heading {
   position: relative;
   flex: 1;
   min-width: 0;
+  text-align: center;
 }
 
 .hero-title {
@@ -1873,8 +1874,8 @@ main {
 }
 
 .hero .day-nav {
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   background: rgba(255, 255, 255, 0.12);
@@ -1890,7 +1891,7 @@ main {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  margin-top: 12px;
+  margin-top: 6px;
 }
 
 .pill.on-dark {
@@ -2312,10 +2313,10 @@ main {
     radial-gradient(120% 90% at 85% -10%, rgba(255,255,255,0.14), transparent 50%),
     linear-gradient(150deg, #167b70 0%, var(--accent) 55%, #0b5a53 100%);
 }
-.hero-title { font-size: 1.9rem; font-weight: 720; letter-spacing: -0.025em; }
-.hero-sub { font-size: 0.78rem; margin-top: 5px; }
+.hero-title { font-size: 1.6rem; font-weight: 720; letter-spacing: -0.025em; }
+.hero-sub { font-size: 0.76rem; margin-top: 2px; }
 .hero-eyebrow { font-size: 0.62rem; letter-spacing: 0.14em; }
-.hero-meta { margin-top: 14px; }
+.hero-meta { margin-top: 6px; }
 
 /* Vardiya kartları: sert border yerine yumuşak gölge */
 .shift {
@@ -2419,14 +2420,23 @@ main {
 .doctor-list-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Modalite özeti: kişi başına cihaz ve vardiya sayıları */
+.view[data-view="modalite"] { max-width: none; }
 .modality-summary { overflow-x: auto; padding: 4px 8px; }
 .modality-summary table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 .modality-summary th,
-.modality-summary td { padding: 8px 10px; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.modality-summary td { padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.modality-summary th { white-space: normal; line-height: 1.2; }
 .modality-summary th:first-child,
 .modality-summary td:first-child { text-align: left; }
+.modality-summary td:first-child { white-space: normal; }
 .modality-summary thead th { font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 .modality-summary tbody tr:last-child td { border-bottom: 0; }
+@media (max-width: 520px) {
+  .modality-summary { padding: 2px 4px; }
+  .modality-summary table { font-size: 0.78rem; }
+  .modality-summary th,
+  .modality-summary td { padding: 6px 3px; }
+}
 
 /* =========================================================
    İzin takvimi (yıllık izin · şua izni)

@@ -1380,7 +1380,7 @@ function leavePersonOptions() {
   return [...names].sort((a, b) => a.localeCompare(b, "tr")).slice(0, 400);
 }
 
-function leaveRowHtml(leave, dayKey) {
+function leaveRowHtml(leave) {
   const type = leave.type === "sua" ? "sua" : "yillik";
   const range = leaveRangeLabel(leave);
   return `<article class="leave-row is-${type}">
@@ -1392,7 +1392,6 @@ function leaveRowHtml(leave, dayKey) {
         <span>${esc(range)}</span>
         <span>${leave.days} gün</span>
         ${leave.note ? `<span>${esc(leave.note)}</span>` : ""}
-        ${dayKey && leave.days > 1 ? `<span>${esc(`${leaveDays(leave).indexOf(dayKey) + 1}/${leave.days} gün`)}</span>` : ""}
       </div>
     </div>
     ${
@@ -1456,19 +1455,6 @@ function renderCalendar() {
     cells.push(`<span class="calendar-cell is-out" aria-hidden="true">${parseKey(key).getDate()}</span>`);
   }
   grid.innerHTML = heads + cells.join("");
-
-  const dayList = map.get(selectedLeaveDay) || [];
-  el("calendar-day-title").textContent = `${longDate(selectedLeaveDay)} · ${weekdayOf(selectedLeaveDay)}`;
-  el("calendar-day-hint").textContent = dayList.length
-    ? `${dayList.length} kişi izinli`
-    : ADMIN_MODE
-      ? "Bu gün için izin yok. İzin ekle ile yazabilirsiniz."
-      : "Bu gün için izin kaydı yok.";
-  el("calendar-day-list").innerHTML = dayList.length
-    ? dayList.map((leave) => leaveRowHtml(leave, selectedLeaveDay)).join("")
-    : `<div class="empty"><strong>İzin yok</strong>${
-        ADMIN_MODE ? "Takvimden gün seçip İzin ekle düğmesini kullanın." : "Yönetici izin kaydı yayınladığında burada görünür."
-      }</div>`;
 
   const monthLeaves = leavesInMonth(calendarMonth);
   el("calendar-month-hint").textContent = monthLeaves.length

@@ -959,18 +959,17 @@ async function main() {
   check("izin günü iki nokta", Boolean(leaveCell) && leaveCell.querySelectorAll(".cal-dot").length === 2);
   check("izinli gün etiketi", Boolean(leaveCell) && leaveCell.getAttribute("aria-label").includes("Ayşe Yılmaz"));
   leaveCell.click();
-  check("gün detayı seçildi", doc.getElementById("calendar-day-title").textContent.includes("10"));
-  const dayListText = doc.getElementById("calendar-day-list").textContent;
-  check("gün detayında kişiler", dayListText.includes("Ayşe Yılmaz") && dayListText.includes("Murat Demir"));
-  check("izin türleri yazıldı", dayListText.includes("Yıllık izin") && dayListText.includes("Şua izni"));
-  check("izin aralığı ve gün sayısı", dayListText.includes("10–11") && dayListText.includes("2 gün"));
-  check("izin notu", dayListText.includes("yaz izni"));
-  check("gün detayında düzenleme yok", doc.querySelectorAll("#calendar-day-list [data-edit-leave]").length === 0);
-  check("aylık izin listesi", doc.getElementById("calendar-month-list").textContent.includes("Murat Demir"));
+  check("seçilen gün işaretli", doc.querySelector(`#calendar-grid [data-cal-day="${monthKey}-10"]`).classList.contains("is-selected"));
+  const monthListText = doc.getElementById("calendar-month-list").textContent;
+  check("aylık listede kişiler", monthListText.includes("Ayşe Yılmaz") && monthListText.includes("Murat Demir"));
+  check("izin türleri yazıldı", monthListText.includes("Yıllık izin") && monthListText.includes("Şua izni"));
+  check("izin aralığı ve gün sayısı", monthListText.includes("10–11") && monthListText.includes("2 gün"));
+  check("izin notu", monthListText.includes("yaz izni"));
+  check("görüntüleyicide düzenleme yok", doc.querySelectorAll("#calendar-month-list [data-edit-leave]").length === 0);
   check("izin sayacı", doc.getElementById("leave-count").textContent.includes("2"));
   const emptyCell = doc.querySelector(`#calendar-grid [data-cal-day="${monthKey}-15"]`);
   emptyCell.click();
-  check("boş gün mesajı", doc.getElementById("calendar-day-list").textContent.includes("İzin yok"));
+  check("boş gün seçildi", doc.querySelector(`#calendar-grid [data-cal-day="${monthKey}-15"]`).classList.contains("is-selected"));
   const prevMonthLabel = doc.getElementById("cal-month").textContent;
   doc.getElementById("cal-prev").click();
   check("önceki ay", doc.getElementById("cal-month").textContent !== prevMonthLabel);
@@ -1017,10 +1016,10 @@ async function main() {
       leaveDraft.leaves[0].days === 3 &&
       leaveDraft.leaves[0].note === "BT odası",
   );
-  check("izin takvimde göründü", doc.getElementById("calendar-day-list").textContent.includes("Ayşe Yılmaz"));
-  check("izin türü şua", doc.getElementById("calendar-day-list").textContent.includes("Şua izni"));
-  check("izin düzenle düğmesi", Boolean(doc.querySelector("#calendar-day-list [data-edit-leave]")));
-  doc.querySelector("#calendar-day-list [data-edit-leave]").click();
+  check("izin takvimde göründü", doc.getElementById("calendar-month-list").textContent.includes("Ayşe Yılmaz"));
+  check("izin türü şua", doc.getElementById("calendar-month-list").textContent.includes("Şua izni"));
+  check("izin düzenle düğmesi", Boolean(doc.querySelector("#calendar-month-list [data-edit-leave]")));
+  doc.querySelector("#calendar-month-list [data-edit-leave]").click();
   check("düzenlemede isim dolu", doc.getElementById("leave-name").value === "Ayşe Yılmaz");
   doc.getElementById("leave-name").value = "Ayşe Kaya";
   doc.getElementById("leave-type").value = "yillik";
@@ -1032,15 +1031,15 @@ async function main() {
     "izin güncellendi",
     editedDraft.leaves.length === 1 && editedDraft.leaves[0].name === "Ayşe Kaya" && editedDraft.leaves[0].type === "yillik" && editedDraft.leaves[0].days === 2,
   );
-  check("güncellenen izin listede", doc.getElementById("calendar-day-list").textContent.includes("Ayşe Kaya"));
-  doc.querySelector("#calendar-day-list [data-delete-leave]").click();
+  check("güncellenen izin listede", doc.getElementById("calendar-month-list").textContent.includes("Ayşe Kaya"));
+  doc.querySelector("#calendar-month-list [data-delete-leave]").click();
   await wait(40);
   check("izin silme onayı", doc.getElementById("confirm-dialog").hasAttribute("open"));
   doc.getElementById("confirm-ok").dispatchEvent(new dom.window.Event("click", { bubbles: true }));
   await wait(80);
   const deletedDraft = JSON.parse(dom.window.localStorage.getItem("pano-draft"));
   check("izin silindi", Array.isArray(deletedDraft.leaves) && deletedDraft.leaves.length === 0);
-  check("silme sonrası gün boş", doc.getElementById("calendar-day-list").textContent.includes("İzin yok"));
+  check("silme sonrası ay boş", doc.getElementById("calendar-month-list").textContent.includes("Bu ay izin yok"));
   dom.window.close();
 
   console.log("\n25) İzin takvimi yayını");
