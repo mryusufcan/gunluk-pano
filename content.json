@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T07:14:27.660Z",
+  "updatedAt": "2026-12-25T09:50:48.222Z",
   "settings": {
     "title": "Günün Panosu",
     "dept": "Radyoloji"
@@ -3440,7 +3440,16 @@
       "done": false
     }
   ],
-  "leaves": [],
+  "leaves": [
+    {
+      "id": "4efa9e5e-d500-4a66-949a-f1bebbca521e",
+      "name": "BAHAR YARENOĞLU",
+      "type": "sua",
+      "start": "2027-01-02",
+      "days": 30,
+      "note": ""
+    }
+  ],
   "directory": [
     {
       "id": "d1",
