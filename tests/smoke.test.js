@@ -399,6 +399,18 @@ async function main() {
   doc.querySelector('.tab[data-view="modalite"]').click();
   const modalityText2 = doc.getElementById("modality-summary").textContent.toLocaleLowerCase("tr");
   check("modalite harf farkını tek satırda topluyor", modalityText2.split("murat demir").length - 1 === 1);
+  doc.getElementById("import-team").click();
+  doc.getElementById("import-text").value = [
+    `${trDate(shiftKey(1))} Pazartesi`,
+    "08:00-16:00  HAZAL KAŞIKÇI (MR)",
+    "16:00-24:00  Hazal Kaşıkcı",
+  ].join("\n");
+  doc.getElementById("import-text").dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+  await wait(450);
+  doc.getElementById("import-apply").click();
+  await wait(60);
+  const hazalRows = [...doc.querySelectorAll("#modality-summary tbody tr")].filter((row) => row.textContent.toLocaleLowerCase("tr").includes("hazal"));
+  check("modalite Türkçe harf farkını tek satırda topluyor", hazalRows.length === 1 && hazalRows[0].textContent.includes("2"), hazalRows.map((row) => row.textContent).join(" | "));
   dom.window.close();
 
   /* ---------- 5b. Nöbet listesinden al ---------- */

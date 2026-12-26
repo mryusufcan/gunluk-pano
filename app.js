@@ -2537,7 +2537,13 @@ function lowerTr(text) {
 }
 
 function nameKey(name) {
-  return lowerTr(name).replace(/\s+/g, " ").trim();
+  // "HAZAL KAŞIKÇI" ile "Hazal Kaşıkcı" aynı kişi: Türkçe harf farklarını katla.
+  return lowerTr(name)
+    .replace(/ı/g, "i")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function shiftKey(value) {
