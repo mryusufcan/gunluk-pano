@@ -257,7 +257,7 @@ function normalizeDirectory(raw) {
   return raw
     .map((item) => {
       if (!item || typeof item !== "object") return null;
-      const name = cleanName(item.name);
+      const name = canonicalName(cleanName(item.name));
       const displayName = name.replace(NAME_TITLES, "").slice(0, 60);
       if (!displayName) return null;
       const unit = cleanName(item.unit).slice(0, 60);
@@ -280,7 +280,7 @@ function normalizeDirectory(raw) {
 
 function normalizeMember(raw) {
   if (!raw || typeof raw !== "object") return null;
-  const name = str(raw.name, "", 60).trim();
+  const name = canonicalName(str(raw.name, "", 60).trim());
   if (!name) return null;
   return {
     id: str(raw.id, uid(), 60),
@@ -311,7 +311,7 @@ function normalizeNote(raw) {
 
 function normalizeLeave(raw) {
   if (!raw || typeof raw !== "object") return null;
-  const name = str(raw.name, "", 60).trim();
+  const name = canonicalName(str(raw.name, "", 60).trim());
   const start = str(raw.start, "", 10).trim();
   if (!name || !/^\d{4}-\d{2}-\d{2}$/.test(start)) return null;
   const days = Math.min(60, Math.max(1, Math.round(Number(raw.days) || 1)));
@@ -1758,7 +1758,7 @@ async function importShiftTeam() {
   const phones = new Map(day.team.map((member) => [nameKey(member.name), member.phone]));
   day.team = list.map((person) => ({
     id: uid(),
-    name: person.name,
+    name: canonicalName(person.name),
     shift: person.shift,
     phone: phones.get(nameKey(person.name)) || "",
     note: person.note,
@@ -2536,7 +2536,10 @@ function lowerTr(text) {
   return String(text ?? "").toLocaleLowerCase("tr");
 }
 
-function nameKey(name) {
+// Yazımı farklı gelen aynı kişiler: katlanmış ad -> kanonik ad.
+const NAME_ALIASES = { "mert arslan": "Mert Aslan" };
+
+function flatName(name) {
   // "HAZAL KAŞIKÇI" ile "Hazal Kaşıkcı" aynı kişi: Türkçe harf farklarını katla.
   return lowerTr(name)
     .replace(/ı/g, "i")
@@ -2544,6 +2547,14 @@ function nameKey(name) {
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+function canonicalName(name) {
+  return NAME_ALIASES[flatName(name)] || name;
+}
+
+function nameKey(name) {
+  return flatName(canonicalName(name));
 }
 
 function shiftKey(value) {
@@ -3224,7 +3235,7 @@ function applyImport() {
       let touched = false;
       for (const member of groups.get(date)) {
         if (day.team.some((item) => sameMember(item, member))) continue;
-        day.team.push({ id: uid(), name: member.name, shift: member.shift, phone: "", note: member.note });
+        day.team.push({ id: uid(), name: canonicalName(member.name), shift: member.shift, phone: "", note: member.note });
         added += 1;
         touched = true;
       }

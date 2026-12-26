@@ -30,6 +30,7 @@ TR_LETTERS = "abcçdefgğhıijklmnoöprsştuüvyzABCÇDEFGĞHIİJKLMNOÖPRSŞTU�
 
 WINDOW_BACK = 10
 WINDOW_FORWARD = 70
+NAME_ALIASES = {"mert arslan": "Mert Aslan"}
 
 
 def cell_date(value):
@@ -61,6 +62,11 @@ def tr_lower(value):
 
 def title_tr(value):
     return " ".join(word[0] + tr_lower(word[1:]) for word in value.split() if word)
+
+
+def canonical_name(value):
+    titled = title_tr(value)
+    return NAME_ALIASES.get(titled.casefold(), titled)
 
 
 def is_person(name):
@@ -146,7 +152,7 @@ def parse_schedule(workbook, today):
                     name = txt(row, column)
                     if not is_person(name):
                         continue
-                    person = {"name": title_tr(name), "shift": current_shift, "note": note}
+                    person = {"name": canonical_name(name), "shift": current_shift, "note": note}
                     strength = 1 if (day.year == tab_year and day.month == tab_month) else 0
                     existing = collected.get(day)
                     if existing is None or strength > existing[1]:

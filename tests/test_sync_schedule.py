@@ -63,6 +63,10 @@ class ParseScheduleTest(unittest.TestCase):
     def test_device_note(self):
         self.assertEqual(self.parsed["2026-11-16"][1]["note"], "MR")
 
+    def test_name_alias(self):
+        self.assertEqual(sync_schedule.canonical_name("MERT ARSLAN"), "Mert Aslan")
+        self.assertEqual(sync_schedule.canonical_name("MERT ASLAN"), "Mert Aslan")
+
     def test_junk_filtered(self):
         names = [m["name"] for day in self.parsed.values() for m in day]
         self.assertNotIn("İZİN", names)
