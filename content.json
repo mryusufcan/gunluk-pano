@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T11:08:04.696Z",
+  "updatedAt": "2026-12-26T11:19:55Z",
   "settings": {
     "title": "Günün Panosu",
     "dept": "Radyoloji"
@@ -3230,6 +3230,13 @@
           "note": "RÖNT-PORT"
         },
         {
+          "id": "baa28929-0855-4f99-b66d-24dc4deaebb3",
+          "name": "Ercan Kurt",
+          "shift": "08–16",
+          "phone": "",
+          "note": "RÖNTGEN"
+        },
+        {
           "id": "sheet-2026-12-25-3",
           "name": "Sedanur Demir",
           "shift": "08–16",
@@ -3244,8 +3251,8 @@
           "note": ""
         },
         {
-          "id": "0f397292-0882-438d-986a-dc911fe7687b",
-          "name": "Mert Arslan",
+          "id": "sheet-2026-12-25-6",
+          "name": "Mert Aslan",
           "shift": "16–24",
           "phone": "",
           "note": ""
@@ -3256,13 +3263,6 @@
           "shift": "24–08",
           "phone": "",
           "note": ""
-        },
-        {
-          "id": "baa28929-0855-4f99-b66d-24dc4deaebb3",
-          "name": "Ercan Kurt",
-          "shift": "08–16",
-          "phone": "",
-          "note": "RÖNTGEN"
         }
       ],
       "meal": {
@@ -3292,8 +3292,8 @@
           "note": "BT"
         },
         {
-          "id": "ce75b623-b791-471f-a27f-50f772a49f2a",
-          "name": "Abdullah Tecen",
+          "id": "sheet-2026-12-26-2",
+          "name": "Ercan Kurt",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-PORT"
@@ -3306,8 +3306,8 @@
           "note": "RÖNT-MAMO"
         },
         {
-          "id": "d4d09ebf-e2ae-418a-8f7f-5b70b9c74cd5",
-          "name": "Mert Aslan",
+          "id": "ce75b623-b791-471f-a27f-50f772a49f2a",
+          "name": "Abdullah Tecen",
           "shift": "16–24",
           "phone": "",
           "note": ""
