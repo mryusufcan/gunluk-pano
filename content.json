@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T15:16:04.537Z",
+  "updatedAt": "2026-12-26T15:27:34.795Z",
   "settings": {
     "title": "Günün Panosu",
     "dept": "Radyoloji"
@@ -3245,7 +3245,7 @@
         },
         {
           "id": "0f397292-0882-438d-986a-dc911fe7687b",
-          "name": "Mert Aslan",
+          "name": "Mert Arslan",
           "shift": "16–24",
           "phone": "",
           "note": ""
@@ -3325,6 +3325,13 @@
           "shift": "24–08",
           "phone": "",
           "note": ""
+        },
+        {
+          "id": "ecadc4c2-4efc-4ccf-8be3-aa385137d3cc",
+          "name": "Ercan Kurt",
+          "shift": "08–16",
+          "phone": "",
+          "note": "RÖNTGEN"
         }
       ],
       "meal": {
@@ -3465,7 +3472,7 @@
         },
         {
           "id": "b323e138-2676-4554-9fb4-0ae0455457b1",
-          "name": "HAZAL KAŞIKCI",
+          "name": "HAZAL KAŞIKÇI",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-MAMO"
