@@ -7,6 +7,7 @@
     <meta name="description" content="Radyoloji departmanının günlük panosu: günün ekibi, yemek menüsü, notlar ve telefon rehberi. Ekip görüntüler, yönetici yayınlar." />
     <link rel="canonical" href="https://mryusufcan.github.io/gunluk-pano/" />
     <meta name="theme-color" content="#0f6f66" />
+    <meta name="robots" content="noindex, nofollow" />
     <meta name="color-scheme" content="light dark" />
 
     <!-- Bağlantı önizlemesi (WhatsApp, Telegram, X, LinkedIn, Slack, Discord) -->
@@ -104,6 +105,7 @@
         </div>
 
         <div class="hero-meta">
+          <button class="hero-today" id="today-btn" type="button" hidden>Bugün</button>
           <span class="pill on-dark" id="team-count" hidden></span>
           <span class="pill on-dark" id="notes-count" hidden></span>
           <span class="hero-updated" id="updated-line" hidden></span>
@@ -598,17 +600,6 @@
           <span>Menü (her satır bir yemek)</span>
           <textarea id="meal-textarea" rows="6" maxlength="600" placeholder="Mercimek çorbası&#10;Izgara tavuk&#10;Pirinç pilavı&#10;Mevsim salata"></textarea>
         </label>
-        <div class="field">
-          <span>Fotoğraf (isteğe bağlı)</span>
-          <div class="meal-photo-tools">
-            <label class="btn secondary file-label">
-              <span>Fotoğraf seç</span>
-              <input id="meal-photo" type="file" accept="image/*" hidden />
-            </label>
-            <button id="meal-photo-clear" class="link-btn" type="button" hidden>Fotoğrafı kaldır</button>
-          </div>
-          <img id="meal-photo-preview" class="meal-photo-preview" alt="Seçilen fotoğraf" hidden />
-        </div>
         <div class="dialog-actions">
           <span class="spacer"></span>
           <button type="button" class="btn secondary" data-close>Vazgeç</button>

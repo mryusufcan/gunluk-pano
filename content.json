@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T15:27:34.795Z",
+  "updatedAt": "2026-12-26T17:58:00.000Z",
   "settings": {
     "title": "Günün Panosu",
     "dept": "Radyoloji"
@@ -6871,7 +6871,7 @@
     {
       "id": "d296",
       "name": "ORTOPEDİ EKİBİ DANIŞMANI",
-      "phone": "DECK 8476",
+      "phone": "8476",
       "phone2": "",
       "unit": "ORTOPEDİ VE TRAVMATOLOJİ",
       "title": "",
@@ -7003,7 +7003,7 @@
     {
       "id": "d309",
       "name": "RAZİYE HASBAŞ",
-      "phone": "DECT 5421",
+      "phone": "5421",
       "phone2": "",
       "unit": "GENEL YOĞUN BAKIM SORUMLU HEMŞİRESİ",
       "title": "GENEL YB SORUMLU HEMŞİRESİ",
@@ -7179,7 +7179,7 @@
     {
       "id": "d327",
       "name": "TABURCULUK HİZMETLERİ OFİSİ",
-      "phone": "DECK 8146",
+      "phone": "8146",
       "phone2": "",
       "unit": "3. KAT YATAN HASTA",
       "title": "",
@@ -7344,7 +7344,7 @@
     {
       "id": "d343",
       "name": "YADİGAR GÜNDOĞDU",
-      "phone": "DECT 8292",
+      "phone": "8292",
       "phone2": "",
       "unit": "MİSAFİR İLİŞKİLERİ GRUP MÜDÜRÜ",
       "title": "HASTA HAKLARI MÜDÜRÜ",
@@ -7454,7 +7454,7 @@
     {
       "id": "d358",
       "name": "ÖNDER OSMAN SEVİMLİ",
-      "phone": "DECT 5414",
+      "phone": "5414",
       "phone2": "",
       "unit": "KVC YOĞUN BAKIM VE ANGİO SORUMLU HEMŞİRE",
       "title": "KVC YB SORUMLU HEMŞİRESİ",

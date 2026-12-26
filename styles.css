@@ -607,25 +607,6 @@ main {
   color: var(--muted);
 }
 
-.meal-photo {
-  display: block;
-  width: 100%;
-  margin-top: 10px;
-  border-radius: 14px;
-}
-
-.meal-photo-tools {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.meal-photo-preview {
-  max-width: 100%;
-  margin-top: 6px;
-  border-radius: 12px;
-}
-
 /* ---------- Notlar ---------- */
 
 .field {
@@ -1895,6 +1876,22 @@ main {
   background: rgba(255, 255, 255, 0.22);
 }
 
+.hero-today {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.hero-today:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
 .hero-meta {
   display: flex;
   align-items: center;
@@ -2259,6 +2256,14 @@ main {
   align-items: center;
   gap: 6px;
   flex: none;
+}
+
+.fav-toggle {
+  flex: none;
+}
+
+.fav-toggle.is-on {
+  color: #c2861a;
 }
 
 .call-btn.is-second {

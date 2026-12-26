@@ -8,12 +8,11 @@ const PREVIEW = typeof window !== "undefined" && Boolean(window.__PANO_PREVIEW);
 const CONTENT_URL = (typeof window !== "undefined" && window.__PANO_CONTENT_URL) || "content.json";
 const CACHE_KEY = "pano-cache";
 const DRAFT_KEY = "pano-draft";
+const FAVS_KEY = "pano-favs";
 const PUBLISH_KEY = "pano-publish";
 const OCR_KEY = "pano-ocr-key";
 const AUTHOR_KEY = "pano-author";
 const THEME_KEY = "pano-theme";
-const MEAL_PHOTO_MAX = 400000;
-const MEAL_PHOTO_DAYS = 7;
 const VIEW_KEY = "pano-view";
 const SHIFT_KEY = "nobet-listesi-static-v1";
 const SHIFT_SHEET_ID = "10-i9GBdUwCZ2XWA1IylaA5V5EgxPQG3BzGmemyJT-5I";
@@ -234,22 +233,23 @@ function dialNumber(digits) {
 }
 
 function formatPhone(value) {
-  const text = String(value || "").trim().replace(/\s+/g, " ");
+  // DECK/DECT gibi cihaz etiketleri dahilinin kendisi değildir; yalnızca numarayı sakla.
+  const text = String(value || "")
+    .trim()
+    .replace(/\s+/g, " ")
+    .replace(/^(dect|deck)\b\s*/i, "");
   if (!text) return "";
-  const word = (text.match(/^(dect|deck)\b/i) || [])[0];
-  const body = word ? text.slice(word.length).trim() : text;
-  const label = word ? `${word.toLocaleUpperCase("tr-TR")} ` : "";
-  if (!/\d/.test(body)) return /dah[iİ]l/i.test(text) ? "Dahili yok" : text;
-  const digits = body.replace(/\D/g, "");
-  if (!/[-/]/.test(body) && digits.length >= 10) return label + dialNumber(digits);
+  if (!/\d/.test(text)) return /dah[iİ]l/i.test(text) ? "Dahili yok" : text;
+  const digits = text.replace(/\D/g, "");
+  if (!/[-/]/.test(text) && digits.length >= 10) return dialNumber(digits);
   // Kısa dahiller: "8541-8542", "8475-76" (76 => 8476), "9999 - 9999".
   let previous = "";
-  const parts = (body.match(/\d+/g) || []).map((part) => {
+  const parts = (text.match(/\d+/g) || []).map((part) => {
     const full = part.length < 4 && previous.length === 4 ? previous.slice(0, 4 - part.length) + part : part;
     previous = full;
     return full;
   });
-  return label + parts.join("-");
+  return parts.join("-");
 }
 
 function normalizeDirectory(raw) {
@@ -343,8 +343,6 @@ function normalizeDay(raw) {
   }
   if (raw.meal && typeof raw.meal === "object") {
     day.meal.text = str(raw.meal.text, "", 600);
-    const img = str(raw.meal.img, "", MEAL_PHOTO_MAX);
-    day.meal.img = img.startsWith("data:image/") ? img : "";
     const updated = Number(raw.meal.updatedAt);
     day.meal.updatedAt = Number.isFinite(updated) && updated > 0 ? updated : 0;
   }
@@ -368,11 +366,9 @@ function normalizeState(raw) {
   state.directory = normalizeDirectory(raw.directory);
 
   if (raw.days && typeof raw.days === "object") {
-    const photoCutoff = addDays(todayKey(), 1 - MEAL_PHOTO_DAYS);
     for (const [date, day] of Object.entries(raw.days)) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
       state.days[date] = normalizeDay(day);
-      if (date < photoCutoff) state.days[date].meal.img = "";
     }
   }
 
@@ -431,6 +427,21 @@ let phonesPass = (() => {
   }
 })();
 let phonesUnlocked = false;
+// Sık kullanılanlar cihazda kalır; herkes kendi listesini tutar.
+let localFavIds = new Set();
+try {
+  const savedFavs = JSON.parse(localStorage.getItem(FAVS_KEY) || "[]");
+  if (Array.isArray(savedFavs)) localFavIds = new Set(savedFavs.filter((id) => typeof id === "string"));
+} catch (error) {
+  localFavIds = new Set();
+}
+function saveLocalFavs() {
+  try {
+    localStorage.setItem(FAVS_KEY, JSON.stringify([...localFavIds]));
+  } catch (error) {
+    /* depolama kapalıysa oturumluk kalır */
+  }
+}
 let editingMemberId = null;
 let publishedAt = 0;
 let isDraft = false;
@@ -609,7 +620,7 @@ function ensureDay(key) {
 }
 
 function dayHasContent(day) {
-  return Boolean(day && (day.team.length || day.meal.text.trim() || day.meal.img || day.doctor));
+  return Boolean(day && (day.team.length || day.meal.text.trim() || day.doctor));
 }
 
 /* ---------- Küçük arayüz yardımcıları ---------- */
@@ -717,7 +728,11 @@ function renderHero() {
     const relative = selected === todayKey() ? "Bugün" : selected === addDays(todayKey(), 1) ? "Yarın" : selected === addDays(todayKey(), -1) ? "Dün" : "";
     title.textContent = shortDate(selected);
     sub.textContent = [weekdayOf(selected), relative].filter(Boolean).join(" · ");
-    el("team-hint").textContent = team ? `${team} kişi görevli` : "Vardiyaya göre kimler var?";
+    el("team-hint").textContent = team
+      ? `${team} kişi görevli`
+      : dayHasContent(state.days[selected])
+        ? "Vardiyaya göre kimler var?"
+        : "Bu tarih için veri yok";
   } else if (view === "rehber") {
     el("hero-eyebrow").textContent = "Dahili numaralar";
     title.textContent = "Telefon rehberi";
@@ -751,6 +766,15 @@ function renderHero() {
   el("next-day").hidden = !isEkip;
   el("date-input").hidden = !isEkip;
   el("date-input").value = selected;
+  const todayBtn = el("today-btn");
+  if (todayBtn) {
+    const active = activeDayKey();
+    const atToday =
+      view === "takvim"
+        ? calendarMonth === active.slice(0, 7) && selectedLeaveDay === active
+        : selected === active;
+    todayBtn.hidden = !(isEkip || view === "takvim") || atToday;
+  }
   if (!isEkip) el("updated-line").hidden = true;
 }
 
@@ -868,10 +892,13 @@ function renderTeam() {
   renderDoctor();
 
   if (!team.length) {
-    box.innerHTML = `<div class="empty"><strong>Bu gün için ekip girilmemiş</strong>${
+    const emptyDay = !ADMIN_MODE && !dayHasContent(day);
+    box.innerHTML = `<div class="empty"><strong>${emptyDay ? "Bu tarih için veri yok" : "Bu gün için ekip girilmemiş"}</strong>${
       ADMIN_MODE
         ? "Vardiyadaki isimleri ekleyin, listeden içe aktarın ya da dünkü ekibi kopyalayın."
-        : "Yönetici bu gün için kadro yayınladığında burada görünür."
+        : emptyDay
+          ? "Yönetici bu tarih için veri yayınladığında burada görünür."
+          : "Yönetici bu gün için kadro yayınladığında burada görünür."
     }</div>`;
   } else {
     const groups = [];
@@ -907,15 +934,14 @@ function renderTeam() {
 function renderMeal() {
   const day = getDay(selected);
   const text = day.meal.text.trim();
-  const image = day.meal.img || "";
-  const filled = Boolean(text || image);
+  const filled = Boolean(text);
   el("meal-pill").hidden = !filled;
   el("meal-pill").textContent = filled ? "Girildi" : "";
   el("copy-meal").hidden = !ADMIN_MODE || filled;
   el("meal-body").innerHTML = filled
     ? `${text ? `<p class="meal-text">${esc(text)}</p>` : ""}${
-        image ? `<img class="meal-photo" src="${esc(image)}" alt="Günün yemeği" loading="lazy" />` : ""
-      }${day.meal.updatedAt ? `<p class="meal-updated">Son güncelleme: ${esc(formatStamp(day.meal.updatedAt))}</p>` : ""}`
+        day.meal.updatedAt ? `<p class="meal-updated">Son güncelleme: ${esc(formatStamp(day.meal.updatedAt))}</p>` : ""
+      }`
     : `<div class="empty"><strong>Menü girilmemiş</strong>${
         ADMIN_MODE
           ? "Yemekhanenin menüsünü yazın, listeden içe aktarın ya da dünkü menüyü kopyalayın."
@@ -1091,7 +1117,9 @@ function renderDirectory() {
   const lockBar = el("phone-lock");
   if (lockBar) lockBar.hidden = phonesUnlocked;
 
-  const favorites = entries.filter((item) => item.fav).sort((a, b) => a.name.localeCompare(b.name, "tr"));
+  const favorites = entries
+    .filter((item) => localFavIds.has(item.id) || item.fav)
+    .sort((a, b) => a.name.localeCompare(b.name, "tr"));
   el("favorites-head").hidden = !favorites.length;
   el("favorites").innerHTML = favorites
     .map((item) => {
@@ -1136,12 +1164,14 @@ function renderDirectory() {
 
   const rowHtml = (item) => {
     const subtitle = subtitleOf(item);
+    const favOn = localFavIds.has(item.id) || item.fav;
     return `<div class="directory-row">
         <div class="directory-main">
           <span class="directory-name">${esc(item.name)}</span>
           ${subtitle ? `<span class="directory-unit" title="${esc(subtitle)}">${esc(subtitle)}</span>` : ""}
         </div>
         ${callHtml(item)}
+        <button class="mini-btn fav-toggle${favOn ? " is-on" : ""}" type="button" data-local-fav="${esc(item.id)}" aria-label="Sık kullanılanlara ${favOn ? "çıkarma" : "ekleme"}" title="Sık kullanılan" aria-pressed="${favOn}">${ICON_STAR}</button>
       </div>`;
   };
   // Arama veya tek kategori seçiliyse bölümler açık gelir; "Tümü"de kapalı liste daha kısa.
@@ -1573,6 +1603,61 @@ function setDate(key) {
 
 function changeDay(amount) {
   setDate(addDays(selected, amount));
+}
+
+function goToToday() {
+  setDate(activeDayKey());
+}
+
+function renderCalendarMonth() {
+  selectedLeaveDay = `${calendarMonth}-01`;
+  renderCalendar();
+  renderHero();
+}
+
+function shiftCalendarMonth(amount) {
+  calendarMonth = shiftMonth(calendarMonth, amount);
+  renderCalendarMonth();
+}
+
+// Telefonda gün/ay değiştirmek için yatay kaydırma.
+function bindSwipe() {
+  const main = el("main");
+  if (!main) return;
+  let startX = 0;
+  let startY = 0;
+  let tracking = false;
+  main.addEventListener(
+    "touchstart",
+    (event) => {
+      tracking = false;
+      if (event.touches.length !== 1) return;
+      const target = event.target;
+      if (target && target.closest && target.closest("input, textarea, select")) return;
+      tracking = true;
+      startX = event.touches[0].clientX;
+      startY = event.touches[0].clientY;
+    },
+    { passive: true },
+  );
+  main.addEventListener(
+    "touchend",
+    (event) => {
+      if (!tracking) return;
+      tracking = false;
+      if (currentView !== "ekip" && currentView !== "takvim") return;
+      const touch = event.changedTouches && event.changedTouches[0];
+      if (!touch) return;
+      const dx = touch.clientX - startX;
+      const dy = touch.clientY - startY;
+      if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      const amount = dx < 0 ? 1 : -1;
+      if (currentView === "ekip") changeDay(amount);
+      else shiftCalendarMonth(amount);
+    },
+    { passive: true },
+  );
+  main.addEventListener("touchcancel", () => (tracking = false), { passive: true });
 }
 
 function render() {
@@ -3716,21 +3801,10 @@ function openMemberDialog(memberId) {
   setTimeout(() => el("m-name").focus(), 60);
 }
 
-let mealPhotoDraft = "";
-
-function renderMealPhotoDraft() {
-  el("meal-photo-preview").hidden = !mealPhotoDraft;
-  if (mealPhotoDraft) el("meal-photo-preview").src = mealPhotoDraft;
-  el("meal-photo-clear").hidden = !mealPhotoDraft;
-}
-
 function openMealDialog() {
   if (!ADMIN_MODE) return;
   const day = getDay(selected);
   el("meal-textarea").value = day.meal.text;
-  mealPhotoDraft = day.meal.img || "";
-  el("meal-photo").value = "";
-  renderMealPhotoDraft();
   openDialog(el("meal-dialog"));
   setTimeout(() => el("meal-textarea").focus(), 60);
 }
@@ -3779,6 +3853,8 @@ function bindEvents() {
   el("date-input").addEventListener("change", (event) => {
     if (event.target.value) setDate(event.target.value);
   });
+  el("today-btn").addEventListener("click", goToToday);
+  bindSwipe();
 
   document.querySelectorAll(".tab").forEach((tab) => {
     tab.addEventListener("click", () => switchView(tab.dataset.view));
@@ -3850,18 +3926,8 @@ function bindEvents() {
   el("doctor-list-apply").addEventListener("click", applyDoctorList);
 
   /* İzin takvimi */
-  el("cal-prev").addEventListener("click", () => {
-    calendarMonth = shiftMonth(calendarMonth, -1);
-    selectedLeaveDay = `${calendarMonth}-01`;
-    renderCalendar();
-    renderHero();
-  });
-  el("cal-next").addEventListener("click", () => {
-    calendarMonth = shiftMonth(calendarMonth, 1);
-    selectedLeaveDay = `${calendarMonth}-01`;
-    renderCalendar();
-    renderHero();
-  });
+  el("cal-prev").addEventListener("click", () => shiftCalendarMonth(-1));
+  el("cal-next").addEventListener("click", () => shiftCalendarMonth(1));
   el("cal-month").addEventListener("click", () => {
     const today = todayKey();
     calendarMonth = today.slice(0, 7);
@@ -4058,34 +4124,11 @@ function bindEvents() {
   el("meal-form").addEventListener("submit", (event) => {
     event.preventDefault();
     const day = ensureDay(selected);
-    const meal = { text: el("meal-textarea").value.slice(0, 600), updatedAt: Date.now() };
-    if (mealPhotoDraft) meal.img = mealPhotoDraft;
-    day.meal = meal;
+    day.meal = { text: el("meal-textarea").value.slice(0, 600), updatedAt: Date.now() };
     save();
     render();
     closeDialog(el("meal-dialog"));
     toast("Menü kaydedildi.");
-  });
-
-  el("meal-photo").addEventListener("change", async (event) => {
-    const file = event.target.files && event.target.files[0];
-    if (!file) return;
-    try {
-      const image = `data:image/jpeg;base64,${await shrinkPhoto(file, 900, 0.75)}`;
-      if (image.length > MEAL_PHOTO_MAX) throw new Error("big");
-      mealPhotoDraft = image;
-      renderMealPhotoDraft();
-      toast("Fotoğraf hazır; Kaydet'e basın.");
-    } catch (error) {
-      event.target.value = "";
-      toast("Fotoğraf okunamadı ya da çok büyük.", true);
-    }
-  });
-
-  el("meal-photo-clear").addEventListener("click", () => {
-    mealPhotoDraft = "";
-    el("meal-photo").value = "";
-    renderMealPhotoDraft();
   });
 
   el("note-form").addEventListener("submit", (event) => {
@@ -4342,6 +4385,16 @@ function bindEvents() {
         renderDirectoryEditor();
         renderDirectory();
       }
+      return;
+    }
+
+    const localFav = event.target.closest("[data-local-fav]");
+    if (localFav) {
+      const id = localFav.dataset.localFav;
+      if (localFavIds.has(id)) localFavIds.delete(id);
+      else localFavIds.add(id);
+      saveLocalFavs();
+      renderDirectory();
       return;
     }
 

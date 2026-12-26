@@ -5,6 +5,8 @@ const { JSDOM, VirtualConsole } = require("jsdom");
 const root = path.join(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const appJs = fs.readFileSync(path.join(root, "app.js"), "utf8");
+const contentJson = JSON.parse(fs.readFileSync(path.join(root, "content.json"), "utf8"));
+const robotsTxt = fs.readFileSync(path.join(root, "robots.txt"), "utf8");
 const inline = html.replace('<script src="./app.js"></script>', `<script>${appJs}</script>`);
 
 const failures = [];
@@ -178,12 +180,25 @@ function q(doc, selector) {
   return doc.querySelector(selector);
 }
 
+function swipe(dom, element, fromX, toX, fromY = 200, toY = 200) {
+  const start = new dom.window.Event("touchstart", { bubbles: true });
+  Object.defineProperty(start, "touches", { value: [{ clientX: fromX, clientY: fromY }] });
+  element.dispatchEvent(start);
+  const end = new dom.window.Event("touchend", { bubbles: true });
+  Object.defineProperty(end, "changedTouches", { value: [{ clientX: toX, clientY: toY }] });
+  element.dispatchEvent(end);
+}
+
 async function main() {
   /* ---------- 1. Görüntüleme modu ---------- */
   console.log("\n1) Görüntüleme modu (ekip)");
   let { dom, errors } = await boot({ hour: 12 });
   let doc = dom.window.document;
   check("sayfa hatasız yüklendi", errors.length === 0, errors.join(" | "));
+  check("robots.txt arama motorlarını engeller", /User-agent:\s*\*/.test(robotsTxt) && /Disallow:\s*\/gunluk-pano\//.test(robotsTxt));
+  check("sayfada noindex meta var", /<meta name="robots" content="noindex, nofollow"/.test(html));
+  check("menü fotoğrafı arayüzü kaldırıldı", !html.includes("meal-photo") && !html.includes("Fotoğraf seç"));
+  check("veride DECK/DECT telefon etiketi kalmadı", !contentJson.directory.some((item) => /deck|dect/i.test(item.phone || "")));
   check("görüntüleme modu", doc.documentElement.dataset.admin === "0");
   check("tarih başlığı dolu", doc.getElementById("date-title").textContent.trim().length > 5);
   check("hafta şeridi kaldırıldı", !doc.querySelector("#weekstrip"));
@@ -240,6 +255,13 @@ async function main() {
   dirSearch.value = "";
   dirSearch.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
   check("çift numara iki arama düğmesi", doc.querySelectorAll("#directory-list .directory-calls .call-btn").length >= 2);
+  const favBtn = doc.querySelector('#directory-list [data-local-fav="d2"]');
+  check("rehber satırında sık kullanılan düğmesi", Boolean(favBtn));
+  favBtn.click();
+  check("sık kullanılan cihaza yazıldı", JSON.parse(dom.window.localStorage.getItem("pano-favs")).includes("d2"));
+  check("sık kullanılan kutucuğu görünür", doc.querySelectorAll("#favorites .fav-tile").length === 1 && !doc.getElementById("favorites-head").hidden);
+  doc.querySelector('#directory-list [data-local-fav="d2"]').click();
+  check("sık kullanılan çıkarılabilir", doc.querySelectorAll("#favorites .fav-tile").length === 0 && doc.getElementById("favorites-head").hidden);
   doc.querySelector('.tab[data-view="modalite"]').click();
   check("modalite sekmesi", doc.querySelector('.view[data-view="modalite"]').classList.contains("is-active"));
   const modalityText = doc.getElementById("modality-summary").textContent;
@@ -251,18 +273,15 @@ async function main() {
   check("menü başlığı", doc.getElementById("team-hint").textContent.includes("kişi"));
   const mealLines = doc.querySelector("#meal-body .meal-text").textContent.split("\n").length;
   check("menü satırları korundu", mealLines === 3);
-  check("menü fotoğrafı", Boolean(q(doc, "#meal-body img.meal-photo")));
+  check("menü fotoğrafı gösterilmez", !q(doc, "#meal-body img.meal-photo"));
+  check("DECK/DECT etiketi telefondan ayıklanır", dom.window.formatPhone("DECK 8476") === "8476" && dom.window.formatPhone("DECT 5421") === "5421");
   const norm = dom.window.normalizeState({
     days: {
       [TODAY]: { meal: { text: "a", img: "data:image/jpeg;base64,AA" } },
-      [shiftKey(-6)]: { meal: { text: "b", img: "data:image/jpeg;base64,AA" } },
-      [shiftKey(-7)]: { meal: { text: "c", img: "data:image/jpeg;base64,AA" } },
+      [shiftKey(-1)]: { meal: { text: "b", img: "data:image/jpeg;base64,AA" } },
     },
   });
-  check(
-    "7 günden eski menü fotoğrafı yüklenmez",
-    norm.days[TODAY].meal.img !== "" && norm.days[shiftKey(-6)].meal.img !== "" && norm.days[shiftKey(-7)].meal.img === "",
-  );
+  check("eski menü fotoğrafı verisi yüklenmez", !("img" in norm.days[TODAY].meal) && !("img" in norm.days[shiftKey(-1)].meal));
   doc.querySelector('.tab[data-view="notlar"]').click();
   check("not listede", doc.getElementById("note-list").textContent.includes("toplantı"));
   check("not durum noktası", Boolean(q(doc, "#note-list .note-status")));
@@ -274,12 +293,22 @@ async function main() {
   ({ dom } = await boot({ hour: 12 }));
   doc = dom.window.document;
   const firstDate = doc.getElementById("date-title").textContent;
+  check("bugün düğmesi bugün gizli", doc.getElementById("today-btn").hidden);
   doc.getElementById("next-day").click();
   await wait(20);
   check("sonraki gün boş", doc.getElementById("team-list").textContent.includes("yayınladığında"));
+  check("sonraki gün veri yok mesajı", doc.getElementById("team-list").textContent.includes("veri yok") && doc.getElementById("team-hint").textContent.includes("veri yok"));
   check("tarih değişti", doc.getElementById("date-title").textContent !== firstDate);
-  doc.getElementById("prev-day").click();
+  check("bugün düğmesi görünür", !doc.getElementById("today-btn").hidden);
+  doc.getElementById("today-btn").click();
   await wait(20);
+  check("bugün düğmesi bugüne döndürür", doc.getElementById("date-input").value === TODAY && doc.getElementById("today-btn").hidden);
+  swipe(dom, doc.getElementById("main"), 220, 80);
+  await wait(20);
+  check("mobil kaydırma sonraki gün", doc.getElementById("date-input").value === shiftKey(1));
+  swipe(dom, doc.getElementById("main"), 80, 220);
+  await wait(20);
+  check("mobil kaydırma önceki gün", doc.getElementById("date-input").value === TODAY);
   check("geri dönünce ekip", doc.getElementById("team-list").textContent.includes("Ece Kaya"));
   dom.window.close();
 
@@ -349,7 +378,7 @@ async function main() {
   doc.getElementById("meal-form").dispatchEvent(new dom.window.Event("submit", { bubbles: true, cancelable: true }));
   await wait(40);
   check("menü düzenlendi", doc.getElementById("meal-body").textContent.includes("Kuru fasulye"));
-  check("fotoğraf kaydetmede korundu", Boolean(q(doc, "#meal-body img.meal-photo")));
+  check("menüde fotoğraf kalmadı", !q(doc, "#meal-body img.meal-photo") && !doc.getElementById("meal-body").innerHTML.includes("data:image"));
 
   doc.querySelector('.tab[data-view="notlar"]').click();
   doc.getElementById("note-text").value = "Cihaz bakımı yarın";
@@ -992,6 +1021,11 @@ async function main() {
   check("önceki ay", doc.getElementById("cal-month").textContent !== prevMonthLabel);
   doc.getElementById("cal-month").click();
   check("bu aya dönüş", doc.getElementById("cal-month").textContent === prevMonthLabel);
+  swipe(dom, doc.getElementById("main"), 220, 80);
+  check("takvimde mobil kaydırma sonraki ay", doc.getElementById("cal-month").textContent !== prevMonthLabel);
+  check("takvimde bugün düğmesi görünür", !doc.getElementById("today-btn").hidden);
+  doc.getElementById("today-btn").click();
+  check("takvimde bugün düğmesi geri döndürür", doc.getElementById("cal-month").textContent === prevMonthLabel && doc.getElementById("today-btn").hidden);
   const normLeaves = dom.window.normalizeState({
     leaves: [
       { id: "x1", name: "Ali Veli", type: "sua", start: `${monthKey}-05`, days: 99 },
