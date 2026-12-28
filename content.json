@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T11:29:05Z",
+  "updatedAt": "2026-12-28T08:33:35.296Z",
   "settings": {
     "title": "Günün Panosu",
     "dept": "Radyoloji"
@@ -60,8 +60,7 @@
       ],
       "meal": {
         "text": "TAVUKSUYU ÇORBASI\nKARIŞIK KURU DOLMA\nPORTAKALLI KEREVİZ\nELMA\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + YOĞURT",
-        "updatedAt": 1794767704392,
-        "img": ""
+        "updatedAt": 1794767704392
       }
     },
     "2026-11-12": {
@@ -118,8 +117,7 @@
       ],
       "meal": {
         "text": "ERİŞTELİ YEŞİL MERCİMEKLİ ÇORBASI\nPİLİÇ PİRZOLA AYVA DİLİM PATATES EŞLİĞİNDE\nDOMATESLİ PİRİNÇ PİLAVI\nTİRAMİSU\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + NOHUT SALATASI",
-        "updatedAt": 1794767704393,
-        "img": ""
+        "updatedAt": 1794767704393
       }
     },
     "2026-11-13": {
@@ -176,8 +174,7 @@
       ],
       "meal": {
         "text": "SÜTLÜ HAVUÇ ÇORBA\nHÜNKAR BEĞENDİ\nSEBZELİ BULGUR PİLAVI\nPORTAKAL\nGÖBEK + HAVUÇ + KIRMIZI LAHANA + ISPANAK BORANİ",
-        "updatedAt": 1794767704393,
-        "img": ""
+        "updatedAt": 1794767704393
       }
     },
     "2026-11-14": {
@@ -234,8 +231,7 @@
       ],
       "meal": {
         "text": "DOMATES ÇORBASI\nÇİN USULÜ ACILI-TATLI TAVUK SOTE\nPESTO SOSLU MAKARNA\nKARIŞIK MEYVE\nGÖBEK + HAVUÇ + KIRMIZI LAHANA + AYVALI KEREVİZ",
-        "updatedAt": 1794767704393,
-        "img": ""
+        "updatedAt": 1794767704393
       }
     },
     "2026-11-15": {
@@ -264,8 +260,7 @@
       ],
       "meal": {
         "text": "DÜĞÜN ÇORBA\nGÜVEÇTE KIYMALI ISPANAK KAŞARLI\nPATATESLİ TEPSİ BÖREĞİ\nMANDALİNA\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + HAYDARİ",
-        "updatedAt": 1794767704393,
-        "img": ""
+        "updatedAt": 1794767704393
       }
     },
     "2026-11-16": {
@@ -322,8 +317,7 @@
       ],
       "meal": {
         "text": "SEBZE ÇORBA\nKÖFTE HAMBURGER\nPARMAK PATATES KIZARTMASI KETÇAP MAYONEZ İLE\nCOLA / FANTA / AYRAN\nHAVUÇ - GÖBEK - KIRMIZI LAHANA + SEBZE BUKETİ",
-        "updatedAt": 1794767704393,
-        "img": ""
+        "updatedAt": 1794767704393
       }
     },
     "2026-11-17": {
@@ -380,8 +374,7 @@
       ],
       "meal": {
         "text": "KÖYLÜ ÇORBA\nPÜRELİ ROSTO KÖFTE SEBZE BUKETİ İLE\nARPA ŞEHRİYE PİLAVI\nPORTAKAL\nHAVUÇ + YEŞİL SALATA + GAVURDAĞI SALATA + ŞAKŞUKA",
-        "updatedAt": 1794767704393,
-        "img": ""
+        "updatedAt": 1794767704393
       }
     },
     "2026-11-18": {
@@ -438,8 +431,7 @@
       ],
       "meal": {
         "text": "MERCİMEK ÇORBASI\nÇITIR TAVUK / ELMA DİLİM PATATES İLE\nPENNE MAKARNA\nAYRAN\nGÖBEK + HAVUÇ + KIRMIZI LAHANA + ZEYTİNYAĞLI PIRASA",
-        "updatedAt": 1794767704393,
-        "img": ""
+        "updatedAt": 1794767704393
       }
     },
     "2026-11-19": {
@@ -496,8 +488,7 @@
       ],
       "meal": {
         "text": "MAHLUTA ÇORBA\nKARIŞIK DOLMA\nPATATESLİ BÖREK\nAYVA TATLISI\nHAVUÇ + KIRMIZI LAHANA + DOMATES SALATALIK BİBER SÖĞÜŞ + YOĞURT",
-        "updatedAt": 1794767704393,
-        "img": ""
+        "updatedAt": 1794767704393
       }
     },
     "2026-11-20": {
@@ -554,8 +545,7 @@
       ],
       "meal": {
         "text": "NANELİ YOĞURT ÇORBASI\nETLİ KURU FASULYE\nŞEHRİYELİ PİRİNÇ PİLAV\nMANDALİNA\nHAVUÇ + KIRMIZI LAHANA + DOMATES SALATALIK BİBER SÖĞÜŞ + TURŞU",
-        "updatedAt": 1795187179655,
-        "img": ""
+        "updatedAt": 1795187179655
       }
     },
     "2026-11-21": {
@@ -612,8 +602,7 @@
       ],
       "meal": {
         "text": "DOMATES ÇORBASI\nPİZZA / PARMAK PATATES\nZEYTİNYAĞLI KEREVİZ\nCOLA / FANTA\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + YOĞURTLU SEMİZOTU",
-        "updatedAt": 1794767704394,
-        "img": ""
+        "updatedAt": 1794767704394
       }
     },
     "2026-11-22": {
@@ -642,8 +631,7 @@
       ],
       "meal": {
         "text": "EZOGELİN ÇORBA\nKIYMALI MANTI\nFIRINDA SEBZE BUKETİ\nARMUT\nGÖBEK + HAVUÇ + KIRMIZI LAHANA + ZEYTİNYAĞLI PORTAKALLI KEREVİZ",
-        "updatedAt": 1794767704394,
-        "img": ""
+        "updatedAt": 1794767704394
       }
     },
     "2026-11-23": {
@@ -742,8 +730,7 @@
       ],
       "meal": {
         "text": "KAZDAĞI ÇORBA\nETLİ ALİ NAZİK\nZERDAÇALLI PİLAV\nSICAK İRMİK HELVASI\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + KÖZ PATLICAN SALATASI",
-        "updatedAt": 1794767704394,
-        "img": ""
+        "updatedAt": 1794767704394
       }
     },
     "2026-11-24": {
@@ -800,8 +787,7 @@
       ],
       "meal": {
         "text": "TAVUKSUYU ÇORBA (KIRMIZI)\nEKŞİLİ ETLİ NOHUTLU PATLICAN YEMEĞİ\nBULGUR PİLAVI\nTRİLİÇE\nGÖBEK + KIRMIZI LAHANA + DOMATES SALATALIK BİBER SÖĞÜŞ + HAVUÇ TARATOR",
-        "updatedAt": 1794767704394,
-        "img": ""
+        "updatedAt": 1794767704394
       }
     },
     "2026-11-25": {
@@ -865,8 +851,7 @@
       ],
       "meal": {
         "text": "SÜTLÜ KEREVİZ ÇORBASI\nTAVUK BURGER / PATATES\nCOLA / FANTA / AYRAN\nKEŞKÜL\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + PORTAKALLI PIRASA",
-        "updatedAt": 1794767704394,
-        "img": ""
+        "updatedAt": 1794767704394
       }
     },
     "2026-11-26": {
@@ -930,8 +915,7 @@
       ],
       "meal": {
         "text": "MERCİMEK ÇORBA\nADANA KEBAP (ACISIZ) / LAVAŞ\nMEYHANE BURGUR PİLAVI\nAYRAN\nELMALI ROKA SALATA + HAVUÇ + DOMATES SALATALIK BİBER SÖĞÜŞ + ACILI EZME",
-        "updatedAt": 1794767704394,
-        "img": ""
+        "updatedAt": 1794767704394
       }
     },
     "2026-11-27": {
@@ -988,8 +972,7 @@
       ],
       "meal": {
         "text": "DÜĞÜN ÇORBASI\nBEŞAMEL SOSLU SEBZE GRATEN\nZERDEÇALLI PİRİNÇ PİLAVI\nBİSKÜVİLİ PASTA\nHAVUÇ + KIRMIZI LAHANA + PANCAR SALATASI",
-        "updatedAt": 1794767713648,
-        "img": ""
+        "updatedAt": 1794767713648
       }
     },
     "2026-11-28": {
@@ -1046,8 +1029,7 @@
       ],
       "meal": {
         "text": "EZOGELİN ÇORBA\nPİLİÇ FLORENTİN\nDOMATES SOSLU MAKARNA\nFIRIN SÜTLAÇ\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + ZEYTİNYAĞLI PIRASA",
-        "updatedAt": 1795863772487,
-        "img": ""
+        "updatedAt": 1795863772487
       }
     },
     "2026-11-29": {
@@ -1076,8 +1058,7 @@
       ],
       "meal": {
         "text": "YAYLA ÇORBASI\nKIYMALI YUFKADA PAŞA KEBABI\nSEBZELİ ARPA ŞEHRİYE PİLAVI\nARMUT\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + HAYDARİ",
-        "updatedAt": 1795864358913,
-        "img": ""
+        "updatedAt": 1795864358913
       }
     },
     "2026-11-30": {
@@ -1134,8 +1115,7 @@
       ],
       "meal": {
         "text": "MERCİMEK ÇORBASI\nETSİZ TÜRLÜ\nKIYMALI İÇLİ KÖFTE\nARMUT\nHAVUÇ + YEŞİL SALATA + YOĞURT + HAVUÇ TARATOR",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       }
     },
     "2026-12-06": {
@@ -1164,8 +1144,7 @@
       ],
       "meal": {
         "text": "HAVUÇLU ARPA ŞEHRİYE ÇORBASI\nKIYMALI MANTI\nSEBZE BUKETİ\nSUPANGLE\nGÖBEK + HAVUÇ + KIRMIZI LAHANA + YOĞURT",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Mehmet Ü.",
@@ -1233,8 +1212,7 @@
       ],
       "meal": {
         "text": "",
-        "updatedAt": 0,
-        "img": ""
+        "updatedAt": 0
       }
     },
     "2026-11-06": {
@@ -1298,8 +1276,7 @@
       ],
       "meal": {
         "text": "",
-        "updatedAt": 0,
-        "img": ""
+        "updatedAt": 0
       }
     },
     "2026-11-07": {
@@ -1363,8 +1340,7 @@
       ],
       "meal": {
         "text": "",
-        "updatedAt": 0,
-        "img": ""
+        "updatedAt": 0
       }
     },
     "2026-11-08": {
@@ -1393,8 +1369,7 @@
       ],
       "meal": {
         "text": "",
-        "updatedAt": 0,
-        "img": ""
+        "updatedAt": 0
       }
     },
     "2026-11-09": {
@@ -1451,8 +1426,7 @@
       ],
       "meal": {
         "text": "",
-        "updatedAt": 0,
-        "img": ""
+        "updatedAt": 0
       }
     },
     "2026-11-10": {
@@ -1509,8 +1483,7 @@
       ],
       "meal": {
         "text": "",
-        "updatedAt": 0,
-        "img": ""
+        "updatedAt": 0
       }
     },
     "2026-11-01": {
@@ -1539,8 +1512,7 @@
       ],
       "meal": {
         "text": "",
-        "updatedAt": 0,
-        "img": ""
+        "updatedAt": 0
       }
     },
     "2026-11-02": {
@@ -1597,8 +1569,7 @@
       ],
       "meal": {
         "text": "",
-        "updatedAt": 0,
-        "img": ""
+        "updatedAt": 0
       }
     },
     "2026-11-03": {
@@ -1662,8 +1633,7 @@
       ],
       "meal": {
         "text": "",
-        "updatedAt": 0,
-        "img": ""
+        "updatedAt": 0
       }
     },
     "2026-11-04": {
@@ -1727,8 +1697,7 @@
       ],
       "meal": {
         "text": "",
-        "updatedAt": 0,
-        "img": ""
+        "updatedAt": 0
       }
     },
     "2026-12-01": {
@@ -1792,8 +1761,7 @@
       ],
       "meal": {
         "text": "SÜTLÜ ISPANAK ÇORBASI\nET ÇÖKERTME\nNOHUTLU PİRİNÇ PİLAVI\nAYRAN\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + ACILI EZME",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Cahit K.",
@@ -1854,8 +1822,7 @@
       ],
       "meal": {
         "text": "EZOGELİN ÇORBASI\nKIYMALI LAZANYA\nSEBZE BUKETİ\nÇİKOLTA SOSLU MOZAİK PASTA\nGÖBEK + ROKA + KIRMIZI LAHANA + HAVUÇ TARATOR",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "MehmetHan",
@@ -1916,8 +1883,7 @@
       ],
       "meal": {
         "text": "DÜĞÜN ÇORBASI\nTAVUK HAMBURGER / ELMA DİLİM PATATES\nTULUMBA TATLISI\nCOLA / FANTA / AYRAN\nELMALI ROKA SALATA + GÖBEK + HAVUÇ + ZEYTİNYAĞLIZEYTİNYAĞLI FASULYE",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Ayça G.",
@@ -1978,8 +1944,7 @@
       ],
       "meal": {
         "text": "DEREOTLU KABAK ÇORBASI\nETLİ KURU FASÜLYE\nŞEHRİYELİ PİRİNÇ PİLAV\nAYVA TATLISI\nGÖBEK + HAVUÇ + KIRMIZI LAHANA + CACIK",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Burhan B.",
@@ -2047,8 +2012,7 @@
       ],
       "meal": {
         "text": "SÜZME MERCİMEK ÇORBASI\nİSVEÇ KÖFTE\nNAPOLİTEN SOSLU SPAGETTİ\nMANDALİNA\nGÖBEK SALATA + HAVUÇ + DOMATES SALATALIK BİBER SÖĞÜŞ + ZEYTİNYAĞLI KEREVİZ",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Ömer Faruk",
@@ -2109,8 +2073,7 @@
       ],
       "meal": {
         "text": "SÜTLÜ HAVUÇ ÇORBA\nET DÖNER İSKENDER\nŞEHRİYELİ BULGUR PİLAVI\nPORTAKAL\nGÖBEK + HAVUÇ + KIRMIZI LAHANA + YOĞURTLU KEREVİZ",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Burhan B.",
@@ -2178,8 +2141,7 @@
       ],
       "meal": {
         "text": "ERİŞTELİ YEŞİL MERCİMEKLİ ÇORBA\nPİLİÇ PİRZOLA AYVA DİLİM PATATAS EŞLİĞİNDE\nPİRİNÇ PİLAVI\nTAHİNLİ KUP\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + YOĞURTLU PATLICAN",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Cahit K.",
@@ -2247,8 +2209,7 @@
       ],
       "meal": {
         "text": "TAVUKSUYU ÇORBASI\nETSİZ MEVSİM TÜRLÜ\nİÇLİ KÖFTE\nELMA\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + YOĞURT",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Burcu Y.",
@@ -2316,8 +2277,7 @@
       ],
       "meal": {
         "text": "SEBZE ÇORBASI\nŞİŞ KÖFTE YANINA KÖZ DOMATES VE BİBER\nNAPOLİTEN SOSLU MAKARNA\nAYRAN\nMEVSİM SALATA + KIRMIZI LAHANA + DOMATES SALATALIK BİBER SÖĞÜŞ + ACILI EZME",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Burhan B.",
@@ -2385,8 +2345,7 @@
       ],
       "meal": {
         "text": "DÜĞÜN ÇORBASI (KIRMIZI)\nETLİ BEZELYE YEMEĞİ\nPİRİNÇ PİLAVI\nTULUMBA TATLISI\nMEVSİM SALATA + KIRMIZI LAHANA + DOMATES SALATALIK BİBER SÖĞÜŞ + CACIK",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "MehmetHan",
@@ -2454,8 +2413,7 @@
       ],
       "meal": {
         "text": "SÜTLÜ KABAK ÇORBASI\nKARIŞIK PİZZA / PATATES\nCOLA / FANTA / AYRAN\nKEŞKÜL\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + SEBZE BUKETİ",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Ömer Faruk",
@@ -2488,8 +2446,7 @@
       ],
       "meal": {
         "text": "SÜZME MERCİMEK\nGÜVEÇTE KIYMALI ISPANAK KAŞARLI\nPATATESLİ TEPSİ BÖREĞİ\nMANDALİNA\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + HAYDARİ",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Mehmet Ü.",
@@ -2557,8 +2514,7 @@
       ],
       "meal": {
         "text": "DEREOTLU KABAK ÇORBASI\nETLİ ALİ NAZİK\nZERDAÇALLI PİLAV\nSICAK İRMİK HELVASI\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + KÖZ PATLICAN SALATASI",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Burcu Y.",
@@ -2626,8 +2582,7 @@
       ],
       "meal": {
         "text": "SEBZE ÇORBA\nİNEGÖL KÖFTE\nBULGUR PİLAVI\nPORTAKAL\nHAVUÇ - GÖBEK - KIRMIZI LAHANA + ACILI EZME",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Cahit K.",
@@ -2695,8 +2650,7 @@
       ],
       "meal": {
         "text": "MERCİMEK ÇORBASI\nÇITIR TAVUK / ELMA DİLİM PATATES İLE\nPENNE MAKARNA\nAYRAN\nGÖBEK + HAVUÇ + KIRMIZI LAHANA + ZEYTİNYAĞLI PIRASA",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Ayça G.",
@@ -2757,8 +2711,7 @@
       ],
       "meal": {
         "text": "MAHLUTA ÇORBA\nBEYAZ LAHANA SARMASI\nPATATESLİ BÖREK\nAYVA TATLISI\nHAVUÇ + KIRMIZI LAHANA + DOMATES SALATALIK BİBER SÖĞÜŞ + YOĞURT",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Hüseyin",
@@ -2826,8 +2779,7 @@
       ],
       "meal": {
         "text": "NANELİ YOĞURT ÇORBASI\nETLİ KURU FASÜLYE\nŞEHRİYELİ PİRİNÇ PİLAV\nMANDALİNA\nHAVUÇ + KIRMIZI LAHANA + DOMATES SALATALIK BİBER SÖĞÜŞ + TURŞU",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Burcu Y.",
@@ -2895,8 +2847,7 @@
       ],
       "meal": {
         "text": "DOMATES ÇORBASI\nTAVUK TANTUNİ\nKEŞKEK\nOSMANLI TULUMBA\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + YOĞURTLU SEMİZOTU",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Ömer Faruk",
@@ -2929,8 +2880,7 @@
       ],
       "meal": {
         "text": "EZOGELİN ÇORBA\nKIYMALI PATLICAN OTURTMA\nGARNİTÜR PİRİNÇ PİLAVI\nYOĞURT\nGÖBEK + HAVUÇ + KIRMIZI LAHANA + ZEYTİNYAĞLI PORTAKALLI KEREVİZ",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Burcu Y.",
@@ -2998,8 +2948,7 @@
       ],
       "meal": {
         "text": "EZOGELİN ÇORBA\nET İSKENDER\nMELEK PİLAVI\nMANDALİNA\nHAVUÇ + KIRMIZI LAHANA + DOMATES SALATALIK BİBER SÖĞÜŞ + YOĞURT",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Ayça G.",
@@ -3067,8 +3016,7 @@
       ],
       "meal": {
         "text": "TAVUKSUYU ÇORBA (KIRMIZI)\nEKŞİLİ ETLİ NOHUTLU PATLICAN YEMEĞİ\nBULGUR PİLAVI\nTRİLİÇE\nGÖBEK + KIRMIZI LAHANA + DOMATES SALATALIK BİBER SÖĞÜŞ + HAVUÇ TARATOR",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Cahit K.",
@@ -3129,8 +3077,7 @@
       ],
       "meal": {
         "text": "DOMATES ÇORBASI\nÇİN USULÜ ACILI-TATLI TAVUK SOTE\nPENNE MAKARNA\nKARIŞIK MEYVE\nSALAT BAR + AYVALI KEREVİZ",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Burhan B.",
@@ -3198,8 +3145,7 @@
       ],
       "meal": {
         "text": "MERCİMEK ÇORBA\nADANA KEBAP (ACISIZ) / LAVAŞ KÖZ DOMATES VE BİBER İLE\nMEYHANE BURGUR PİLAVI\nAYRAN\nELMALI ROKA SALATA + HAVUÇ + DOMATES SALATALIK BİBER SÖĞÜŞ + ACILI EZME",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Halit",
@@ -3230,13 +3176,6 @@
           "note": "RÖNT-PORT"
         },
         {
-          "id": "baa28929-0855-4f99-b66d-24dc4deaebb3",
-          "name": "Ercan Kurt",
-          "shift": "08–16",
-          "phone": "",
-          "note": "RÖNTGEN"
-        },
-        {
           "id": "sheet-2026-12-25-3",
           "name": "Sedanur Demir",
           "shift": "08–16",
@@ -3263,12 +3202,18 @@
           "shift": "24–08",
           "phone": "",
           "note": ""
+        },
+        {
+          "id": "baa28929-0855-4f99-b66d-24dc4deaebb3",
+          "name": "Ercan Kurt",
+          "shift": "08–16",
+          "phone": "",
+          "note": "RÖNTGEN"
         }
       ],
       "meal": {
         "text": "DÜĞÜN ÇORBASI\nISPANAK KUBBE\nLİMON SOSLU MAKARNA\nTAHİNLİ SÜT HELVASI\nHAVUÇ + KIRMIZI LAHANA + PEMBE SULTAN",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "MehmetHan",
@@ -3292,8 +3237,8 @@
           "note": "BT"
         },
         {
-          "id": "ecadc4c2-4efc-4ccf-8be3-aa385137d3cc",
-          "name": "Ercan Kurt",
+          "id": "ce75b623-b791-471f-a27f-50f772a49f2a",
+          "name": "Abdullah Tecen",
           "shift": "08–16",
           "phone": "",
           "note": "RÖNT-PORT"
@@ -3306,8 +3251,8 @@
           "note": "RÖNT-MAMO"
         },
         {
-          "id": "ce75b623-b791-471f-a27f-50f772a49f2a",
-          "name": "Abdullah Tecen",
+          "id": "d4d09ebf-e2ae-418a-8f7f-5b70b9c74cd5",
+          "name": "Mert Aslan",
           "shift": "16–24",
           "phone": "",
           "note": ""
@@ -3325,12 +3270,18 @@
           "shift": "24–08",
           "phone": "",
           "note": ""
+        },
+        {
+          "id": "ecadc4c2-4efc-4ccf-8be3-aa385137d3cc",
+          "name": "Ercan Kurt",
+          "shift": "08–16",
+          "phone": "",
+          "note": "RÖNTGEN"
         }
       ],
       "meal": {
         "text": "EZOGELİN ÇORBA\nPİLİÇ FLORENTİN\nZERDEÇALLI PİRİNÇ PİLAVI\nFIRIN SÜTLAÇ\nYEŞİL SALATA + HAVUÇ + KIRMIZI LAHANA + ZEYTİNYAĞLI PIRASA",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Burcu Y.",
@@ -3363,8 +3314,7 @@
       ],
       "meal": {
         "text": "SÜTLÜ ISPANAK ÇORBASI\nKIYMALI YUFKADA PAŞA KEBABI\nARPA ŞEHRİYE PİLAVI\nMEYVE\nMEVSİM SALATA + HAYDARİ",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Mehmet Ü.",
@@ -3403,7 +3353,7 @@
         },
         {
           "id": "8bf58087-2f2f-4c14-b28a-12570ec92855",
-          "name": "SEDANUR DEMİR",
+          "name": "YUSUF CAN ÖZDEMİR",
           "shift": "16–24",
           "phone": "",
           "note": ""
@@ -3425,8 +3375,7 @@
       ],
       "meal": {
         "text": "KAZDAĞI ÇORBA\nPÜRELİ ROSTO KÖFTE\nSEBZELİ BULGUR PİLAVI\nLİMONLU REVANİ\nGÖBEK + HAVUÇ + K.LAHANA + HAYDARİ",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Burcu Y.",
@@ -3448,13 +3397,6 @@
           "shift": "08–16",
           "phone": "",
           "note": "BT"
-        },
-        {
-          "id": "dd429059-eb78-43b5-ae1b-33ec42368c9c",
-          "name": "YUSUF CAN ÖZDEMİR",
-          "shift": "08–16",
-          "phone": "",
-          "note": "RÖNT-PORT"
         },
         {
           "id": "42dd03b1-d3b9-4953-9f7b-f8954bae13d8",
@@ -3494,8 +3436,7 @@
       ],
       "meal": {
         "text": "SEBZE ÇORBA (KIRMIZI)\nETLİ BARBUNYA\nŞEHRİYELİ PİLAV\nOSMANLI TULUMBA\nGÖBEK + ROKA + K.LAHANA + CACIK",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Cahit K.",
@@ -3563,8 +3504,7 @@
       ],
       "meal": {
         "text": "EZOGELİN ÇORBASI\nET DÖNER PARMAK PATATES EŞLİĞİNDE\nSADE PİRİNÇ PİLAVI\nKALBURABASTI TATLISI\nGÖBEK + HAVUÇ + K.LAHANA + ACILI EZME",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Burhan B.",
@@ -3632,8 +3572,7 @@
       ],
       "meal": {
         "text": "BALKABAĞI ÇORBA\nHİNDİ TANDIR HAVUÇ, KAPYA BİBER, BEZELYE GARNİTÜR İLE\nİÇ PİLAV\nYILBAŞI PASTASI\nGÖBEK + DOMATES + SALATALIK + ÇİĞ KÖFTE",
-        "updatedAt": 1796160368859,
-        "img": ""
+        "updatedAt": 1796160368859
       },
       "doctor": {
         "name": "Mehmet Ü.",
@@ -3673,8 +3612,7 @@
       ],
       "meal": {
         "text": "",
-        "updatedAt": 0,
-        "img": ""
+        "updatedAt": 0
       }
     },
     "2027-01-02": {
@@ -3731,8 +3669,7 @@
       ],
       "meal": {
         "text": "",
-        "updatedAt": 0,
-        "img": ""
+        "updatedAt": 0
       }
     },
     "2027-01-03": {
@@ -3761,8 +3698,7 @@
       ],
       "meal": {
         "text": "",
-        "updatedAt": 0,
-        "img": ""
+        "updatedAt": 0
       }
     }
   },
@@ -8843,7 +8779,7 @@
     },
     {
       "id": "d533",
-      "name": "Mert Aslan",
+      "name": "MERT ASLAN",
       "phone": "",
       "phone2": "",
       "unit": "HASTA BAKIM HİZMETLERİ MÜDÜRLÜĞÜ",
