@@ -3,6 +3,11 @@ name: Deploy static site
 on:
   push:
     branches: [main]
+  # Bot push'u GITHUB_TOKEN ile yapıldığı için push olayını tetiklemez;
+  # çizelge senkronu bitince siteyi ayrıca yayınla.
+  workflow_run:
+    workflows: ["Çizelgeyi senkronla"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -16,6 +21,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
