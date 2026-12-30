@@ -179,15 +179,44 @@ def build_team(day, members, previous):
     return team
 
 
+def iso_ms(value):
+    if not value:
+        return 0
+    try:
+        moment = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return 0
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    return int(moment.timestamp() * 1000)
+
+
+def sheet_updated_ms(workbook):
+    # E-Tablo'daki Apps Script son tablo düzenleme zamanını gizli _senkron sayfasına yazar.
+    if "_senkron" not in workbook.sheetnames:
+        return None
+    value = workbook["_senkron"]["B1"].value
+    if isinstance(value, (int, float)):
+        return int(value)
+    if isinstance(value, datetime):
+        return int(value.replace(tzinfo=timezone.utc).timestamp() * 1000)
+    return iso_ms(value) or None
+
+
 def main():
     today = date.today()
-    schedule = parse_schedule(fetch_workbook(), today)
+    with open(CONTENT_PATH, encoding="utf-8") as handle:
+        content = json.load(handle)
+    workbook = fetch_workbook()
+    sheet_ms = sheet_updated_ms(workbook)
+    if sheet_ms is not None and sheet_ms <= iso_ms(content.get("updatedAt")):
+        print("Site tablodan daha güncel; ekip tabloya Apps Script ile aktarılacak.")
+        return 0
+    schedule = parse_schedule(workbook, today)
     if not schedule:
         # Sayfa adları/düzeni değişirse sessizce boş kadro yayınlanmasın.
         print("Çizelge okunamadı: sayfa adları ya da tablo düzeni değişmiş olabilir.", file=sys.stderr)
         return 1
-    with open(CONTENT_PATH, encoding="utf-8") as handle:
-        content = json.load(handle)
 
     changed_days = 0
     for day, members in schedule.items():

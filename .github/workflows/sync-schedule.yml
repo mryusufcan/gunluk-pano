@@ -2,8 +2,8 @@ name: Çizelgeyi senkronla
 
 on:
   schedule:
-    # Her gün 08:00 (Türkiye, UTC+3) = 05:00 UTC
-    - cron: "0 5 * * *"
+    # 15 dakikada bir; tablo daha yeniyse siteye, site daha yeniyse Apps Script ile tabloya aktarılır.
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
