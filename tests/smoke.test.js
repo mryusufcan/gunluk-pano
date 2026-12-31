@@ -169,6 +169,11 @@ function makeDom({ content = baseContent(), mode = "viewer", failContent = false
 }
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+async function waitFor(condition, timeout = 3000) {
+  const started = Date.now();
+  while (!condition() && Date.now() - started < timeout) await wait(20);
+  return condition();
+}
 
 async function boot(options = {}) {
   const instance = makeDom(options);
@@ -396,10 +401,13 @@ async function main() {
   console.log("\n5) Yönetici modu: liste içe aktarma");
   ({ dom } = await boot({ mode: "admin", hour: 12 }));
   doc = dom.window.document;
+  // Ayın son gününde yarın sonraki aya taşar; modalite özeti geçerli ayı gösterdiği için
+  // içe aktarmayı aynı ay içinde kalan boş bir güne yap.
+  const importKey = shiftKey(1).slice(0, 7) === TODAY.slice(0, 7) ? shiftKey(1) : shiftKey(-1);
   doc.getElementById("import-team").click();
   check("içe aktarma diyaloğu", doc.getElementById("import-dialog").hasAttribute("open"));
   doc.getElementById("import-text").value = [
-    `${trDate(shiftKey(1))} Pazartesi`,
+    `${trDate(importKey)} Pazartesi`,
     "08:00-16:00  Dr. Ayşe Yılmaz (MR), Murat Demir (BT)",
     "16:00-24:00  Ali Şahin",
   ].join("\n");
@@ -409,13 +417,13 @@ async function main() {
   doc.getElementById("import-apply").click();
   await wait(60);
   const draft3 = JSON.parse(dom.window.localStorage.getItem("pano-draft"));
-  const imported = draft3.days[shiftKey(1)];
+  const imported = draft3.days[importKey];
   check("içe aktarma yazıldı", Boolean(imported) && imported.team.length === 3);
   check("cihaz notu", imported.team.some((member) => member.name.includes("Ayşe") && member.note === "MR"));
 
   doc.getElementById("import-team").click();
   doc.getElementById("import-text").value = [
-    `${trDate(shiftKey(1))} Pazartesi`,
+    `${trDate(importKey)} Pazartesi`,
     "08:00-16:00  MURAT DEMİR (BT)",
     "16:00-24:00  ALİ ŞAHİN",
   ].join("\n");
@@ -424,13 +432,13 @@ async function main() {
   doc.getElementById("import-apply").click();
   await wait(60);
   const draft3b = JSON.parse(dom.window.localStorage.getItem("pano-draft"));
-  check("büyük/küçük harf çift kayıt yapmıyor", draft3b.days[shiftKey(1)].team.length === 3, JSON.stringify(draft3b.days[shiftKey(1)].team.map((m) => [m.name, m.shift])));
+  check("büyük/küçük harf çift kayıt yapmıyor", draft3b.days[importKey].team.length === 3, JSON.stringify(draft3b.days[importKey].team.map((m) => [m.name, m.shift])));
   doc.querySelector('.tab[data-view="modalite"]').click();
   const modalityText2 = doc.getElementById("modality-summary").textContent.toLocaleLowerCase("tr");
   check("modalite harf farkını tek satırda topluyor", modalityText2.split("murat demir").length - 1 === 1);
   doc.getElementById("import-team").click();
   doc.getElementById("import-text").value = [
-    `${trDate(shiftKey(1))} Pazartesi`,
+    `${trDate(importKey)} Pazartesi`,
     "08:00-16:00  HAZAL KAŞIKÇI (MR)",
     "16:00-24:00  Hazal Kaşıkcı",
     "08:00-16:00  Mert Arslan (MR)",
@@ -795,11 +803,14 @@ async function main() {
 
   lockDoc.getElementById("phone-pass").value = "yanlis";
   lockDoc.getElementById("phone-unlock").dispatchEvent(new lockInst.dom.window.Event("submit", { bubbles: true, cancelable: true }));
+  // PBKDF2 yanlış şifre denemesi bitmeden pencereyi kapatma; geç gelen toast zamanlayıcısı çökmeye yol açar.
+  await waitFor(() => lockDoc.getElementById("toast").classList.contains("is-visible"));
   check("yanlis sifre: hala kilitli", Boolean(q(lockDoc, "#directory-list .call-btn.is-locked")));
+  check("yanlis sifre: uyari", lockDoc.getElementById("toast").textContent.includes("Şifre yanlış"));
 
   lockDoc.getElementById("phone-pass").value = PHONE_PASS;
   lockDoc.getElementById("phone-unlock").dispatchEvent(new lockInst.dom.window.Event("submit", { bubbles: true, cancelable: true }));
-  await wait(30);
+  await waitFor(() => lockDoc.getElementById("directory-list").textContent.includes("0532 111 22 33"));
   check("dogru sifre: cep numarasi acilir", lockDoc.getElementById("directory-list").textContent.includes("0532 111 22 33"));
   check("dogru sifre: kilit cubugu gizlenir", lockDoc.getElementById("phone-lock").hidden);
   check("dogru sifre: cep tel: baglantisi", Boolean(q(lockDoc, '#directory-list a[href^="tel:"]')));
