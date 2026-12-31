@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T13:10:34Z",
+  "updatedAt": "2026-12-31T15:28:59.705Z",
   "settings": {
     "title": "Günün Panosu",
     "dept": "Radyoloji"
@@ -3601,7 +3601,7 @@
         "updatedAt": 0
       },
       "doctor": {
-        "name": "Mehmet",
+        "name": "Resmî Tatil",
         "note": ""
       }
     },
@@ -3660,10 +3660,6 @@
       "meal": {
         "text": "",
         "updatedAt": 0
-      },
-      "doctor": {
-        "name": "Ömer Faruk",
-        "note": ""
       }
     },
     "2027-01-03": {
@@ -3693,10 +3689,6 @@
       "meal": {
         "text": "",
         "updatedAt": 0
-      },
-      "doctor": {
-        "name": "Mehmet",
-        "note": ""
       }
     },
     "2027-01-04": {
@@ -3706,7 +3698,7 @@
         "updatedAt": 0
       },
       "doctor": {
-        "name": "Burhan",
+        "name": "İrem",
         "note": ""
       }
     },
@@ -3717,7 +3709,7 @@
         "updatedAt": 0
       },
       "doctor": {
-        "name": "Cahit",
+        "name": "Kemal",
         "note": ""
       }
     },
@@ -3728,7 +3720,7 @@
         "updatedAt": 0
       },
       "doctor": {
-        "name": "Burhan",
+        "name": "Adem",
         "note": ""
       }
     },
@@ -3739,7 +3731,7 @@
         "updatedAt": 0
       },
       "doctor": {
-        "name": "Halit",
+        "name": "Ahmet",
         "note": ""
       }
     },
@@ -3750,29 +3742,7 @@
         "updatedAt": 0
       },
       "doctor": {
-        "name": "Burcu",
-        "note": ""
-      }
-    },
-    "2027-01-09": {
-      "team": [],
-      "meal": {
-        "text": "",
-        "updatedAt": 0
-      },
-      "doctor": {
-        "name": "Burhan",
-        "note": ""
-      }
-    },
-    "2027-01-10": {
-      "team": [],
-      "meal": {
-        "text": "",
-        "updatedAt": 0
-      },
-      "doctor": {
-        "name": "Mehmet",
+        "name": "İrem",
         "note": ""
       }
     },
@@ -3783,7 +3753,7 @@
         "updatedAt": 0
       },
       "doctor": {
-        "name": "Ayça",
+        "name": "Kemal",
         "note": ""
       }
     },
@@ -3794,7 +3764,7 @@
         "updatedAt": 0
       },
       "doctor": {
-        "name": "Cahit",
+        "name": "Adem",
         "note": ""
       }
     },
@@ -3805,7 +3775,7 @@
         "updatedAt": 0
       },
       "doctor": {
-        "name": "Mehmethan",
+        "name": "Ahmet",
         "note": ""
       }
     },
@@ -3816,7 +3786,7 @@
         "updatedAt": 0
       },
       "doctor": {
-        "name": "Hüseyin",
+        "name": "İrem",
         "note": ""
       }
     },
@@ -3827,29 +3797,7 @@
         "updatedAt": 0
       },
       "doctor": {
-        "name": "Burcu",
-        "note": ""
-      }
-    },
-    "2027-01-16": {
-      "team": [],
-      "meal": {
-        "text": "",
-        "updatedAt": 0
-      },
-      "doctor": {
-        "name": "Mehmet",
-        "note": ""
-      }
-    },
-    "2027-01-17": {
-      "team": [],
-      "meal": {
-        "text": "",
-        "updatedAt": 0
-      },
-      "doctor": {
-        "name": "Mehmet",
+        "name": "Kemal",
         "note": ""
       }
     },
@@ -3860,7 +3808,7 @@
         "updatedAt": 0
       },
       "doctor": {
-        "name": "Mehmethan",
+        "name": "Adem",
         "note": ""
       }
     },
@@ -3871,7 +3819,7 @@
         "updatedAt": 0
       },
       "doctor": {
-        "name": "Cahit",
+        "name": "Ahmet",
         "note": ""
       }
     },
@@ -3882,7 +3830,7 @@
         "updatedAt": 0
       },
       "doctor": {
-        "name": "Mehmethan",
+        "name": "İrem",
         "note": ""
       }
     },
@@ -3893,7 +3841,7 @@
         "updatedAt": 0
       },
       "doctor": {
-        "name": "Hüseyin",
+        "name": "Kemal",
         "note": ""
       }
     },
@@ -3904,29 +3852,7 @@
         "updatedAt": 0
       },
       "doctor": {
-        "name": "Burcu",
-        "note": ""
-      }
-    },
-    "2027-01-23": {
-      "team": [],
-      "meal": {
-        "text": "",
-        "updatedAt": 0
-      },
-      "doctor": {
-        "name": "Ömer Faruk",
-        "note": ""
-      }
-    },
-    "2027-01-24": {
-      "team": [],
-      "meal": {
-        "text": "",
-        "updatedAt": 0
-      },
-      "doctor": {
-        "name": "Burhan",
+        "name": "Adem",
         "note": ""
       }
     },
@@ -3937,7 +3863,7 @@
         "updatedAt": 0
       },
       "doctor": {
-        "name": "Burcu",
+        "name": "Ahmet",
         "note": ""
       }
     },
@@ -3948,7 +3874,7 @@
         "updatedAt": 0
       },
       "doctor": {
-        "name": "Burhan",
+        "name": "İrem",
         "note": ""
       }
     },
@@ -3959,7 +3885,7 @@
         "updatedAt": 0
       },
       "doctor": {
-        "name": "Burcu",
+        "name": "Kemal",
         "note": ""
       }
     },
@@ -3970,7 +3896,7 @@
         "updatedAt": 0
       },
       "doctor": {
-        "name": "Halit",
+        "name": "Adem",
         "note": ""
       }
     },
@@ -3981,29 +3907,7 @@
         "updatedAt": 0
       },
       "doctor": {
-        "name": "Ayça",
-        "note": ""
-      }
-    },
-    "2027-01-30": {
-      "team": [],
-      "meal": {
-        "text": "",
-        "updatedAt": 0
-      },
-      "doctor": {
-        "name": "Mehmet",
-        "note": ""
-      }
-    },
-    "2027-01-31": {
-      "team": [],
-      "meal": {
-        "text": "",
-        "updatedAt": 0
-      },
-      "doctor": {
-        "name": "Mehmet",
+        "name": "Ahmet",
         "note": ""
       }
     }
