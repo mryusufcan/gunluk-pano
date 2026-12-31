@@ -4,7 +4,7 @@
   "private": true,
   "description": "Radyoloji departmanı için merkezî günlük pano: günün ekibi, yemek menüsü ve notlar. Ekip görüntüler, yönetici yayınlar.",
   "scripts": {
-    "test": "node tests/smoke.test.js"
+    "test": "node tests/smoke.test.js && node tests/apps_script_sync.test.js"
   },
   "devDependencies": {
     "jsdom": "^31.3.0"

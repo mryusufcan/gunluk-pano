@@ -192,10 +192,14 @@ def iso_ms(value):
 
 
 def sheet_updated_ms(workbook):
-    # E-Tablo'daki Apps Script son tablo düzenleme zamanını gizli _senkron sayfasına yazar.
+    # Apps Script eşitleyicisi tablo sürüm zamanını gizli _senkron sayfasına yazar.
+    # B3 yeni betiğin alanı; yoksa eski B1 alanına düşülür.
     if "_senkron" not in workbook.sheetnames:
         return None
-    value = workbook["_senkron"]["B1"].value
+    sheet = workbook["_senkron"]
+    value = sheet["B3"].value
+    if value is None or value == "":
+        value = sheet["B1"].value
     if isinstance(value, (int, float)):
         return int(value)
     if isinstance(value, datetime):

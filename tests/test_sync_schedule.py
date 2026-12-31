@@ -72,6 +72,15 @@ class ParseScheduleTest(unittest.TestCase):
         self.assertNotIn("İZİN", names)
         self.assertNotIn("Ali", names)
 
+    def test_sheet_updated_prefers_b3(self):
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "_senkron"
+        ws["B1"] = 1000
+        self.assertEqual(sync_schedule.sheet_updated_ms(wb), 1000)
+        ws["B3"] = 2000
+        self.assertEqual(sync_schedule.sheet_updated_ms(wb), 2000)
+
     def test_empty_schedule_fails_loudly(self):
         empty = Workbook()
         original_fetch, original_path = sync_schedule.fetch_workbook, sync_schedule.CONTENT_PATH

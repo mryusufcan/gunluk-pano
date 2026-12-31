@@ -90,12 +90,13 @@ Ekip listesi, departmanın Google E-Tablo'sundaki haftalık çalışma listesind
 
 - Google E-Tablo: haftalık çalışma listesi (`10-i9GB...JT-5I`), herkese açık bağlantı.
 - `tools/sync_schedule.py` çizelgeyi indirir, günleri/kişileri/vardiyaları ayrıştırır ve **yalnızca ekip alanlarını** `content.json`'a yazar.
+- **Site daha güncelse tabloya yazma:** Google Apps Script tetikleyicisi `content.json` ile tabloyu 15 dakikada bir karşılaştırır. Yalnızca sitede değişen günler varsa ekip listesini Google E-Tablo'daki ilgili ay sayfasına yazar; tabloda elle yapılan değişikliklerin üzerine yazmaz. Yemek, not, duyuru, rehber ve izinler tabloya aktarılmaz.
 - `.github/workflows/sync-schedule.yml` bu betiği günde bir yedek olarak çalıştırır (`cron: "0 5 * * *"`). Asıl **15 dakikalık** tetikleme Google Apps Script zaman tetikleyicisiyle yapılır (aşağıya bakın). Değişiklik varsa commit eder ve Pages yayınını ayrıca tetikler; değişiklik yoksa yayın çalıştırmaz.
-- **15 dakikalık harici tetikleyici (Google Apps Script):** GitHub'ın kendi zamanlayıcısı yoğun dönemlerde saatlerce gecikebildiği için tetikleme Google tarafından yapılır. Kurulum: Google E-Tablo → **Uzantılar → Apps Script** → `tools/apps_script_trigger.gs` içeriğini yapıştır → **Proje Ayarları → Script özellikleri**'ne `GITHUB_TOKEN` ekle (fine-grained, yalnızca bu depo, `Actions: Read and write`) → `kurPanoTetikleyicisi` fonksiyonunu bir kez çalıştır. Bu, 15 dakikalık zaman tetikleyicisini kurar.
+- **15 dakikalık harici tetikleyici (Google Apps Script):** GitHub'ın kendi zamanlayıcısı yoğun dönemlerde saatlerce gecikebildiği için tetikleme Google tarafından yapılır. Kurulum: Google E-Tablo → **Uzantılar → Apps Script** → `tools/apps_script_trigger.gs` içeriğini yapıştır (önceki sürüm varsa tamamen değiştir) → **Proje Ayarları → Script özellikleri**'ne `GITHUB_TOKEN` ekle (fine-grained, yalnızca bu depo, `Actions: Read and write`) → `kurPanoTetikleyicisi` fonksiyonunu bir kez çalıştır. Bu, 15 dakikalık zaman tetikleyicisini kurar; hem tablo → site hem site → tablo eşitlemesini aynı tetikleyici yapar.
 - Pencere ayın 1'inden itibaren başlar: ayın ilk günleri ve önceki ay sekmesinin son hafta bloğuna düşen ay başı (ör. 1 Kasım Pazar) de aktarılır. Sonraki aya ait günler de önceden doldurulur.
 - Elle çalıştırmak için: GitHub → **Actions → Çizelgeyi senkronla → Run workflow**.
 - Yemek, not, duyuru ve ayarlara dokunulmaz. Telefon numaraları isim eşleşmesiyle korunur.
-- Aynı günün ekibini yönetici olarak elle düzenlediyseniz ertesi pazar senkron o günü tablodan yeniden yazar; kalıcı istisna için tabloyu düzeltin.
+- Aynı günün ekibini yönetici olarak elle düzenlediğinizde site daha güncel sayılır ve en geç 15 dakika içinde tablodaki o gün güncellenir. Tabloda yaptığınız değişiklik de aynı şekilde siteye aktarılır. İki taraf aynı anda değişirse son değişiklik zamanına bakılır; tabloda o gün için ayrılmış satır sayısından fazla kişi varsa o gün atlanır ve günlük kaydına yazılır.
 - Çizelge okunamazsa (sayfa adı veya tablo düzeni değişirse) iş akışı **kırmızı** olur ve yayınlanmış ekip korunur; sessizce boş kadro yayınlanmaz.
 - Otomatik senkron istenmiyorsa workflow dosyasını silin; her şey elle de çalışır (`python3 tools/sync_schedule.py`).
 
@@ -159,7 +160,7 @@ phones.enc            şifreli cep numaraları (AES-GCM)
 manifest.webmanifest  uygulama bilgileri
 sw.js                 çevrimdışı kabuk; content.json her zaman ağdan
 assets/               simgeler
-tests/                uçtan uca testler (jsdom + Python ayrıştırıcı testi)
+tests/                uçtan uca testler (jsdom, Apps Script eşitleme, Python ayrıştırıcı)
 tools/                simge ve test dosyası üreticileri, Apps Script tetikleyicisi
 LICENSE               MIT lisansı
 ```
@@ -168,10 +169,10 @@ LICENSE               MIT lisansı
 
 ```bash
 npm ci                     # yalnızca jsdom, geliştirme bağımlılığı
-npm test                   # 264 kontrol: görüntüleme, yönetici, yayın API'si,
-                           # duyuru, içe aktarma, önbellek, bozuk içerik,
-                           # gece vardiyası, modalite özeti, cep şifresi,
-                           # izin takvimi (yıllık izin · şua izni)
+npm test                   # 264 JS kontrolü + 12 Apps Script eşitleme kontrolü:
+                           # görüntüleme, yönetici, yayın API'si, duyuru,
+                           # içe aktarma, önbellek, bozuk içerik, gece vardiyası,
+                           # modalite özeti, cep şifresi, izin takvimi
 python -m unittest discover tests   # çizelge ayrıştırıcısı (openpyxl gerekir)
 ```
 
