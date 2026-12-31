@@ -2,8 +2,9 @@ name: Çizelgeyi senkronla
 
 on:
   schedule:
-    # 15 dakikada bir; tablo daha yeniyse siteye, site daha yeniyse Apps Script ile tabloya aktarılır.
-    - cron: "*/15 * * * *"
+    # Asıl 15 dakikalık tetikleme Google Apps Script'ten gelir (tools/apps_script_trigger.gs).
+    # GitHub zamanlayıcısı günde bir yedek çalışma yapar.
+    - cron: "0 5 * * *"
   workflow_dispatch:
 
 permissions:
