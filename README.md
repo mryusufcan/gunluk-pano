@@ -18,7 +18,7 @@ Yönetici (telefon)                      GitHub                        Ekip (tel
 ```
 
 - İçerik tek kaynaktan gelir: `content.json`.
-- Tarayıcıda kalıcı veri tutulmaz; yalnızca yöneticinin **taslağı** ve son içeriğin **çevrimdışı önbelleği** cihazda durur.
+- Pano içeriği kalıcı olarak tarayıcıda tutulmaz; cihazda yalnızca yöneticinin **taslağı**, son içeriğin **çevrimdışı önbelleği** ve kullanıcı tercihleri (tema, sık kullanılanlar, cep şifresi, yayın/OCR anahtarları, yazar adı) saklanır.
 - Görüntüleyicide yazma yolu yoktur; düzenleme düğmeleri hiç gösterilmez.
 
 ## Cep numaraları ve şifre
@@ -41,26 +41,28 @@ Sonra `phones.enc` commit'lenip push edilir; `sw.js` önbellek adı commit ile d
 ## Özellikler
 
 
+- **Gün seçimi ve gezinme:** üstteki oklarla önceki/sonraki güne geçilir, tarih seçiciden gün atlanır; **Bugün** düğmesi aktif güne döndürür. Ekip ve izin sekmelerinde mobilde yatay kaydırma da çalışır.
 - **Nöbetçi radyolog:** ekip ekranında, günün yemeğinin altında tek kart olarak görünür (teknikerler gibi günlük).
   Aylık liste **Ayarlar → Nöbetçi radyolog listesi**'nden topluca yapıştırılır (`1. Cahit` satırları, `1 2 3` başlıklı tablo ya da `1: Cahit, 2: Mehmethan` tek satırı);
   ay adı yazılmazsa seçili günün ayı kullanılır. Herhangi bir gün için **Doktor ekle** ile tek isim de girilebilir.
   Doktorun cep numarası rehberden bulunur ve **telefon kilidi şifresi** girilince arama düğmesi açılır; kilitliyken maskeli görünür.
-- **Günün ekibi:** vardiyaya göre gruplu liste (08–16, 16–24, 24–08, idari, izinli); geçerli vardiya açık, diğerleri tek satıra katlanmış. Telefon/dahili için `tel:` bağlantısı, kişi notu.
+- **Günün ekibi:** vardiyaya göre gruplu liste (08–16, 16–24, 24–08, idari, izinli); geçerli vardiya açık, diğerleri tek satıra katlanmış. Telefon/dahili için `tel:` bağlantısı, kişi notu. Yönetici ekleme/düzenleme dışında **Dünkü ekibi kopyala**, **Yarına aktar** ve **Nöbet listesinden al** düğmelerini kullanır; nöbet listesi Google E-Tablo'dan, orada yoksa tarayıcıdaki yerel kopyadan alınır.
 - **Günün yemeği:** ekip ekranının altında kart; çok satırlı menü, dünkü menüyü kopyalama.
 - **Notlar:** etiketli (Sabit / Arıza / Duyuru / Hatırlatma), durum noktalı (Açık / Tamamlandı), yazar, saat, sabitleme; Tümü / Bugün / Sabit / Açık filtreleri.
 - **Modalite özeti:** ayrı sekme; içinde bulunulan ayın gün kayıtlarından kişi başına sabah cihaz atamalarını (MR, BT, RÖNT-PORT, RÖNTGEN, RÖNT-MAMO) ve akşam/gece vardiya sayılarını tablo hâlinde gösterir. Başlıkta ay ve gün sayısı yazar; başka aya geçince kendiliğinden o ayı gösterir.
 - **İzin takvimi:** ayrı sekme; yıllık izin ve şua izni günlerini aylık ızgarada noktalarla gösterir. Altındaki "Bu ayki izinler" listesinde o ayki tüm kayıtlar (tür, tarih aralığı, gün sayısı, not) yer alır. Yönetici gün seçip **İzin ekle** ile kayıt girer, düzenler veya siler; izin kayıtları `content.json` içinde `leaves` dizisinde yayınlanır.
-- **Telefon rehberi:** ayrı sekme; arama kutusu üst başlıkta (kelime kelime de bulur, "kaya ece" → Ece Kaya), sık kullanılanlar kutucuk olarak, sonuçlarda arama düğmesi. Cep ve dahili tek satırda iki ayrı `tel:` düğmesi. Satır sonundaki yıldızla herkes kendi sık kullanılanlarını cihazına kaydeder (yayınlanmaz). Yönetici Ayarlar'dan satır ekleyip düzenler. İsimlerdeki ünvan (Dr., Doç., Uzm., Radyolog…) gösterilmez; kategoriler birime göre belirlenir. Arama kutusuna **#eksik** yazınca birimi boş ya da yer tutucu (`DOKTOR`, `RADYOLOG`, `DR`, `DT`…) kayıtlar listelenir.
+- **Telefon rehberi:** ayrı sekme; arama kutusu üst başlıkta (kelime kelime de bulur, "kaya ece" → Ece Kaya), sık kullanılanlar kutucuk olarak, sonuçlarda arama düğmesi. Kategori çipleriyle (Hekimler, Hasta Bakım, İdari İşler…) süzme yapılır. Cep ve dahili tek satırda iki ayrı `tel:` düğmesi. Satır sonundaki yıldızla herkes kendi sık kullanılanlarını cihazına kaydeder (yayınlanmaz). Yönetici Ayarlar'dan satır ekleyip düzenler. İsimlerdeki ünvan (Dr., Doç., Uzm., Radyolog…) gösterilmez; kategoriler birime göre belirlenir. Arama kutusuna **#eksik** yazınca birimi boş ya da yer tutucu (`DOKTOR`, `RADYOLOG`, `DR`, `DT`…) kayıtlar listelenir.
 - **Cep numarası kilidi:** rehberdeki cep numaraları `phones.enc` dosyasında şifreli durur. Şifre girilmeden maskeli görünür; doğru şifre girilince tıklanabilir olur ve cihazda hatırlanır.
 - **Liste içe aktarma (yönetici):** haftalık/aylık çalışma listesini veya yemek listesini yapıştırın, `.xlsx` / `.docx` seçin ya da çizelgenin **fotoğrafını** verin; tarih, gün adı, vardiya, isim ve cihaz otomatik ayrılır, aktarmadan önce önizleme gösterilir.
 - **Aylık ızgara:** üst satırı gün numaraları (`1 2 3 … 30`) olan tablolar ve dikey gün numaralı listeler desteklenir.
 - **Duyuru şeridi:** acil bilgi (ör. "BT 14:00–16:00 arası bakımda") panonun üstünde bant olarak; bilgi veya uyarı tonu seçilebilir.
 - **Son güncelleme satırı:** ekip, gördüğü içeriğin ne zaman yayınlandığını görür.
 - **Canlı yayın kontrolü:** yönetici yayından sonra tek düğmeyle canlı sürümün çıkıp çıkmadığını doğrular.
-- **Otomatik tazelik:** açık kalan ekran 5 dakikada bir sessizce yenilenir. Saat 08:00'de yeni güne geçer; gece 00:00-08:00 arası dünün panosu açılır ve 24–08 vardiyası "şu an" olarak işaretlenir.
-- **Paylaşım:** günün özeti (duyuru ve gece nöbeti dahil) WhatsApp metni olarak gönderilir.
+- **Otomatik tazelik:** görüntüleyicide açık kalan ekran 5 dakikada bir sessizce yenilenir. Saat 08:00'de yeni güne geçer; gece 00:00-08:00 arası dünün panosu açılır ve 24–08 vardiyası "şu an" olarak işaretlenir.
+- **Paylaşım:** günün özeti (duyuru, nöbetçi radyolog, ekip, gece nöbeti, yemek ve son notlar dahil) WhatsApp metni olarak gönderilir. Yönetici modunda özete, o günün panosunu başka bir yönetici cihazın taslağına ekleyen bağlantı da eklenir.
 - **Çevrimdışı:** son içerik önbellekte; internet yokken gösterilir, bağlantı gelince kendiliğinden yenilenir. `phones.enc` de önbellekte olduğu için çevrimdışıyken şifre girilip cep numaraları açılabilir. Yöneticide önce **taslak** yüklenir, yayın düğmesi kapanır; bağlantı gelince "Yayınla" yeniden açılır.
-- **Sakin Klinik teması:** tek turkuaz vurgu, yumuşak kartlar, hap biçimli düğmeler; açık ve gece modu (cihaz başına hatırlanır). Kayıtlı tercih yoksa 20:00-08:00 arası gece modu kendiliğinden açılır; elle seçim bunu sabitler. Yazı tipi Inter, uygulamayla birlikte gelir (internet gerekmez).
+- **Sakin Klinik teması:** tek turkuaz vurgu, yumuşak kartlar, hap biçimli düğmeler; açık ve gece modu (cihaz başına hatırlanır). Kayıtlı tercih yoksa 20:00-08:00 arası ya da sistem koyu temadaysa gece modu kendiliğinden açılır; elle seçim bunu sabitler. Yazı tipi Inter, uygulamayla birlikte gelir (internet gerekmez).
+- **Ayarlar ve Hakkında:** yönetici pano adını ve hastane/bölüm etiketini değiştirir, temayı seçer. Üstteki Hakkında düğmesi ürün, geliştirici, sürüm ve telif bilgisini gösterir.
 
 ## Kurulum
 
@@ -126,6 +128,7 @@ Yarım kalan işler kaybolmaz: değişiklikler taslak olarak cihazda durur, sayf
 ## Yedekleme ve geri alma
 
 - **Ayarlar → Veri → Yedek al**: o anki içeriği `.json` olarak indirir.
+- **Ayarlar → Veri → Yedeği yükle**: indirilen `.json` yedeğini bu cihazdaki pano kayıtlarının üzerine geri yükler (onay ister).
 - Yayınlanan her sürüm GitHub'da commit geçmişinde durur: `content.json → History` ile eski hâle dönüp yeni commit atabilirsiniz.
 - Anahtar olmadan da yayın yapmak isterseniz: **Veri → content.json indir** ile dosyayı indirip GitHub'da `content.json` dosyasını düzenleyip yapıştırabilirsiniz.
 
@@ -159,9 +162,12 @@ content.json          YAYINLANAN İÇERİK — tek veri kaynağı (gün kaydınd
 phones.enc            şifreli cep numaraları (AES-GCM)
 manifest.webmanifest  uygulama bilgileri
 sw.js                 çevrimdışı kabuk; content.json her zaman ağdan
-assets/               simgeler
-tests/                uçtan uca testler (jsdom, Apps Script eşitleme, Python ayrıştırıcı)
-tools/                simge ve test dosyası üreticileri, Apps Script tetikleyicisi
+assets/               simgeler ve yazı tipi
+onizleme/, sakin/     eski bağlantıları ana sayfaya yönlendiren sayfalar
+.github/workflows/    Pages yayını (testlerle) ve günlük çizelge senkronu
+tests/                jsdom uçtan uca, Apps Script eşitleme ve Python senkron testleri
+tools/                çizelge/rehber senkron ve şifreleme betikleri, simge/önizleme
+                      üreticileri, Apps Script tetikleyicisi
 LICENSE               MIT lisansı
 ```
 
@@ -173,10 +179,10 @@ npm test                   # 264 JS kontrolü + 12 Apps Script eşitleme kontrol
                            # görüntüleme, yönetici, yayın API'si, duyuru,
                            # içe aktarma, önbellek, bozuk içerik, gece vardiyası,
                            # modalite özeti, cep şifresi, izin takvimi
-python -m unittest discover tests   # çizelge ayrıştırıcısı (openpyxl gerekir)
+python -m unittest discover tests   # çizelge ayrıştırıcı ve eşitleme kararları (openpyxl gerekir)
 ```
 
-Her iki test de `main` dalına gelen her push'ta yayından **önce** çalışır; test kırılırsa site yayınlanmaz.
+`pages.yml` iş akışı hem JS hem Python testlerini `main` dalına gelen her push'ta yayından **önce** çalıştırır; test kırılırsa site yayınlanmaz.
 
 ## Sınırlar
 
